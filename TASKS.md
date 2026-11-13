@@ -2,25 +2,25 @@
 
 Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-11.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–002 DONE; next: TKT-003.**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–003 DONE; next: TKT-004.**
 
-| Milestone | Epic | Tickets | Done | Status |
-|---|---|---|---|---|
-| M1 Foundation | 01 Project Foundation | 001–006 (6) | 2 | In progress |
-| M1/M3 | 02 API Foundation & Database | 007–012 (6) | 0 | Backlog |
-| M2 | 03 Design System & UI Foundation | 013–021 (9) | 0 | Backlog |
-| M3 | 04 Authentication | 022–031 (10) | 0 | Backlog |
-| M3 | 05 Child Profiles | 032–034 (3) | 0 | Backlog |
-| M4 | 06 Learning Content & Dashboard | 035–043 (9) | 0 | Backlog |
-| M4/M5 | 07 Interactive Learning | 044–049 (6) | 0 | Backlog |
-| M5 | 08 Games and Quizzes | 050–056 (7) | 0 | Backlog |
-| M6 | 09 Progress Tracking | 057–060 (4) | 0 | Backlog |
-| M6 | 10 Rewards | 061–063 (3) | 0 | Backlog |
-| M7 | 11 Parent Dashboard | 064–068 (5) | 0 | Backlog |
-| M8 | 12 Privacy & Child Safety | 069–072 (4) | 0 | Backlog |
-| M8 | 13 Testing & Quality | 073–081 (9) | 0 | Backlog |
-| M9 | 14 Deployment | 082–088 (7) | 0 | Backlog |
-| | **Total** | **88** | **2** | |
+| Milestone     | Epic                             | Tickets      | Done  | Status      |
+| ------------- | -------------------------------- | ------------ | ----- | ----------- |
+| M1 Foundation | 01 Project Foundation            | 001–006 (6)  | 2     | In progress |
+| M1/M3         | 02 API Foundation & Database     | 007–012 (6)  | 0     | Backlog     |
+| M2            | 03 Design System & UI Foundation | 013–021 (9)  | 0     | Backlog     |
+| M3            | 04 Authentication                | 022–031 (10) | 0     | Backlog     |
+| M3            | 05 Child Profiles                | 032–034 (3)  | 0     | Backlog     |
+| M4            | 06 Learning Content & Dashboard  | 035–043 (9)  | 0     | Backlog     |
+| M4/M5         | 07 Interactive Learning          | 044–049 (6)  | 0     | Backlog     |
+| M5            | 08 Games and Quizzes             | 050–056 (7)  | 0     | Backlog     |
+| M6            | 09 Progress Tracking             | 057–060 (4)  | 0     | Backlog     |
+| M6            | 10 Rewards                       | 061–063 (3)  | 0     | Backlog     |
+| M7            | 11 Parent Dashboard              | 064–068 (5)  | 0     | Backlog     |
+| M8            | 12 Privacy & Child Safety        | 069–072 (4)  | 0     | Backlog     |
+| M8            | 13 Testing & Quality             | 073–081 (9)  | 0     | Backlog     |
+| M9            | 14 Deployment                    | 082–088 (7)  | 0     | Backlog     |
+|               | **Total**                        | **88**       | **2** |             |
 
 ## Planning deliverables
 

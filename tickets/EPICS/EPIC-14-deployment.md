@@ -3,6 +3,7 @@
 Standard DoD: see [../README.md](../README.md). **Hosting providers, region and any paid service require user approval before provisioning** (brief §16, PRD Q3/Q4). Nothing is deployed or paid for without explicit go-ahead.
 
 ---
+
 **TICKET ID:** TKT-082
 **TICKET TITLE:** Hosting decision and production configuration
 **EPIC:** 14 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-005 (decision input needed from user)
@@ -15,6 +16,7 @@ Standard DoD: see [../README.md](../README.md). **Hosting providers, region and 
 **DEFINITION OF DONE:** Standard DoD + ADR added.
 
 ---
+
 **TICKET ID:** TKT-083
 **TICKET TITLE:** Containerise the API and define migration strategy
 **EPIC:** 14 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-081
@@ -27,6 +29,7 @@ Standard DoD: see [../README.md](../README.md). **Hosting providers, region and 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-084
 **TICKET TITLE:** Production database provisioning and backups
 **EPIC:** 14 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-082
@@ -39,6 +42,7 @@ Standard DoD: see [../README.md](../README.md). **Hosting providers, region and 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-085
 **TICKET TITLE:** Deploy the API
 **EPIC:** 14 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-083, TKT-084
@@ -51,6 +55,7 @@ Standard DoD: see [../README.md](../README.md). **Hosting providers, region and 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-086
 **TICKET TITLE:** Deploy the web app
 **EPIC:** 14 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-085
@@ -63,6 +68,7 @@ Standard DoD: see [../README.md](../README.md). **Hosting providers, region and 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-087
 **TICKET TITLE:** Monitoring, logging, error handling and housekeeping
 **EPIC:** 14 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-085
@@ -75,6 +81,7 @@ Standard DoD: see [../README.md](../README.md). **Hosting providers, region and 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-088
 **TICKET TITLE:** Production verification, runbook and MVP sign-off
 **EPIC:** 14 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-086, TKT-087, TKT-077, TKT-080

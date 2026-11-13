@@ -3,6 +3,7 @@
 Goal: category-specific learning screens on top of the lesson player. Standard DoD: see [../README.md](../README.md). All renderers implement the TKT-043 contract and pair audio with visible text.
 
 ---
+
 **TICKET ID:** TKT-044
 **TICKET TITLE:** Flashcard activity renderer
 **EPIC:** 07 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-043, TKT-019
@@ -15,6 +16,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-045
 **TICKET TITLE:** Alphabet learning experience
 **EPIC:** 07 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-037
@@ -27,6 +29,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-046
 **TICKET TITLE:** Numbers and counting experience
 **EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-038
@@ -39,6 +42,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-047
 **TICKET TITLE:** Colours and shapes experience
 **EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-039
@@ -51,6 +55,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-048
 **TICKET TITLE:** Animals and sounds experience
 **EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-040
@@ -63,6 +68,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-049
 **TICKET TITLE:** Everyday objects experience
 **EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-044, TKT-041

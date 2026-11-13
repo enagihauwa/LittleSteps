@@ -3,6 +3,7 @@
 Goal: a scaffolded web app with two distinct visual treatments, reusable components, audio and API plumbing. Standard DoD: see [../README.md](../README.md). Reference: [DESIGN_SYSTEM.md](../../docs/DESIGN_SYSTEM.md).
 
 ---
+
 **TICKET ID:** TKT-013
 **TICKET TITLE:** Scaffold Next.js app with Tailwind CSS and Vitest
 **EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002, TKT-003, TKT-006
@@ -15,6 +16,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-014
 **TICKET TITLE:** Design tokens, themes and typography
 **EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-013
@@ -27,6 +29,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 **DEFINITION OF DONE:** Standard DoD + DESIGN_SYSTEM.md finalised.
 
 ---
+
 **TICKET ID:** TKT-015
 **TICKET TITLE:** Child UI primitives (BigButton, TileCard, StarMeter, ProgressDots, Mascot)
 **EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-014, TKT-018
@@ -39,6 +42,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-016
 **TICKET TITLE:** Parent UI primitives (Button, fields, Alert, Card, Dialog, Table, Tabs)
 **EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-014
@@ -51,6 +55,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-017
 **TICKET TITLE:** Layout shells and navigation (marketing, auth, parent, child)
 **EPIC:** 03 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-015, TKT-016
@@ -63,6 +68,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-018
 **TICKET TITLE:** Motion and accessibility utilities
 **EPIC:** 03 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-013
@@ -75,6 +81,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-019
 **TICKET TITLE:** Audio service and AudioButton (including iOS Safari spike)
 **EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-015
@@ -87,6 +94,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 **DEFINITION OF DONE:** Standard DoD + licences documented.
 
 ---
+
 **TICKET ID:** TKT-020
 **TICKET TITLE:** Typed API client and TanStack Query setup
 **EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-013, TKT-006
@@ -99,6 +107,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-021
 **TICKET TITLE:** Dev component gallery and automated accessibility checks
 **EPIC:** 03 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-015, TKT-016, TKT-019

@@ -2,17 +2,17 @@
 
 Effort scale: **S** ≤ 2 h · **M** ~half day · **L** ~1 day (one focused engineering session each). Totals are planning estimates, not commitments.
 
-| Milestone | Epics | Tickets | Goal / exit criteria |
-|---|---|---|---|
-| **M1 Product Foundation** | 01, 02 | TKT-001–012 | Monorepo, tooling, local env, API skeleton with Swagger, DB schema + migrations, test harness all working; `pnpm test` green |
-| **M2 Design System & UI Foundation** | 03 | TKT-013–021 | Web app scaffolded, tokens, child/parent components, layouts, audio service, API client, component gallery with a11y checks |
-| **M3 Auth & Child Profiles** | 04, 05 | TKT-022–034 | A parent can register, log in/out, reset password, manage child profiles, and enter child mode |
-| **M4 Learning Platform** | 06, 07 | TKT-035–049 | Content API + seeded content for all 5 categories, child dashboard, lesson player, flashcard-style learning for each category |
-| **M5 Interactive Experiences** | 08 | TKT-050–056 | Feedback system, multiple-choice, matching, memory, puzzles, sorting, content wiring; audio and animations integrated |
-| **M6 Progress & Rewards** | 09, 10 | TKT-057–063 | Attempts recorded server-side, lesson progress, stars, badges, celebrations, break reminder |
-| **M7 Parent Dashboard** | 11 | TKT-064–068 | Summary, report, history, practice suggestions |
-| **M8 Testing & Security** | 12, 13 | TKT-069–081 | Privacy pages/export, CSP, E2E journeys, isolation suite, a11y, responsive, perf, security + privacy reviews |
-| **M9 Deployment** | 14 | TKT-082–088 | Production environment live and verified; MVP sign-off |
+| Milestone                            | Epics  | Tickets     | Goal / exit criteria                                                                                                          |
+| ------------------------------------ | ------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **M1 Product Foundation**            | 01, 02 | TKT-001–012 | Monorepo, tooling, local env, API skeleton with Swagger, DB schema + migrations, test harness all working; `pnpm test` green  |
+| **M2 Design System & UI Foundation** | 03     | TKT-013–021 | Web app scaffolded, tokens, child/parent components, layouts, audio service, API client, component gallery with a11y checks   |
+| **M3 Auth & Child Profiles**         | 04, 05 | TKT-022–034 | A parent can register, log in/out, reset password, manage child profiles, and enter child mode                                |
+| **M4 Learning Platform**             | 06, 07 | TKT-035–049 | Content API + seeded content for all 5 categories, child dashboard, lesson player, flashcard-style learning for each category |
+| **M5 Interactive Experiences**       | 08     | TKT-050–056 | Feedback system, multiple-choice, matching, memory, puzzles, sorting, content wiring; audio and animations integrated         |
+| **M6 Progress & Rewards**            | 09, 10 | TKT-057–063 | Attempts recorded server-side, lesson progress, stars, badges, celebrations, break reminder                                   |
+| **M7 Parent Dashboard**              | 11     | TKT-064–068 | Summary, report, history, practice suggestions                                                                                |
+| **M8 Testing & Security**            | 12, 13 | TKT-069–081 | Privacy pages/export, CSP, E2E journeys, isolation suite, a11y, responsive, perf, security + privacy reviews                  |
+| **M9 Deployment**                    | 14     | TKT-082–088 | Production environment live and verified; MVP sign-off                                                                        |
 
 Total: 88 tickets (9 S, 61 M, 18 L — about 88 focused sessions, roughly 400 engineering hours). Priorities: 51 P0, 31 P1, 6 P2 (P0 is high because most work is foundational or on the critical path to the MVP journeys).
 
@@ -35,16 +35,19 @@ M8 test tickets 073–081 start once M7 is done, but 076 (isolation) grows with 
 ```
 
 ## Parallelism notes
+
 - API foundation (EPIC 02) and web foundation (EPIC 03) can proceed independently after TKT-002.
 - Seed content tickets (037–041) can be done alongside renderers; each renderer ticket needs its seed.
 - Isolation tests (TKT-076) are seeded early (TKT-032) and extended with every new child-scoped endpoint.
 
 ## Risk-driven ordering
+
 1. Early: Prisma version, Argon2 native install, cookie/rewrite auth flow (prove in M1/M3).
 2. Early: audio on iOS Safari (autoplay and Web Speech quirks) — spike in TKT-019.
 3. Mid: drag-and-drop accessibility (TKT-052).
 4. Late: deployment region/cost decisions (needs user input; raise during M6).
 
 ## Approval gates
+
 - **Now:** approve plan, backlog and Proposed ADRs (and answer PRD open questions Q1–Q7).
 - **During build:** request approval only for items in brief §16.

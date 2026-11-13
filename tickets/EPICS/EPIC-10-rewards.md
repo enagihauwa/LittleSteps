@@ -3,6 +3,7 @@
 Standard DoD: see [../README.md](../README.md). Constraints: no streaks, no loss, no pressure (ADR-010).
 
 ---
+
 **TICKET ID:** TKT-061
 **TICKET TITLE:** Reward catalogue seed and award engine
 **EPIC:** 10 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-058
@@ -15,6 +16,7 @@ Standard DoD: see [../README.md](../README.md). Constraints: no streaks, no loss
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-062
 **TICKET TITLE:** Rewards API and attempt response integration
 **EPIC:** 10 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-061
@@ -27,6 +29,7 @@ Standard DoD: see [../README.md](../README.md). Constraints: no streaks, no loss
 **DEFINITION OF DONE:** Standard DoD + API_DOCUMENTATION.md updated.
 
 ---
+
 **TICKET ID:** TKT-063
 **TICKET TITLE:** Celebration animations and rewards shelf UI
 **EPIC:** 10 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-062, TKT-059, TKT-015

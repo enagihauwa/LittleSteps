@@ -3,6 +3,7 @@
 Goal: a clean monorepo with tooling, a reproducible local environment, CI and a shared package. Standard DoD: see [../README.md](../README.md).
 
 ---
+
 **TICKET ID:** TKT-001
 **TICKET TITLE:** Initialise Git repository and project conventions
 **EPIC:** 01 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** Plan approval
@@ -15,6 +16,7 @@ Goal: a clean monorepo with tooling, a reproducible local environment, CI and a 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-002
 **TICKET TITLE:** Configure pnpm workspace and TypeScript base
 **EPIC:** 01 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-001
@@ -27,9 +29,10 @@ Goal: a clean monorepo with tooling, a reproducible local environment, CI and a 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-003
 **TICKET TITLE:** ESLint, Prettier, EditorConfig and pre-commit hooks
-**EPIC:** 01 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002
+**EPIC:** 01 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002
 
 **DESCRIPTION / OBJECTIVE:** Enforce consistent code quality across packages.
 **SCOPE:** Shared ESLint flat config (typescript-eslint, import ordering), per-package overrides (Next config added in TKT-013), Prettier config, `.editorconfig`, husky + lint-staged pre-commit, commitlint optional (decide; default off).
@@ -39,6 +42,7 @@ Goal: a clean monorepo with tooling, a reproducible local environment, CI and a 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-004
 **TICKET TITLE:** Local development environment (Docker Compose, env files)
 **EPIC:** 01 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002
@@ -51,6 +55,7 @@ Goal: a clean monorepo with tooling, a reproducible local environment, CI and a 
 **DEFINITION OF DONE:** Standard DoD + README updated.
 
 ---
+
 **TICKET ID:** TKT-005
 **TICKET TITLE:** GitHub Actions CI pipeline
 **EPIC:** 01 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-003
@@ -63,6 +68,7 @@ Goal: a clean monorepo with tooling, a reproducible local environment, CI and a 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-006
 **TICKET TITLE:** Create `packages/shared` (types, enums, constants)
 **EPIC:** 01 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-002

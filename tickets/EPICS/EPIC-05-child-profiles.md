@@ -3,6 +3,7 @@
 Standard DoD: see [../README.md](../README.md).
 
 ---
+
 **TICKET ID:** TKT-032
 **TICKET TITLE:** Child profile API with ownership enforcement
 **EPIC:** 05 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-024, TKT-011
@@ -15,6 +16,7 @@ Standard DoD: see [../README.md](../README.md).
 **DEFINITION OF DONE:** Standard DoD + API_DOCUMENTATION.md updated.
 
 ---
+
 **TICKET ID:** TKT-033
 **TICKET TITLE:** Child profile management UI
 **EPIC:** 05 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-032, TKT-016, TKT-029
@@ -27,6 +29,7 @@ Standard DoD: see [../README.md](../README.md).
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-034
 **TICKET TITLE:** Child mode entry, active-child context and parent gate
 **EPIC:** 05 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-033, TKT-017, TKT-018

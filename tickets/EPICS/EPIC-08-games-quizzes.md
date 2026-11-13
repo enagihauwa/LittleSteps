@@ -3,6 +3,7 @@
 Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyboard, no failure states, no timers, instruction text + audio, reduced-motion aware, result passed via the TKT-043 renderer contract `{ correctCount, totalQuestions, hintsUsed, retries, answers }`.
 
 ---
+
 **TICKET ID:** TKT-050
 **TICKET TITLE:** Gentle feedback system (success, retry, hint, encouragement)
 **EPIC:** 08 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-043, TKT-018
@@ -15,6 +16,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-051
 **TICKET TITLE:** Multiple-choice and picture-recognition activity
 **EPIC:** 08 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-050
@@ -27,6 +29,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-052
 **TICKET TITLE:** Drag-and-drop matching activity (with accessible alternatives)
 **EPIC:** 08 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-050
@@ -39,6 +42,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-053
 **TICKET TITLE:** Memory (card flip) game
 **EPIC:** 08 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-050
@@ -51,6 +55,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-054
 **TICKET TITLE:** Simple puzzle activity
 **EPIC:** 08 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-052
@@ -63,6 +68,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-055
 **TICKET TITLE:** Object sorting activity
 **EPIC:** 08 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-052
@@ -75,6 +81,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-056
 **TICKET TITLE:** Seed activity wiring and renderer integration pass
 **EPIC:** 08 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-045…TKT-055

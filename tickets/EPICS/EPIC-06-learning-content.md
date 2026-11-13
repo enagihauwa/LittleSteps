@@ -1,8 +1,9 @@
 # EPIC 06 — Learning Content and Child Dashboard (Milestone 4)
 
-Standard DoD: see [../README.md](../README.md). Content tickets deliver *real* seed content (not lorem ipsum); the dev demo parent is the only mock data.
+Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ seed content (not lorem ipsum); the dev demo parent is the only mock data.
 
 ---
+
 **TICKET ID:** TKT-035
 **TICKET TITLE:** Content read API (categories and lessons)
 **EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-032, TKT-011
@@ -15,6 +16,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver *real* s
 **DEFINITION OF DONE:** Standard DoD + API_DOCUMENTATION.md updated.
 
 ---
+
 **TICKET ID:** TKT-036
 **TICKET TITLE:** Activity content API and content authoring conventions
 **EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-035
@@ -27,6 +29,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver *real* s
 **DEFINITION OF DONE:** Standard DoD + CONTENT_GUIDE.md created.
 
 ---
+
 **TICKET ID:** TKT-037
 **TICKET TITLE:** Seed content — Alphabet
 **EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-036
@@ -39,6 +42,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver *real* s
 **DEFINITION OF DONE:** Standard DoD + asset licences noted.
 
 ---
+
 **TICKET ID:** TKT-038
 **TICKET TITLE:** Seed content — Numbers and counting
 **EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036
@@ -51,6 +55,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver *real* s
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-039
 **TICKET TITLE:** Seed content — Colours and shapes
 **EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036
@@ -63,6 +68,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver *real* s
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-040
 **TICKET TITLE:** Seed content — Animals and sounds
 **EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036, TKT-019
@@ -75,6 +81,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver *real* s
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-041
 **TICKET TITLE:** Seed content — Everyday objects
 **EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036
@@ -87,6 +94,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver *real* s
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-042
 **TICKET TITLE:** Child dashboard (home) UI
 **EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-035, TKT-034, TKT-015, TKT-019
@@ -99,6 +107,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver *real* s
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-043
 **TICKET TITLE:** Lesson player shell
 **EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-036, TKT-042

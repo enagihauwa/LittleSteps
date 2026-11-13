@@ -26,23 +26,23 @@ Fixed by the brief: Next.js (App Router), React, TypeScript, Tailwind CSS, Frame
 
 Proposed additions (each explained; approve with the plan):
 
-| Library | Where | Why it is needed |
-|---|---|---|
-| pnpm workspaces | root | Fast, strict dependency resolution, first-class monorepo support, no extra tooling. Turborepo is **not** adopted; `pnpm -r` is enough for 3 packages. |
-| `argon2` | api | Argon2id is the current recommended password hash; avoids rolling our own. |
-| `@nestjs/jwt` | api | Sign/verify access tokens without Passport overhead. |
-| `@nestjs/throttler` | api | Rate limiting on sensitive endpoints (required by brief). |
-| `helmet` | api | Secure HTTP headers. |
-| `class-validator`, `class-transformer` | api | NestJS-standard DTO validation (brief: validate all input). |
-| `nestjs-pino` | api | Structured JSON logging with request IDs and redaction. |
-| `@nestjs/swagger` | api | OpenAPI (required). |
-| `nodemailer` | api | Email abstraction for password reset (SMTP → Mailpit in dev, provider in prod). |
-| `zod` | web, shared | Form/schema validation in the browser and shared constants/types; no duplicate rule definitions on the client. |
-| `react-hook-form` | web | Accessible, performant forms for parent screens. |
-| `@tanstack/react-query` | web | Caching, retry and loading/error state for API calls; reduces bespoke fetch code. |
-| `@dnd-kit/core` | web | Accessible drag-and-drop with pointer, touch and keyboard sensors. Hand-rolled DnD would fail accessibility requirements. |
-| `@axe-core/playwright` | e2e | Automated accessibility checks. |
-| `husky`, `lint-staged` | root | Pre-commit lint/format. |
+| Library                                | Where       | Why it is needed                                                                                                                                      |
+| -------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pnpm workspaces                        | root        | Fast, strict dependency resolution, first-class monorepo support, no extra tooling. Turborepo is **not** adopted; `pnpm -r` is enough for 3 packages. |
+| `argon2`                               | api         | Argon2id is the current recommended password hash; avoids rolling our own.                                                                            |
+| `@nestjs/jwt`                          | api         | Sign/verify access tokens without Passport overhead.                                                                                                  |
+| `@nestjs/throttler`                    | api         | Rate limiting on sensitive endpoints (required by brief).                                                                                             |
+| `helmet`                               | api         | Secure HTTP headers.                                                                                                                                  |
+| `class-validator`, `class-transformer` | api         | NestJS-standard DTO validation (brief: validate all input).                                                                                           |
+| `nestjs-pino`                          | api         | Structured JSON logging with request IDs and redaction.                                                                                               |
+| `@nestjs/swagger`                      | api         | OpenAPI (required).                                                                                                                                   |
+| `nodemailer`                           | api         | Email abstraction for password reset (SMTP → Mailpit in dev, provider in prod).                                                                       |
+| `zod`                                  | web, shared | Form/schema validation in the browser and shared constants/types; no duplicate rule definitions on the client.                                        |
+| `react-hook-form`                      | web         | Accessible, performant forms for parent screens.                                                                                                      |
+| `@tanstack/react-query`                | web         | Caching, retry and loading/error state for API calls; reduces bespoke fetch code.                                                                     |
+| `@dnd-kit/core`                        | web         | Accessible drag-and-drop with pointer, touch and keyboard sensors. Hand-rolled DnD would fail accessibility requirements.                             |
+| `@axe-core/playwright`                 | e2e         | Automated accessibility checks.                                                                                                                       |
+| `husky`, `lint-staged`                 | root        | Pre-commit lint/format.                                                                                                                               |
 
 No analytics, advertising or tracking libraries will be added.
 
@@ -127,11 +127,11 @@ Children have no credentials. "Child mode" is a client-side state on a **parent-
 
 ## 9. Configuration and environments
 
-| Env | Database | Mail | Notes |
-|---|---|---|---|
-| local | Docker Postgres 16/17 | Mailpit | `.env` from `.env.example`; no secrets committed |
-| test | Separate DB/schema per run | In-memory mailer | Jest/Playwright |
-| production | Managed Postgres | Transactional provider | Secrets from host secret store |
+| Env        | Database                   | Mail                   | Notes                                            |
+| ---------- | -------------------------- | ---------------------- | ------------------------------------------------ |
+| local      | Docker Postgres 16/17      | Mailpit                | `.env` from `.env.example`; no secrets committed |
+| test       | Separate DB/schema per run | In-memory mailer       | Jest/Playwright                                  |
+| production | Managed Postgres           | Transactional provider | Secrets from host secret store                   |
 
 Environment variables are validated at boot with a schema; the app refuses to start if required values are missing or insecure in production.
 

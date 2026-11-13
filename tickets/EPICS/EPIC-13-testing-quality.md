@@ -1,8 +1,9 @@
 # EPIC 13 — Testing and Quality (Milestone 8)
 
-Standard DoD: see [../README.md](../README.md). Unit/integration tests are written *within* feature tickets; this epic adds cross-cutting E2E, audits and reviews.
+Standard DoD: see [../README.md](../README.md). Unit/integration tests are written _within_ feature tickets; this epic adds cross-cutting E2E, audits and reviews.
 
 ---
+
 **TICKET ID:** TKT-073
 **TICKET TITLE:** Playwright setup and E2E environment
 **EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-029, TKT-012
@@ -15,6 +16,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-074
 **TICKET TITLE:** E2E — complete parent and child journey
 **EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-073, TKT-059, TKT-063, TKT-067
@@ -27,6 +29,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-075
 **TICKET TITLE:** E2E — edge cases, error states and games
 **EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-074, TKT-056, TKT-071
@@ -39,6 +42,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-076
 **TICKET TITLE:** Authorisation and tenant-isolation test suite
 **EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-065, TKT-070
@@ -51,6 +55,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-077
 **TICKET TITLE:** Accessibility audit and fixes
 **EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-075
@@ -63,6 +68,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-078
 **TICKET TITLE:** Responsive layout checks
 **EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-075
@@ -75,6 +81,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-079
 **TICKET TITLE:** Performance checks
 **EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-075
@@ -87,6 +94,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-080
 **TICKET TITLE:** Security review
 **EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-076, TKT-071
@@ -99,6 +107,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-081
 **TICKET TITLE:** Privacy review
 **EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-070, TKT-072

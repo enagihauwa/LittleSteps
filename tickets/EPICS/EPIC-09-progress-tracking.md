@@ -3,6 +3,7 @@
 Standard DoD: see [../README.md](../README.md).
 
 ---
+
 **TICKET ID:** TKT-057
 **TICKET TITLE:** Activity attempt API with server-side scoring
 **EPIC:** 09 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-036, TKT-032
@@ -15,6 +16,7 @@ Standard DoD: see [../README.md](../README.md).
 **DEFINITION OF DONE:** Standard DoD + API_DOCUMENTATION.md updated.
 
 ---
+
 **TICKET ID:** TKT-058
 **TICKET TITLE:** Lesson progress aggregation and progress read API
 **EPIC:** 09 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-057
@@ -27,6 +29,7 @@ Standard DoD: see [../README.md](../README.md).
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-059
 **TICKET TITLE:** Connect lesson player to attempts and progress
 **EPIC:** 09 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-058, TKT-043, TKT-051
@@ -39,6 +42,7 @@ Standard DoD: see [../README.md](../README.md).
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-060
 **TICKET TITLE:** Break reminder (parent-set, calm nudge)
 **EPIC:** 09 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-043, TKT-025, TKT-031

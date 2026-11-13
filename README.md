@@ -2,24 +2,24 @@
 
 Interactive, play-based learning web app for toddlers (ages 2–5), with a parent-managed account and a separate parent dashboard. Working name.
 
-> **Status: planning complete, implementation not started.** Everything below describing commands or services is the *target* setup and becomes accurate as tickets land (see `TASKS.md`).
+> **Status: planning complete, implementation not started.** Everything below describing commands or services is the _target_ setup and becomes accurate as tickets land (see `TASKS.md`).
 
 ## Documentation
 
-| Doc | Purpose |
-|---|---|
-| [docs/PRD.md](docs/PRD.md) | Product requirements (FR/NFR, scope, open questions) |
-| [docs/USER_STORIES.md](docs/USER_STORIES.md) | User stories and acceptance criteria |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture |
-| [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | Schema and Prisma proposal |
-| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | Planned API contract |
-| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Design standards |
-| [docs/SECURITY.md](docs/SECURITY.md) | Security, privacy, child safety |
-| [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) | Milestones and order |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Decision log (ADRs) |
-| [tickets/](tickets/README.md) | Ticket system and 88-ticket backlog |
-| [TASKS.md](TASKS.md) · [CHANGELOG.md](CHANGELOG.md) | Progress and changes |
-| [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) | Instructions for contributors and AI agents |
+| Doc                                                        | Purpose                                              |
+| ---------------------------------------------------------- | ---------------------------------------------------- |
+| [docs/PRD.md](docs/PRD.md)                                 | Product requirements (FR/NFR, scope, open questions) |
+| [docs/USER_STORIES.md](docs/USER_STORIES.md)               | User stories and acceptance criteria                 |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)               | System architecture                                  |
+| [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md)         | Schema and Prisma proposal                           |
+| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md)     | Planned API contract                                 |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)             | Design standards                                     |
+| [docs/SECURITY.md](docs/SECURITY.md)                       | Security, privacy, child safety                      |
+| [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) | Milestones and order                                 |
+| [docs/DECISIONS.md](docs/DECISIONS.md)                     | Decision log (ADRs)                                  |
+| [tickets/](tickets/README.md)                              | Ticket system and 88-ticket backlog                  |
+| [TASKS.md](TASKS.md) · [CHANGELOG.md](CHANGELOG.md)        | Progress and changes                                 |
+| [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md)            | Instructions for contributors and AI agents          |
 
 ## Stack
 

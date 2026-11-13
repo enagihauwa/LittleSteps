@@ -13,64 +13,72 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 - Rate limits (initial): auth endpoints 5–10 req/min/IP (+ per-email lockout backoff); general 120 req/min.
 
 ## Health
-| Method | Path | Auth | Ticket |
-|---|---|---|---|
-| GET | /health | Public | 008 |
-| GET | /health/ready | Public | 008 |
+
+| Method | Path          | Auth   | Ticket |
+| ------ | ------------- | ------ | ------ |
+| GET    | /health       | Public | 008    |
+| GET    | /health/ready | Public | 008    |
 
 ## Auth (TKT-022–027)
-| Method | Path | Auth | Purpose |
-|---|---|---|---|
-| POST | /auth/register | Public | Create parent; body `{ email, password, displayName, consent: { privacyNoticeVersion, termsVersion, parentalConsent: true } }` |
-| POST | /auth/login | Public | `{ email, password }` → sets cookies |
-| POST | /auth/refresh | Public (refresh cookie) | Rotate refresh token |
-| POST | /auth/logout | Parent | Revoke current session |
-| POST | /auth/password-reset/request | Public | `{ email }` → always 202 |
-| POST | /auth/password-reset/confirm | Public | `{ token, newPassword }` |
-| GET | /consent/current | Public | Current policy versions |
+
+| Method | Path                         | Auth                    | Purpose                                                                                                                        |
+| ------ | ---------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| POST   | /auth/register               | Public                  | Create parent; body `{ email, password, displayName, consent: { privacyNoticeVersion, termsVersion, parentalConsent: true } }` |
+| POST   | /auth/login                  | Public                  | `{ email, password }` → sets cookies                                                                                           |
+| POST   | /auth/refresh                | Public (refresh cookie) | Rotate refresh token                                                                                                           |
+| POST   | /auth/logout                 | Parent                  | Revoke current session                                                                                                         |
+| POST   | /auth/password-reset/request | Public                  | `{ email }` → always 202                                                                                                       |
+| POST   | /auth/password-reset/confirm | Public                  | `{ token, newPassword }`                                                                                                       |
+| GET    | /consent/current             | Public                  | Current policy versions                                                                                                        |
 
 ## Parent profile (TKT-025)
-| Method | Path | Purpose |
-|---|---|---|
-| GET | /me | Current parent |
-| PATCH | /me | Update displayName, breakReminderMinutes |
-| POST | /me/change-password | `{ currentPassword, newPassword }` |
-| DELETE | /me | `{ password }` — deletes account and all data |
-| GET | /me/export | Export all data (JSON) — TKT-070 |
+
+| Method | Path                | Purpose                                       |
+| ------ | ------------------- | --------------------------------------------- |
+| GET    | /me                 | Current parent                                |
+| PATCH  | /me                 | Update displayName, breakReminderMinutes      |
+| POST   | /me/change-password | `{ currentPassword, newPassword }`            |
+| DELETE | /me                 | `{ password }` — deletes account and all data |
+| GET    | /me/export          | Export all data (JSON) — TKT-070              |
 
 ## Children (TKT-032)
-| Method | Path | Purpose |
-|---|---|---|
-| GET | /children | List own children |
-| POST | /children | `{ nickname, ageGroup, avatarKey }` (max 6) |
-| GET | /children/:childId | Get one |
-| PATCH | /children/:childId | Update |
-| DELETE | /children/:childId | Delete + cascade (`{ password }` required) |
-| GET | /children/:childId/export | Export child data — TKT-070 |
+
+| Method | Path                      | Purpose                                     |
+| ------ | ------------------------- | ------------------------------------------- |
+| GET    | /children                 | List own children                           |
+| POST   | /children                 | `{ nickname, ageGroup, avatarKey }` (max 6) |
+| GET    | /children/:childId        | Get one                                     |
+| PATCH  | /children/:childId        | Update                                      |
+| DELETE | /children/:childId        | Delete + cascade (`{ password }` required)  |
+| GET    | /children/:childId/export | Export child data — TKT-070                 |
 
 ## Content (TKT-035–036)
-| Method | Path | Purpose |
-|---|---|---|
-| GET | /children/:childId/categories | Published categories with progress counts for that child |
-| GET | /children/:childId/categories/:slug/lessons | Lessons (age-filtered) with status and stars |
-| GET | /lessons/:lessonId | Lesson with ordered activities (summary) |
-| GET | /activities/:activityId | Activity with questions and options |
+
+| Method | Path                                        | Purpose                                                  |
+| ------ | ------------------------------------------- | -------------------------------------------------------- |
+| GET    | /children/:childId/categories               | Published categories with progress counts for that child |
+| GET    | /children/:childId/categories/:slug/lessons | Lessons (age-filtered) with status and stars             |
+| GET    | /lessons/:lessonId                          | Lesson with ordered activities (summary)                 |
+| GET    | /activities/:activityId                     | Activity with questions and options                      |
 
 ## Attempts and progress (TKT-057–058)
-| Method | Path | Purpose |
-|---|---|---|
-| POST | /children/:childId/attempts | Start attempt `{ activityId }` |
-| POST | /children/:childId/attempts/:attemptId/complete | Submit `{ answers[], hintsUsed, retries }` → `{ stars, lessonProgress, newRewards[] }` |
-| GET | /children/:childId/progress | Per-category and per-lesson progress |
+
+| Method | Path                                            | Purpose                                                                                |
+| ------ | ----------------------------------------------- | -------------------------------------------------------------------------------------- |
+| POST   | /children/:childId/attempts                     | Start attempt `{ activityId }`                                                         |
+| POST   | /children/:childId/attempts/:attemptId/complete | Submit `{ answers[], hintsUsed, retries }` → `{ stars, lessonProgress, newRewards[] }` |
+| GET    | /children/:childId/progress                     | Per-category and per-lesson progress                                                   |
 
 ## Rewards (TKT-062)
-| Method | Path | Purpose |
-|---|---|---|
-| GET | /children/:childId/rewards | Catalogue with earned flags and dates |
+
+| Method | Path                       | Purpose                               |
+| ------ | -------------------------- | ------------------------------------- |
+| GET    | /children/:childId/rewards | Catalogue with earned flags and dates |
 
 ## Parent dashboard (TKT-064–065)
-| Method | Path | Purpose |
-|---|---|---|
-| GET | /children/:childId/dashboard/summary | Stars, lessons completed, categories explored, rewards |
-| GET | /children/:childId/dashboard/history | Paginated attempts |
-| GET | /children/:childId/dashboard/practice | Rule-based practice suggestions |
+
+| Method | Path                                  | Purpose                                                |
+| ------ | ------------------------------------- | ------------------------------------------------------ |
+| GET    | /children/:childId/dashboard/summary  | Stars, lessons completed, categories explored, rewards |
+| GET    | /children/:childId/dashboard/history  | Paginated attempts                                     |
+| GET    | /children/:childId/dashboard/practice | Rule-based practice suggestions                        |

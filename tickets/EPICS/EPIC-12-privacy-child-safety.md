@@ -3,6 +3,7 @@
 Standard DoD: see [../README.md](../README.md). Planning documents here are engineering work, not legal advice.
 
 ---
+
 **TICKET ID:** TKT-069
 **TICKET TITLE:** Privacy notice and terms pages
 **EPIC:** 12 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-017, TKT-027
@@ -15,6 +16,7 @@ Standard DoD: see [../README.md](../README.md). Planning documents here are engi
 **DEFINITION OF DONE:** Standard DoD + SECURITY.md consistent.
 
 ---
+
 **TICKET ID:** TKT-070
 **TICKET TITLE:** Data export and deletion verification
 **EPIC:** 12 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-058, TKT-062, TKT-031
@@ -27,6 +29,7 @@ Standard DoD: see [../README.md](../README.md). Planning documents here are engi
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-071
 **TICKET TITLE:** CSP, security headers and external-link guard
 **EPIC:** 12 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-017, TKT-013
@@ -39,6 +42,7 @@ Standard DoD: see [../README.md](../README.md). Planning documents here are engi
 **DEFINITION OF DONE:** Standard DoD + SECURITY.md updated.
 
 ---
+
 **TICKET ID:** TKT-072
 **TICKET TITLE:** DPIA and NDPA compliance checklist
 **EPIC:** 12 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-069

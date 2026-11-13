@@ -3,6 +3,7 @@
 Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, never diagnostic.
 
 ---
+
 **TICKET ID:** TKT-064
 **TICKET TITLE:** Dashboard summary API
 **EPIC:** 11 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-058, TKT-062
@@ -15,6 +16,7 @@ Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, n
 **DEFINITION OF DONE:** Standard DoD + API docs.
 
 ---
+
 **TICKET ID:** TKT-065
 **TICKET TITLE:** Activity history and practice suggestions API
 **EPIC:** 11 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-064
@@ -27,6 +29,7 @@ Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, n
 **DEFINITION OF DONE:** Standard DoD + API docs.
 
 ---
+
 **TICKET ID:** TKT-066
 **TICKET TITLE:** Parent dashboard overview page
 **EPIC:** 11 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-064, TKT-016, TKT-033
@@ -39,6 +42,7 @@ Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, n
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-067
 **TICKET TITLE:** Progress report page
 **EPIC:** 11 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-066
@@ -51,6 +55,7 @@ Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, n
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-068
 **TICKET TITLE:** Activity history and practice panel UI
 **EPIC:** 11 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-065, TKT-066

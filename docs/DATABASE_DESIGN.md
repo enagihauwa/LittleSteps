@@ -277,12 +277,12 @@ Notes: Prisma version and `url`/config style (Prisma 6 vs. 7 `prisma.config.ts`)
 
 ## 4. Deletion behaviour
 
-| Parent → | Behaviour |
-|---|---|
-| Parent deleted | Cascade: children, sessions, reset tokens, consents, and (via Child) progress, attempts, child rewards |
-| Child deleted | Cascade: progress, attempts, child rewards |
-| Category/Lesson/Activity/Reward | `Restrict` if referenced; retire with `isPublished=false`/`isActive=false` |
-| Question → AnswerOption, Activity → Question | Cascade (content internal) |
+| Parent →                                     | Behaviour                                                                                              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Parent deleted                               | Cascade: children, sessions, reset tokens, consents, and (via Child) progress, attempts, child rewards |
+| Child deleted                                | Cascade: progress, attempts, child rewards                                                             |
+| Category/Lesson/Activity/Reward              | `Restrict` if referenced; retire with `isPublished=false`/`isActive=false`                             |
+| Question → AnswerOption, Activity → Question | Cascade (content internal)                                                                             |
 
 Retention: expired/revoked sessions and used/expired reset tokens are purged by a scheduled cleanup (ticket TKT-087 or earlier housekeeping in TKT-023).
 

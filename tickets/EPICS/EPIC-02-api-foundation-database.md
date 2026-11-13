@@ -3,6 +3,7 @@
 Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable test harness. Standard DoD: see [../README.md](../README.md).
 
 ---
+
 **TICKET ID:** TKT-007
 **TICKET TITLE:** Scaffold NestJS app with typed, validated configuration
 **EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002, TKT-004
@@ -15,6 +16,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-008
 **TICKET TITLE:** API common infrastructure (validation, errors, logging, security headers, health)
 **EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-007
@@ -27,6 +29,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 **DEFINITION OF DONE:** Standard DoD + API_DOCUMENTATION.md conventions confirmed.
 
 ---
+
 **TICKET ID:** TKT-009
 **TICKET TITLE:** Swagger/OpenAPI documentation setup
 **EPIC:** 02 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-008
@@ -39,6 +42,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-010
 **TICKET TITLE:** Prisma setup and identity schema migration (Parent, Child, sessions, consent)
 **EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-007, TKT-004
@@ -51,6 +55,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 **DEFINITION OF DONE:** Standard DoD + DATABASE_DESIGN.md synced.
 
 ---
+
 **TICKET ID:** TKT-011
 **TICKET TITLE:** Content and progress schema migration
 **EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-010
@@ -63,6 +68,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 **DEFINITION OF DONE:** Standard DoD + DATABASE_DESIGN.md synced.
 
 ---
+
 **TICKET ID:** TKT-012
 **TICKET TITLE:** Backend test harness (test DB, factories, seed utilities)
 **EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-010

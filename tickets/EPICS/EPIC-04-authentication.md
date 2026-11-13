@@ -3,6 +3,7 @@
 Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../README.md). Reference: [SECURITY.md](../../docs/SECURITY.md).
 
 ---
+
 **TICKET ID:** TKT-022
 **TICKET TITLE:** Parent registration endpoint
 **EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-008, TKT-010, TKT-012
@@ -15,6 +16,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **DEFINITION OF DONE:** Standard DoD + API_DOCUMENTATION.md updated.
 
 ---
+
 **TICKET ID:** TKT-023
 **TICKET TITLE:** Login, logout and refresh with cookie sessions
 **EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-022
@@ -27,6 +29,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **DEFINITION OF DONE:** Standard DoD + test helper for authenticated agent completed in TKT-012 harness.
 
 ---
+
 **TICKET ID:** TKT-024
 **TICKET TITLE:** Global AuthGuard, CurrentParent decorator and sensitive-endpoint throttling
 **EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-023
@@ -39,6 +42,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-025
 **TICKET TITLE:** Parent profile endpoints (get, update, change password, delete account)
 **EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-024
@@ -51,6 +55,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **DEFINITION OF DONE:** Standard DoD + API_DOCUMENTATION.md updated.
 
 ---
+
 **TICKET ID:** TKT-026
 **TICKET TITLE:** Password reset API and mail abstraction
 **EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-024, TKT-004
@@ -63,6 +68,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-027
 **TICKET TITLE:** Consent records and policy versioning
 **EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-022
@@ -75,6 +81,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-028
 **TICKET TITLE:** Registration page with consent
 **EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-016, TKT-017, TKT-020, TKT-027
@@ -87,6 +94,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-029
 **TICKET TITLE:** Login, logout and route protection
 **EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-028
@@ -99,6 +107,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-030
 **TICKET TITLE:** Password reset pages
 **EPIC:** 04 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-026, TKT-029
@@ -111,6 +120,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **DEFINITION OF DONE:** Standard DoD.
 
 ---
+
 **TICKET ID:** TKT-031
 **TICKET TITLE:** Parent settings page
 **EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-025, TKT-029

@@ -15,7 +15,7 @@ Hierarchy: PROJECT → EPIC (`tickets/EPICS/EPIC-NN-*.md`) → TICKET (`TKT-NNN`
 - Documentation updated (affected docs/, API_DOCUMENTATION.md, CHANGELOG.md).
 - Changes committed to Git on a `feature/TKT-xxx-slug` branch; ticket file and TASKS.md updated; commit reference recorded in COMPLETED.md.
 
-Ticket entries below write "Standard DoD" and list only the *extra* items.
+Ticket entries below write "Standard DoD" and list only the _extra_ items.
 
 ## Workflow
 

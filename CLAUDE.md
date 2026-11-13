@@ -3,12 +3,15 @@
 Read [AGENTS.md](AGENTS.md) first; it applies in full. This file adds Claude-specific guidance.
 
 ## Project
+
 LittleSteps: toddler learning web app (pnpm monorepo: `apps/web` Next.js, `apps/api` NestJS, `packages/shared`, root `prisma/`). Plan: [docs/PRD.md](docs/PRD.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Tickets: [tickets/BACKLOG.md](tickets/BACKLOG.md).
 
 ## Current phase
+
 Planning delivered; **do not write application code until the user approves the plan.** After approval, work tickets in backlog order starting with TKT-001.
 
 ## Working rules
+
 - Environment: Windows 11, PowerShell/Git Bash, Node 24, pnpm 10, Docker, local PostgreSQL 18 also installed (Docker Postgres uses host port 5433 to avoid conflict). Use forward-slash paths in scripts; keep scripts cross-platform.
 - Before editing, read existing files; never overwrite work you haven't understood.
 - Verify, don't assume: run tests/lint/typecheck and quote real results. Check current stable versions of Next, Nest, Prisma before pinning (ADR-012); read their docs for breaking changes.
@@ -20,4 +23,5 @@ Planning delivered; **do not write application code until the user approves the 
 - Commit trailer: follow the attribution configured for the session.
 
 ## Definition of done reminder
+
 Acceptance criteria met and verified · tests pass · docs/CHANGELOG/TASKS/ticket files updated · committed on the ticket branch.
