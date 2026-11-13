@@ -36,3 +36,12 @@
 - **Not verified:** the exact `.env.example` values for the API are only exercised once TKT-007/010 consume them (the connection strings were validated manually with psql). Other projects' containers on ports 5433/1025/8025 were left untouched.
 - **Commit:** see `git log` on `feature/TKT-004-local-dev-env`, merged to `main`.
 - **Next:** TKT-006 (`packages/shared`).
+
+## TKT-006 — Create `packages/shared` (types, enums, constants) (2026-11-13)
+
+- **Implemented:** `@littlesteps/shared` with: enums as const arrays + types mirroring the planned Prisma enums (age groups, activity types, progress/attempt statuses, reward types/rules, consent types, category slugs); constants (10 fixed avatar keys, `LIMITS` for children/nickname/password/break reminder/stars/pagination, age-group labels/order, `isAgeAppropriate`); error codes and `ApiErrorBody`/`Paginated` types; zod schemas (email, password length, display name, nickname, age group, avatar, `childInputSchema`, break reminder, pagination query). Built with `tsup` to ESM+CJS with `.d.ts`; types resolved from `src` (ADR-017). `@littlesteps/shared` added as a `workspace:*` dependency of `apps/api` and `apps/web`.
+- **Files:** `packages/shared/{package.json,tsconfig.json,tsup.config.ts,src/*}`, `apps/{api,web}/package.json`, `pnpm-lock.yaml`, `docs/DECISIONS.md`.
+- **Tests (real runs):** Vitest 10/10 passing (enums/constants, age check, email normalisation, password/nickname bounds, child schema accept/reject, extra personal fields stripped, pagination defaults/caps); `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm build` pass; built output imported successfully from a CommonJS consumer (`require`, in `apps/api`) and an ESM consumer (`import`, in `apps/web`).
+- **Not verified / notes:** the dependency only has runtime consumers once the Nest and Next apps exist (TKT-007, TKT-013); `esbuild` build script was not explicitly approved in pnpm and `tsup` worked regardless (prebuilt binary).
+- **Commit:** see `git log` on `feature/TKT-006-shared-package`, merged to `main`.
+- **Next:** TKT-005 (GitHub Actions CI), or TKT-007 (NestJS scaffold).

@@ -2,5 +2,8 @@
   "name": "@littlesteps/api",
   "version": "0.0.0",
   "private": true,
-  "description": "Placeholder workspace - scaffolded in a later ticket"
+  "description": "Placeholder workspace - scaffolded in a later ticket",
+  "dependencies": {
+    "@littlesteps/shared": "workspace:*"
+  }
 }

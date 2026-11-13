@@ -58,7 +58,7 @@ Goal: a clean monorepo with tooling, a reproducible local environment, CI and a 
 
 **TICKET ID:** TKT-005
 **TICKET TITLE:** GitHub Actions CI pipeline
-**EPIC:** 01 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-003
+**EPIC:** 01 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-003
 
 **DESCRIPTION / OBJECTIVE:** Automated checks on every push/PR.
 **SCOPE:** `.github/workflows/ci.yml`: install (pnpm cache), lint, typecheck, test, build; Postgres service for integration tests; `pnpm audit --prod` (non-blocking initially); secret scanning step (gitleaks action) ; Dependabot config.

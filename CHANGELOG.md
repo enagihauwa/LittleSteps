@@ -14,5 +14,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - pnpm workspace, TypeScript base config and placeholder packages (TKT-002).
 - ESLint, Prettier, EditorConfig and husky pre-commit hooks (TKT-003).
 - Docker Compose dev stack (Postgres 17, Mailpit), env examples and infra scripts (TKT-004).
+- `@littlesteps/shared` package: enums, constants, error types, zod schemas (TKT-006).
 
 No application code yet.
