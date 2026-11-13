@@ -19,22 +19,22 @@ Parent-managed accounts · data minimisation · default-deny authorisation · no
 
 ## 3. Requirement checklist (from brief §8) and planned implementation
 
-| #   | Requirement                           | Plan / Ticket                                                                                        |
-| --- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 1   | Parent-managed accounts               | Children have no credentials (TKT-032, 034)                                                          |
-| 2   | Secure auth and hashing               | Argon2id, JWT cookies (TKT-022–024)                                                                  |
-| 3   | Strict authorisation                  | Global AuthGuard, ownership helper (TKT-024, 032, 076)                                               |
-| 4   | Parent–child isolation                | Isolation suite (TKT-076)                                                                            |
-| 5   | Validation and sanitisation           | Global ValidationPipe whitelist; trim/length limits; React escaping; no raw HTML rendering (TKT-008) |
-| 6   | Rate limiting                         | `@nestjs/throttler` on auth/reset/delete (TKT-024)                                                   |
-| 7   | Secure API config                     | helmet, CORS allow-list, body size limits, disabled `x-powered-by` (TKT-008)                         |
-| 8–9 | Env secrets, no hardcoded credentials | Env schema validation; secret scanning in CI (TKT-004, 005, 007)                                     |
-| 10  | No public child profiles              | No public routes expose child data (TKT-076)                                                         |
-| 11  | No child messaging                    | Out of scope by design; documented                                                                   |
-| 12  | No unrestricted external links        | CSP `default-src 'self'`, ESLint rule and tests banning external anchors in `(child)` (TKT-071)      |
-| 13  | No unnecessary PII                    | Nickname/age group/avatar only (TKT-010)                                                             |
-| 14  | Consent and privacy notices           | ConsentRecord, notice pages (TKT-027, 069)                                                           |
-| 15  | Secure media handling                 | No uploads in MVP; allow-listed same-origin assets; ADR required before adding uploads (TKT-036)     |
+| #   | Requirement                           | Plan / Ticket                                                                                                                                            |
+| --- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Parent-managed accounts               | Children have no credentials (TKT-032, 034)                                                                                                              |
+| 2   | Secure auth and hashing               | Argon2id, JWT cookies (TKT-022–024)                                                                                                                      |
+| 3   | Strict authorisation                  | Global AuthGuard, ownership helper (TKT-024, 032, 076)                                                                                                   |
+| 4   | Parent–child isolation                | Isolation suite (TKT-076)                                                                                                                                |
+| 5   | Validation and sanitisation           | Global ValidationPipe (whitelist + reject unknown properties), 100 kB body limit, React escaping, no raw HTML rendering; API side implemented in TKT-008 |
+| 6   | Rate limiting                         | `@nestjs/throttler` on auth/reset/delete (TKT-024)                                                                                                       |
+| 7   | Secure API config                     | helmet, CORS allow-list, body size limits, disabled `x-powered-by` (TKT-008)                                                                             |
+| 8–9 | Env secrets, no hardcoded credentials | Env schema validation; secret scanning in CI (TKT-004, 005, 007)                                                                                         |
+| 10  | No public child profiles              | No public routes expose child data (TKT-076)                                                                                                             |
+| 11  | No child messaging                    | Out of scope by design; documented                                                                                                                       |
+| 12  | No unrestricted external links        | CSP `default-src 'self'`, ESLint rule and tests banning external anchors in `(child)` (TKT-071)                                                          |
+| 13  | No unnecessary PII                    | Nickname/age group/avatar only (TKT-010)                                                                                                                 |
+| 14  | Consent and privacy notices           | ConsentRecord, notice pages (TKT-027, 069)                                                                                                               |
+| 15  | Secure media handling                 | No uploads in MVP; allow-listed same-origin assets; ADR required before adding uploads (TKT-036)                                                         |
 
 ## 4. Password and session policy
 

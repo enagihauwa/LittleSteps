@@ -1,13 +1,49 @@
-import type { INestApplication } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import cookieParser from "cookie-parser";
+import helmet from "helmet";
+import { Logger } from "nestjs-pino";
+
+import type { Env } from "./config/env.schema";
 
 export const API_PREFIX = "api/v1";
+export const MAX_BODY_SIZE = "100kb";
 
 /**
- * Settings shared by the real server (main.ts) and integration tests, so tests
- * exercise the same configuration. Cross-cutting infrastructure (validation,
- * error filter, logging, security headers) is added in TKT-008.
+ * HTTP-level settings shared by the real server (main.ts) and integration tests, so tests
+ * exercise the same configuration. Error filter, validation pipe and rate limiting are
+ * registered as providers in AppModule/CommonModule.
  */
-export function configureApp(app: INestApplication): void {
+export function configureApp(app: NestExpressApplication): void {
+  const config = app.get<ConfigService<Env, true>>(ConfigService);
+  const webOrigin = new URL(config.get("WEB_BASE_URL", { infer: true })).origin;
+
+  app.useLogger(app.get(Logger));
+
+  // The API only returns JSON: nothing may be loaded or framed from a response.
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        useDefaults: false,
+        directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
+      },
+      crossOriginResourcePolicy: { policy: "same-site" },
+      referrerPolicy: { policy: "no-referrer" },
+    }),
+  );
+  app.use(cookieParser());
+  app.useBodyParser("json", { limit: MAX_BODY_SIZE });
+
+  // Only the web app's origin may call the API from a browser (cookies included).
+  app.enableCors({
+    origin: [webOrigin], // allow-list: other origins get no CORS headers at all
+    credentials: true,
+    methods: ["GET", "POST", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "X-LS-Client", "X-Request-Id"],
+    exposedHeaders: ["X-Request-Id", "Retry-After"],
+    maxAge: 600,
+  });
+
   app.setGlobalPrefix(API_PREFIX);
   app.enableShutdownHooks();
 }

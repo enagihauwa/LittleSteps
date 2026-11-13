@@ -19,7 +19,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 
 **TICKET ID:** TKT-008
 **TICKET TITLE:** API common infrastructure (validation, errors, logging, security headers, health)
-**EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-007
+**EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-007
 
 **DESCRIPTION / OBJECTIVE:** Cross-cutting behaviour every later endpoint relies on.
 **SCOPE:** Global `ValidationPipe` (whitelist, forbidNonWhitelisted, transform); uniform exception filter and error body with request ID; `nestjs-pino` logging with redaction (authorization, cookie, password, token, email); helmet; cookie-parser; strict CORS allow-list; body size limit; `x-powered-by` off; global `ThrottlerModule` defaults; `HealthController` (`/health`, `/health/ready` — DB check wired in TKT-010); graceful shutdown hooks.

@@ -17,5 +17,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - `@littlesteps/shared` package: enums, constants, error types, zod schemas (TKT-006).
 - GitHub Actions CI workflow and Dependabot config (TKT-005); not yet run on GitHub.
 - NestJS 12 API scaffold with validated environment configuration (TKT-007).
+- API common infrastructure: validation, uniform errors, request IDs, redacted structured logging, security headers, CORS allow-list, rate limiting, health probes (TKT-008).
 
 No application code yet.

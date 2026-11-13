@@ -6,18 +6,21 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 
 ## Conventions
 
-- Errors: `{ "statusCode": 400, "error": "Bad Request", "message": "...", "requestId": "...", "details": [{ "field": "email", "message": "..." }] }`
+- Errors (implemented, TKT-008): `{ "statusCode": 400, "error": "Bad Request", "message": "Validation failed", "requestId": "…", "code": "VALIDATION_FAILED", "details": [{ "field": "email", "message": "…" }] }`. `code` is a stable value from `ErrorCode` (`@littlesteps/shared`); `details` is present for validation errors. 5xx responses always use the generic message "Something went wrong" (details are logged server-side with the request ID). Unmatched routes return 404 "Resource not found" without echoing the URL.
+- Request IDs: every response carries `X-Request-Id` (a well-formed caller-supplied `X-Request-Id` is echoed, otherwise a UUID is generated); the same ID is in error bodies and server logs.
+- Validation: unknown body properties are **rejected** (400, field listed), not silently dropped; JSON bodies are limited to 100 kB (413).
+- Security headers: strict `Content-Security-Policy: default-src 'none'`, `nosniff`, `no-referrer`, no `X-Powered-By`. CORS allows only the web origin (`WEB_BASE_URL`) with credentials; other origins receive no CORS headers.
 - Pagination: `?page=1&pageSize=20` → `{ items, page, pageSize, total }`
 - IDs: UUID. Dates: ISO 8601 UTC.
 - Cross-parent access to a child returns **404**.
-- Rate limits (initial): auth endpoints 5–10 req/min/IP (+ per-email lockout backoff); general 120 req/min.
+- Rate limits: default 120 req/min per IP for all routes (implemented, TKT-008; health endpoints exempt), `429` with `Retry-After`. Stricter limits for auth endpoints (5–10 req/min/IP + per-email backoff) arrive in TKT-024. Behind a reverse proxy the real client IP needs `trust proxy` configuration (deployment ticket TKT-085).
 
 ## Health
 
-| Method | Path          | Auth   | Ticket |
-| ------ | ------------- | ------ | ------ |
-| GET    | /health       | Public | 008    |
-| GET    | /health/ready | Public | 008    |
+| Method | Path          | Auth   | Ticket                                                                                                                       |
+| ------ | ------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| GET    | /health       | Public | 008 — `{ "status": "ok" }` (liveness; never touches dependencies)                                                            |
+| GET    | /health/ready | Public | 008 — `200 { status, ok, checks }`, or `503` with each check `up`/`down` (no error details); database check added in TKT-010 |
 
 ## Auth (TKT-022–027)
 

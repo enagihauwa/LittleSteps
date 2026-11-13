@@ -36,5 +36,12 @@ export default tseslint.config(
       "no-console": ["warn", { allow: ["warn", "error"] }],
     },
   },
+  {
+    // Nest's dependency injection reads constructor parameter types at runtime
+    // (emitDecoratorMetadata), so injected classes must stay real value imports.
+    // This rule's autofix would turn them into type-only imports and break DI.
+    files: ["apps/api/**/*.ts"],
+    rules: { "@typescript-eslint/consistent-type-imports": "off" },
+  },
   prettier,
 );
