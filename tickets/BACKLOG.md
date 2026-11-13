@@ -11,7 +11,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 4     | TKT-004 | Local dev environment (Docker Compose, env files)  | 01   | P0  | M      | 002                     | DONE    |
 | 5     | TKT-006 | Create `packages/shared`                           | 01   | P1  | S      | 002                     | DONE    |
 | 6     | TKT-005 | GitHub Actions CI pipeline                         | 01   | P1  | M      | 003                     | DONE    |
-| 7     | TKT-007 | Scaffold NestJS app with validated config          | 02   | P0  | M      | 002, 004                | BACKLOG |
+| 7     | TKT-007 | Scaffold NestJS app with validated config          | 02   | P0  | M      | 002, 004                | DONE    |
 | 8     | TKT-008 | API common infrastructure                          | 02   | P0  | L      | 007                     | BACKLOG |
 | 9     | TKT-009 | Swagger/OpenAPI setup                              | 02   | P1  | S      | 008                     | BACKLOG |
 | 10    | TKT-010 | Prisma setup + identity schema migration           | 02   | P0  | M      | 007, 004                | BACKLOG |

@@ -6,7 +6,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 
 **TICKET ID:** TKT-007
 **TICKET TITLE:** Scaffold NestJS app with typed, validated configuration
-**EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002, TKT-004
+**EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002, TKT-004
 
 **DESCRIPTION / OBJECTIVE:** Create `apps/api` with modular structure and fail-fast environment validation.
 **SCOPE:** Nest app (strict TS), `ConfigModule` with schema validation (zod or class-validator), `/api/v1` global prefix, empty module folders per architecture, Jest config, scripts (`start:dev`, `build`, `test`, `test:e2e`).

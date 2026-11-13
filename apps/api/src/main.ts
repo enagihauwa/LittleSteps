@@ -1,0 +1,24 @@
+import { Logger } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import { NestFactory } from "@nestjs/core";
+
+import { AppModule } from "./app.module";
+import { API_PREFIX, configureApp } from "./app.setup";
+import type { Env } from "./config/env.schema";
+
+async function bootstrap(): Promise<void> {
+  const app = await NestFactory.create(AppModule);
+  configureApp(app);
+
+  const config = app.get<ConfigService<Env, true>>(ConfigService);
+  const port = config.get("PORT", { infer: true });
+  await app.listen(port);
+
+  new Logger("Bootstrap").log(`API listening on port ${port} (prefix /${API_PREFIX})`);
+}
+
+bootstrap().catch((error: unknown) => {
+  // Config errors are readable multi-line messages; print them without a stack trace.
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+});

@@ -16,5 +16,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Docker Compose dev stack (Postgres 17, Mailpit), env examples and infra scripts (TKT-004).
 - `@littlesteps/shared` package: enums, constants, error types, zod schemas (TKT-006).
 - GitHub Actions CI workflow and Dependabot config (TKT-005); not yet run on GitHub.
+- NestJS 12 API scaffold with validated environment configuration (TKT-007).
 
 No application code yet.

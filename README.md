@@ -48,6 +48,16 @@ pnpm dev                       # web on :3000, API on :4000 (docs at /api/docs)
 
 Common scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm e2e`.
 
+### API (available now — TKT-007)
+
+```bash
+cp apps/api/.env.example apps/api/.env     # real .env is git-ignored
+pnpm --filter @littlesteps/shared build    # shared package must be built first
+pnpm --filter @littlesteps/api build && pnpm --filter @littlesteps/api start   # or: start:dev
+```
+
+The API validates its environment at boot and refuses to start with a readable error listing every problem (values are never printed). In production it also rejects placeholder secrets, dev DB credentials, insecure cookies and non-https URLs. Everything is served under `/api/v1`. Tests: `pnpm --filter @littlesteps/api test` (Jest; needs Node ≥ 24.9, see ADR-019). Tests ignore `.env` files. Note: Windows reserves some port ranges (here 4008–4207); the default API port 4000 is fine.
+
 ### Local infrastructure (available now — TKT-004)
 
 | Service       | Host address                                    | Notes                                                                                                                                 |
