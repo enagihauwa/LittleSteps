@@ -5,6 +5,8 @@ import request from "supertest";
 
 import { AppModule } from "../src/app.module";
 import { configureApp } from "../src/app.setup";
+import { PrismaService } from "../src/prisma/prisma.service";
+import { fakePrisma } from "./helpers/fake-prisma";
 import { PRODUCTION_TEST_ENV, TEST_ENV } from "./helpers/test-env";
 
 interface Operation {
@@ -24,7 +26,10 @@ describe("OpenAPI documentation", () => {
 
   async function createApp(env: Record<string, string>): Promise<NestExpressApplication> {
     Object.assign(process.env, env);
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule.register()] }).compile();
+    const moduleRef = await Test.createTestingModule({ imports: [AppModule.register()] })
+      .overrideProvider(PrismaService)
+      .useValue(fakePrisma)
+      .compile();
     const instance = moduleRef.createNestApplication<NestExpressApplication>();
     configureApp(instance);
     await instance.init();

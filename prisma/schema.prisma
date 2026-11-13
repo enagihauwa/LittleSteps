@@ -1,0 +1,111 @@
+// LittleSteps database schema. Design rationale: docs/DATABASE_DESIGN.md.
+// Identity models (this file, TKT-010); content and progress models are added in TKT-011.
+//
+// Prisma 7: the connection URL lives in prisma.config.ts, not here.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../apps/api/src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AgeGroup {
+  AGE_2
+  AGE_3
+  AGE_4
+  AGE_5
+}
+
+enum ConsentType {
+  PRIVACY_NOTICE
+  TERMS
+  PARENTAL_CONSENT
+}
+
+/// A parent/guardian account. The only kind of account: children never have credentials.
+model Parent {
+  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// Stored trimmed and lower-cased (enforced by a CHECK constraint in the migration).
+  email                String   @unique
+  passwordHash         String
+  displayName          String   @db.VarChar(60)
+  /// Minutes of continuous play before a calm break reminder; null = off. CHECK 5..120.
+  breakReminderMinutes Int?     @default(20)
+  createdAt            DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime @updatedAt @db.Timestamptz(3)
+
+  children    Child[]
+  sessions    RefreshSession[]
+  resetTokens PasswordResetToken[]
+  consents    ConsentRecord[]
+}
+
+/// One refresh token per row. Tokens rotate on every use; `familyId` groups a rotation chain
+/// so reuse of an old token can revoke the whole family.
+model RefreshSession {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  parentId  String    @db.Uuid
+  familyId  String    @db.Uuid
+  /// SHA-256 of the opaque token; the token itself is never stored.
+  tokenHash String    @unique
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+
+  parent Parent @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@index([parentId])
+  @@index([familyId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  parentId  String    @db.Uuid
+  /// SHA-256 of the emailed token; the token itself is never stored.
+  tokenHash String    @unique
+  expiresAt DateTime  @db.Timestamptz(3)
+  usedAt    DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+
+  parent Parent @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@index([parentId])
+  @@index([expiresAt])
+}
+
+/// Evidence of the policy versions a parent accepted. Deliberately no IP address or device data.
+model ConsentRecord {
+  id         String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  parentId   String      @db.Uuid
+  type       ConsentType
+  /// Policy version, e.g. "2026-11-01".
+  version    String      @db.VarChar(20)
+  acceptedAt DateTime    @default(now()) @db.Timestamptz(3)
+
+  parent Parent @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@index([parentId, type])
+}
+
+/// A child profile managed by a parent. Data minimisation: nickname, age group and avatar only.
+model Child {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  parentId  String   @db.Uuid
+  nickname  String   @db.VarChar(20)
+  ageGroup  AgeGroup
+  /// Key from the fixed avatar list in @littlesteps/shared (validated in the API).
+  avatarKey String   @db.VarChar(40)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  parent Parent @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@unique([parentId, nickname])
+  @@index([parentId])
+}

@@ -58,6 +58,21 @@ pnpm --filter @littlesteps/api build && pnpm --filter @littlesteps/api start   #
 
 The API validates its environment at boot and refuses to start with a readable error listing every problem (values are never printed). In production it also rejects placeholder secrets, dev DB credentials, insecure cookies and non-https URLs. Everything is served under `/api/v1`. Health probes: `GET /api/v1/health` (liveness) and `/api/v1/health/ready` (readiness). Logs are structured JSON (pretty in development; `LOG_LEVEL` configurable) with credentials, cookies, tokens and emails redacted and query strings dropped. Tests: `pnpm --filter @littlesteps/api test` (Jest; needs Node ≥ 24.9, see ADR-019). Tests ignore `.env` files. Note: Windows reserves port ranges that can change after a reboot (here 4008–4407 and 4506–4605); the default API port 4800 is fine.
 
+### Database (available now — TKT-010)
+
+Schema: `prisma/schema.prisma`; migrations: `prisma/migrations/`; design notes: `docs/DATABASE_DESIGN.md`. Run Prisma commands from the repo root through the scripts (they read `DATABASE_URL` from `apps/api/.env` or the environment):
+
+```bash
+pnpm infra:up                    # database must be running
+pnpm db:migrate                  # create/apply a migration in development (prisma migrate dev)
+pnpm db:migrate:deploy           # apply existing migrations (CI/production)
+pnpm db:status                   # show migration status
+pnpm db:reset                    # DROPS and recreates the dev database (local data only)
+pnpm db:generate                 # regenerate the Prisma client (also runs on install)
+```
+
+The generated client (`apps/api/src/generated/`) is git-ignored. Tests: `pnpm --filter @littlesteps/api test:unit` needs no database; `test:db` needs `pnpm infra:up` and applies migrations to the `littlesteps_test` database first (it refuses to run against any database whose name does not end in `_test`). `pnpm test` runs both.
+
 ### API documentation (available now — TKT-009)
 
 When not in production the API serves Swagger UI at http://localhost:4800/api/docs (raw spec at `/api/docs-json`, `/api/docs-yaml`). In production these routes return 404. Export the spec to a file with `pnpm --filter @littlesteps/api openapi:export [path]` (writes `apps/api/openapi.json` by default; git-ignored). Add `@ApiTags(API_TAGS.X)`, `@ApiOperation` and DTOs with `@ApiProperty` to every new endpoint; a test validates the generated document.
@@ -73,7 +88,7 @@ When not in production the API serves Swagger UI at http://localhost:4800/api/do
 - Services bind to `127.0.0.1` only.
 - `pnpm infra:down` stops the services and keeps data. **`pnpm infra:reset` deletes the dev database volume** (and re-creates the test databases) — local data only.
 - The test databases are created by `docker/postgres/init/` only when the data volume is first created; after changing that script run `pnpm infra:reset`.
-- Prisma connection strings use `?schema=public` (Prisma-specific); plain `psql` needs the URL without it.
+- Connection strings are plain `postgresql://user:password@host:port/database` URLs.
 
 ## Principles
 

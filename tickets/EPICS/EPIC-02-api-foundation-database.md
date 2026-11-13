@@ -45,7 +45,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 
 **TICKET ID:** TKT-010
 **TICKET TITLE:** Prisma setup and identity schema migration (Parent, Child, sessions, consent)
-**EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-007, TKT-004
+**EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-007, TKT-004
 
 **DESCRIPTION / OBJECTIVE:** Introduce Prisma and the first migration.
 **SCOPE:** Verify current stable Prisma and config conventions (ADR-012); `prisma/schema.prisma` at repo root with generator/datasource and models Parent, RefreshSession, PasswordResetToken, ConsentRecord, Child + enums; CHECK constraints via SQL in migration; `PrismaModule`/`PrismaService` with shutdown hooks; readiness check uses DB; scripts `db:migrate`, `db:generate`, `db:reset`.

@@ -9,6 +9,7 @@ import { buildPinoHttpOptions } from "./common/logging/logger.config";
 import type { Env } from "./config/env.schema";
 import { parseEnv } from "./config/env.schema";
 import { HealthModule } from "./health/health.module";
+import { PrismaModule } from "./prisma/prisma.module";
 
 /**
  * Root module. Built through `register()` so the environment is validated when the app is
@@ -40,6 +41,7 @@ export class AppModule {
         ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
         CommonModule,
         HealthModule,
+        PrismaModule,
       ],
       providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
     };

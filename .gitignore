@@ -42,3 +42,6 @@ Thumbs.db
 
 # Generated OpenAPI export (pnpm --filter @littlesteps/api openapi:export)
 apps/api/openapi.json
+
+# Generated Prisma client (pnpm db:generate)
+apps/api/src/generated/

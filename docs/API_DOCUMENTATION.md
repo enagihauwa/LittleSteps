@@ -17,10 +17,10 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 
 ## Health
 
-| Method | Path          | Auth   | Ticket                                                                                                                       |
-| ------ | ------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| GET    | /health       | Public | 008 — `{ "status": "ok" }` (liveness; never touches dependencies)                                                            |
-| GET    | /health/ready | Public | 008 — `200 { status, ok, checks }`, or `503` with each check `up`/`down` (no error details); database check added in TKT-010 |
+| Method | Path          | Auth   | Ticket                                                                                                                                          |
+| ------ | ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | /health       | Public | 008 — `{ "status": "ok" }` (liveness; never touches dependencies)                                                                               |
+| GET    | /health/ready | Public | 008 — `200 { status, ok, checks }`, or `503` with each check `up`/`down` (no error details); includes a `database` check (implemented, TKT-010) |
 
 ## Auth (TKT-022–027)
 

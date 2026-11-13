@@ -12,6 +12,7 @@ export default tseslint.config(
       "**/build/**",
       "**/.next/**",
       "**/coverage/**",
+      "**/generated/**",
       "**/playwright-report/**",
       "**/test-results/**",
       "pnpm-lock.yaml",
