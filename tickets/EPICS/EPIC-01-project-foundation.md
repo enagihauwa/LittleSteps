@@ -5,7 +5,7 @@ Goal: a clean monorepo with tooling, a reproducible local environment, CI and a 
 ---
 **TICKET ID:** TKT-001
 **TICKET TITLE:** Initialise Git repository and project conventions
-**EPIC:** 01 · **PRIORITY:** P0 · **STATUS:** READY · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** Plan approval
+**EPIC:** 01 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** Plan approval
 
 **DESCRIPTION / OBJECTIVE:** Create the repository baseline so all later work is tracked and secrets are never committed.
 **SCOPE:** `git init` (branch `main`); `.gitignore` (node_modules, .env*, build output, Prisma/Playwright artefacts, OS/editor files; keep `.env.example`); `.gitattributes` (LF); `LICENSE` decision (default: none / "UNLICENSED" until user decides); first commit of planning docs; document branch and commit conventions.

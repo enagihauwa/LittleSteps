@@ -9,4 +9,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Ticket system and 88-ticket backlog across 14 epics (`tickets/`).
 - README, AGENTS.md, CLAUDE.md, TASKS.md.
 
+- Git repository initialised with ignore and line-ending rules (TKT-001).
+
 No application code yet.
