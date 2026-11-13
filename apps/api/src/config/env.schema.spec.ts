@@ -43,7 +43,7 @@ describe("parseEnv", () => {
     const { NODE_ENV: _n, PORT: _p, COOKIE_SECURE: _c, ...rest } = validDev;
     const env = parseEnv(rest);
     expect(env.NODE_ENV).toBe("development");
-    expect(env.PORT).toBe(4000);
+    expect(env.PORT).toBe(4800);
     expect(env.COOKIE_SECURE).toBe(false);
   });
 

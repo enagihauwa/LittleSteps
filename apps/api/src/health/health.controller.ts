@@ -1,13 +1,17 @@
 import { Controller, Get, Res } from "@nestjs/common";
+import { ApiOkResponse, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { SkipThrottle } from "@nestjs/throttler";
 import type { Response } from "express";
 
-import { type ReadinessResult, ReadinessService } from "./readiness.service";
+import { API_TAGS } from "../openapi/openapi";
+import { LivenessDto, ReadinessDto } from "./health.dto";
+import { ReadinessService } from "./readiness.service";
 
 /**
  * Liveness and readiness probes for uptime monitors and the hosting platform.
  * They must stay unauthenticated; the auth guard (TKT-024) marks them @Public().
  */
+@ApiTags(API_TAGS.HEALTH)
 @SkipThrottle()
 @Controller("health")
 export class HealthController {
@@ -15,15 +19,24 @@ export class HealthController {
 
   /** Process is up. Never touches dependencies. */
   @Get()
-  live(): { status: "ok" } {
+  @ApiOperation({
+    summary: "Liveness probe",
+    description: "Returns 200 while the process is running.",
+  })
+  @ApiOkResponse({ type: LivenessDto })
+  live(): LivenessDto {
     return { status: "ok" };
   }
 
   /** Process can serve traffic: all registered dependency checks pass. */
   @Get("ready")
-  async ready(
-    @Res({ passthrough: true }) res: Response,
-  ): Promise<ReadinessResult & { status: string }> {
+  @ApiOperation({
+    summary: "Readiness probe",
+    description: "Returns 200 when all dependency checks pass, otherwise 503 (same body shape).",
+  })
+  @ApiOkResponse({ type: ReadinessDto })
+  @ApiResponse({ status: 503, description: "A dependency is down.", type: ReadinessDto })
+  async ready(@Res({ passthrough: true }) res: Response): Promise<ReadinessDto> {
     const result = await this.readiness.run();
     res.status(result.ok ? 200 : 503);
     return { status: result.ok ? "ok" : "unavailable", ...result };

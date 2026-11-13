@@ -10,7 +10,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 
 **DESCRIPTION / OBJECTIVE:** Create `apps/api` with modular structure and fail-fast environment validation.
 **SCOPE:** Nest app (strict TS), `ConfigModule` with schema validation (zod or class-validator), `/api/v1` global prefix, empty module folders per architecture, Jest config, scripts (`start:dev`, `build`, `test`, `test:e2e`).
-**IMPLEMENTATION NOTES:** Production mode rejects placeholder/weak secrets and missing vars. Port default 4000.
+**IMPLEMENTATION NOTES:** Production mode rejects placeholder/weak secrets and missing vars. Port default 4800 (4000 is used by other local projects; 4008–4407 is reserved by Windows here).
 **ACCEPTANCE CRITERIA:** API starts with valid env; fails with a clear message with missing/invalid env; `GET /api/v1` returns 404 JSON (no stack traces); Jest sample test passes.
 **TESTING REQUIREMENTS:** Unit tests for env validation (valid, missing, weak-in-production).
 **DEFINITION OF DONE:** Standard DoD.
@@ -32,7 +32,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 
 **TICKET ID:** TKT-009
 **TICKET TITLE:** Swagger/OpenAPI documentation setup
-**EPIC:** 02 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-008
+**EPIC:** 02 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-008
 
 **DESCRIPTION / OBJECTIVE:** Serve interactive API docs and a JSON spec.
 **SCOPE:** `@nestjs/swagger` at `/api/docs` (disabled or protected in production — decision recorded), cookie auth scheme documentation, tags per module, export of `openapi.json` via script.

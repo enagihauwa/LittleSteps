@@ -17,6 +17,7 @@ Planning delivered; **do not write application code until the user approves the 
 - Verify, don't assume: run tests/lint/typecheck and quote real results. Check current stable versions of Next, Nest, Prisma before pinning (ADR-012); read their docs for breaking changes.
 - Keep scope tight to the ticket; if you spot extra work, add it to the backlog instead of doing it.
 - Ask the user before: pushing to a remote, creating paid resources, adding analytics/third-party services, changing agreed stack, destructive DB/repo actions, anything affecting child privacy.
+- **Never kill a process by looking up what listens on a port** — other projects' servers run on this machine (a past mistake). Before starting a server check the port is free and abort if not; keep the PID you launched and stop only that PID.
 - Never put real personal data, real secrets, or the user's email in code, tests, fixtures, logs or commits. Dev seed uses clearly fake data (`demo@littlesteps.local`).
 - UI work: follow [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md); child and parent areas look different; verify in a browser (run the app) where the change is visual, and say if you couldn't.
 - Honest reporting: if a test fails, a step is skipped, or something can't be verified (e.g. real iOS device audio), say so plainly.

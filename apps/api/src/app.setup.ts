@@ -5,6 +5,7 @@ import helmet from "helmet";
 import { Logger } from "nestjs-pino";
 
 import type { Env } from "./config/env.schema";
+import { setupOpenApi } from "./openapi/openapi";
 
 export const API_PREFIX = "api/v1";
 export const MAX_BODY_SIZE = "100kb";
@@ -45,5 +46,6 @@ export function configureApp(app: NestExpressApplication): void {
   });
 
   app.setGlobalPrefix(API_PREFIX);
+  setupOpenApi(app, config.get("NODE_ENV", { infer: true }));
   app.enableShutdownHooks();
 }

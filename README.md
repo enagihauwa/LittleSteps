@@ -43,7 +43,7 @@ pnpm infra:up                  # Postgres + Mailpit in Docker (works with no .en
 cp apps/api/.env.example apps/api/.env             # never commit real .env files
 cp apps/web/.env.example apps/web/.env.local
 pnpm db:migrate && pnpm db:seed                    # after TKT-010
-pnpm dev                       # web on :3000, API on :4000 (docs at /api/docs)
+pnpm dev                       # web on :3000, API on :4800 (docs at /api/docs)
 ```
 
 Common scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm e2e`.
@@ -56,7 +56,11 @@ pnpm --filter @littlesteps/shared build    # shared package must be built first
 pnpm --filter @littlesteps/api build && pnpm --filter @littlesteps/api start   # or: start:dev
 ```
 
-The API validates its environment at boot and refuses to start with a readable error listing every problem (values are never printed). In production it also rejects placeholder secrets, dev DB credentials, insecure cookies and non-https URLs. Everything is served under `/api/v1`. Health probes: `GET /api/v1/health` (liveness) and `/api/v1/health/ready` (readiness). Logs are structured JSON (pretty in development; `LOG_LEVEL` configurable) with credentials, cookies, tokens and emails redacted and query strings dropped. Tests: `pnpm --filter @littlesteps/api test` (Jest; needs Node ≥ 24.9, see ADR-019). Tests ignore `.env` files. Note: Windows reserves some port ranges (here 4008–4207); the default API port 4000 is fine.
+The API validates its environment at boot and refuses to start with a readable error listing every problem (values are never printed). In production it also rejects placeholder secrets, dev DB credentials, insecure cookies and non-https URLs. Everything is served under `/api/v1`. Health probes: `GET /api/v1/health` (liveness) and `/api/v1/health/ready` (readiness). Logs are structured JSON (pretty in development; `LOG_LEVEL` configurable) with credentials, cookies, tokens and emails redacted and query strings dropped. Tests: `pnpm --filter @littlesteps/api test` (Jest; needs Node ≥ 24.9, see ADR-019). Tests ignore `.env` files. Note: Windows reserves port ranges that can change after a reboot (here 4008–4407 and 4506–4605); the default API port 4800 is fine.
+
+### API documentation (available now — TKT-009)
+
+When not in production the API serves Swagger UI at http://localhost:4800/api/docs (raw spec at `/api/docs-json`, `/api/docs-yaml`). In production these routes return 404. Export the spec to a file with `pnpm --filter @littlesteps/api openapi:export [path]` (writes `apps/api/openapi.json` by default; git-ignored). Add `@ApiTags(API_TAGS.X)`, `@ApiOperation` and DTOs with `@ApiProperty` to every new endpoint; a test validates the generated document.
 
 ### Local infrastructure (available now — TKT-004)
 

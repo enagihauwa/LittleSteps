@@ -8,19 +8,7 @@ import request from "supertest";
 import { AppModule } from "../src/app.module";
 import { configureApp } from "../src/app.setup";
 import { ReadinessService } from "../src/health/readiness.service";
-
-const TEST_ENV: Record<string, string> = {
-  NODE_ENV: "test",
-  PORT: "4000",
-  LOG_LEVEL: "silent",
-  WEB_BASE_URL: "http://localhost:3000",
-  DATABASE_URL: "postgresql://u:p@localhost:5442/littlesteps_test?schema=public",
-  JWT_ACCESS_SECRET: "test-only-secret-value-that-is-long-enough-1234",
-  COOKIE_SECURE: "false",
-  MAIL_HOST: "localhost",
-  MAIL_PORT: "1125",
-  MAIL_FROM: "Test <test@littlesteps.local>",
-};
+import { TEST_ENV } from "./helpers/test-env";
 
 class EchoDto {
   @IsString()

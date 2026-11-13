@@ -39,3 +39,6 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Generated OpenAPI export (pnpm --filter @littlesteps/api openapi:export)
+apps/api/openapi.json

@@ -1,6 +1,6 @@
 # LittleSteps — API Documentation (planned contract)
 
-Status: **PLANNED** — endpoints listed here are the intended contract. Each ticket updates its section when implemented; the live OpenAPI spec is served at `/api/docs` once TKT-009 is done. Nothing below is implemented yet.
+Status: **PLANNED** — endpoints listed here are the intended contract. Each ticket updates its section when implemented; the live OpenAPI spec is served at `/api/docs` (Swagger UI) and `/api/docs-json` outside production (implemented, TKT-009); `pnpm --filter @littlesteps/api openapi:export` writes it to a file. Nothing below is implemented yet.
 
 Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). State-changing requests require header `X-LS-Client: web`. Default is authenticated; **Public** marks exceptions.
 

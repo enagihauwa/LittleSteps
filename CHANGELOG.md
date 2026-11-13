@@ -18,5 +18,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - GitHub Actions CI workflow and Dependabot config (TKT-005); not yet run on GitHub.
 - NestJS 12 API scaffold with validated environment configuration (TKT-007).
 - API common infrastructure: validation, uniform errors, request IDs, redacted structured logging, security headers, CORS allow-list, rate limiting, health probes (TKT-008).
+- OpenAPI/Swagger documentation (non-production), spec export script and spec validation test (TKT-009). API default port changed to 4800.
 
 No application code yet.
