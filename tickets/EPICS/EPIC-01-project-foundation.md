@@ -71,7 +71,7 @@ Goal: a clean monorepo with tooling, a reproducible local environment, CI and a 
 
 **TICKET ID:** TKT-006
 **TICKET TITLE:** Create `packages/shared` (types, enums, constants)
-**EPIC:** 01 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-002
+**EPIC:** 01 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-002
 
 **DESCRIPTION / OBJECTIVE:** A single source of truth for enums and constants used by both apps.
 **SCOPE:** Package `@littlesteps/shared` built with `tsup` or plain `tsc` (choose simplest); export `AgeGroup`, `ActivityType`, `ProgressStatus`, avatar key list, limits (max children, nickname length), error code type, API DTO types as they appear; Vitest for the package.

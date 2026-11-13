@@ -45,3 +45,12 @@
 - **Not verified / notes:** the dependency only has runtime consumers once the Nest and Next apps exist (TKT-007, TKT-013); `esbuild` build script was not explicitly approved in pnpm and `tsup` worked regardless (prebuilt binary).
 - **Commit:** see `git log` on `feature/TKT-006-shared-package`, merged to `main`.
 - **Next:** TKT-005 (GitHub Actions CI), or TKT-007 (NestJS scaffold).
+
+## TKT-005 — GitHub Actions CI pipeline (2026-11-13)
+
+- **Implemented:** `.github/workflows/ci.yml` (triggers: push to `main`, PRs; concurrency cancel; least-privilege `contents: read`; job `verify`: checkout → pnpm (version from `packageManager`) → Node from `.nvmrc` with pnpm cache → `install --frozen-lockfile` → format:check → lint → build → typecheck → test, with a `postgres:17` service and `TEST_DATABASE_URL` for future integration tests, then a non-blocking `pnpm audit --prod`; job `secret-scan`: full-history gitleaks); `.github/dependabot.yml` (npm, GitHub Actions, Docker; weekly; grouped minor/patch). README CI section.
+- **Files:** `.github/workflows/ci.yml`, `.github/dependabot.yml`, `README.md`, `tickets/BLOCKED.md`, ticket/status files.
+- **Tests (real runs):** `actionlint` (rhysd/actionlint via Docker) passes on the workflow with exit 0; a deliberately broken copy (unknown runner label + undefined context property) was rejected with exit 1; every CI command was run locally in CI order and passed (frozen install, format:check, lint, build, typecheck, test 10/10); `pnpm audit --prod` reported no known vulnerabilities.
+- **Not verified:** the workflow has not run on GitHub (no remote exists; adding one needs user approval). Action major versions come from latest releases; gitleaks-action v3 behaviour is unconfirmed. Recorded in BLOCKED.md as a note, not a blocker.
+- **Commit:** see `git log` on `feature/TKT-005-ci-pipeline`, merged to `main`.
+- **Next:** TKT-007 (NestJS scaffold with validated config). Epic 01 is complete.

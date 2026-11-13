@@ -13,3 +13,7 @@ _No tickets blocked._
 | TKT-005           | GitHub remote repository (user must create or authorise)                 | TKT-005   |
 
 Format when used: `TKT-ID — blocker — date — proposed resolution — owner`.
+
+## Notes
+
+- **TKT-005 (CI):** DONE statically. First green GitHub run is pending a GitHub remote (user action). Until then: action versions (`checkout@v7`, `setup-node@v7`, `pnpm/action-setup@v6`, `gitleaks-action@v3`) were taken from each repo's latest release but not exercised; gitleaks-action v3 inputs are unverified. Consider pinning actions to commit SHAs once the first run is green.

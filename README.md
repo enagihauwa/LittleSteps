@@ -64,3 +64,9 @@ Common scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm e2e`.
 ## Principles
 
 Child safety and privacy first: no ads, no tracking, no child accounts, no external links in the child experience. Business logic lives in the API. Ticket-driven development: no feature without a ticket, no ticket marked DONE without verified acceptance criteria.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests: install (frozen lockfile) → format check → lint → build → typecheck → test (with a Postgres service for future integration tests), plus a non-blocking `pnpm audit --prod` and a gitleaks secret scan over full history. Dependabot (`.github/dependabot.yml`) proposes weekly dependency, Actions and Docker updates. Run the same checks locally with `pnpm format:check && pnpm lint && pnpm build && pnpm typecheck && pnpm test`.
+
+> The workflow has been statically validated (`actionlint`) but has **not yet run on GitHub**: that needs a GitHub remote, which has not been created (see `tickets/BLOCKED.md`).
