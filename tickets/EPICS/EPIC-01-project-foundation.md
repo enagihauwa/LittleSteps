@@ -17,7 +17,7 @@ Goal: a clean monorepo with tooling, a reproducible local environment, CI and a 
 ---
 **TICKET ID:** TKT-002
 **TICKET TITLE:** Configure pnpm workspace and TypeScript base
-**EPIC:** 01 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-001
+**EPIC:** 01 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-001
 
 **DESCRIPTION / OBJECTIVE:** Establish the monorepo skeleton.
 **SCOPE:** Root `package.json` (private, scripts: `dev`, `build`, `lint`, `typecheck`, `test`), `pnpm-workspace.yaml` (`apps/*`, `packages/*`, `e2e`), `.nvmrc`/`engines` (Node 24 LTS-compatible; confirm), `packageManager` field, `tsconfig.base.json` (strict, noUncheckedIndexedAccess), empty `apps/web`, `apps/api`, `packages/shared`, `e2e` folders.

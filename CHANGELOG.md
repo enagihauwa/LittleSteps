@@ -10,5 +10,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - README, AGENTS.md, CLAUDE.md, TASKS.md.
 
 - Git repository initialised with ignore and line-ending rules (TKT-001).
+- pnpm workspace, TypeScript base config and placeholder packages (TKT-002).
 
 No application code yet.

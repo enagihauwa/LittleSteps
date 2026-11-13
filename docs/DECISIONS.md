@@ -17,5 +17,6 @@ Format: ID · Date · Status · Decision · Why · Consequences. Add new entries
 | ADR-011 | 2026-11-11 | Accepted | **Max 6 child profiles per parent; nickname unique per parent.** Bounded abuse surface, adequate for families/small educators. Adjust on feedback. |
 | ADR-012 | 2026-11-11 | Accepted | **Prisma and Next/Nest versions pinned at scaffold time after checking current stable releases** (Prisma 7 changed configuration; confirm before TKT-010). |
 | ADR-013 | 2026-11-13 | Accepted | **No open-source licence for now (all rights reserved).** Owner may add one later. Repository is local-only; no remote added or pushed to without approval. |
+| ADR-014 | 2026-11-13 | Accepted | **TypeScript pinned to 6.0.3, not 7.x.** `typescript-eslint` supports only `<6.1.0`; revisit when tooling supports TS 7. Node `>=22` engines, `.nvmrc` 24. |
 
 Status values: Proposed → Accepted (ADR-001–012 accepted on plan approval 2026-11-13) → Superseded.
