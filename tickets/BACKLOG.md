@@ -8,7 +8,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 1     | TKT-001 | Initialise Git repository and project conventions  | 01   | P0  | S      | approval                | DONE    |
 | 2     | TKT-002 | Configure pnpm workspace and TypeScript base       | 01   | P0  | S      | 001                     | DONE    |
 | 3     | TKT-003 | ESLint, Prettier, EditorConfig, pre-commit hooks   | 01   | P1  | M      | 002                     | BACKLOG |
-| 4     | TKT-004 | Local dev environment (Docker Compose, env files)  | 01   | P0  | M      | 002                     | BACKLOG |
+| 4     | TKT-004 | Local dev environment (Docker Compose, env files)  | 01   | P0  | M      | 002                     | DONE    |
 | 5     | TKT-006 | Create `packages/shared`                           | 01   | P1  | S      | 002                     | BACKLOG |
 | 6     | TKT-005 | GitHub Actions CI pipeline                         | 01   | P1  | M      | 003                     | BACKLOG |
 | 7     | TKT-007 | Scaffold NestJS app with validated config          | 02   | P0  | M      | 002, 004                | BACKLOG |

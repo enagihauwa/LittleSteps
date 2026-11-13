@@ -26,3 +26,13 @@
 - **Commit:** see `git log` on `feature/TKT-003-lint-format-hooks`, merged to `main`.
 - **Outstanding:** Next.js/Nest-specific lint rules are added when those apps are scaffolded (TKT-007, TKT-013). `--no-verify` can bypass the hook, as designed; CI (TKT-005) is the backstop. commitlint intentionally not added (default off per ticket).
 - **Next:** TKT-004 (local dev environment with Docker Compose).
+
+## TKT-004 — Local development environment (Docker Compose, env files) (2026-11-13)
+
+- **Implemented:** `docker-compose.yml` (project `littlesteps`; `postgres:17-alpine` with named volume + healthcheck; Mailpit with healthcheck; both bound to 127.0.0.1 on ports 5442 / 1125 / 8125, overridable); `docker/postgres/init/01-create-test-db.sh` creating `littlesteps_test` and `littlesteps_e2e`; `.env.example` (compose overrides), `apps/api/.env.example`, `apps/web/.env.example` with obviously fake placeholders (to be rejected in production by TKT-007); scripts `infra:up|down|reset|logs`; README setup/reset docs; ports decision ADR-016.
+- **Files:** `docker-compose.yml`, `docker/postgres/init/01-create-test-db.sh`, `.env.example`, `apps/api/.env.example`, `apps/web/.env.example`, `package.json`, `README.md`, `CLAUDE.md`, `docs/DECISIONS.md`, ticket/status files.
+- **Tests (real runs):** `docker compose config` valid; both services reach `healthy`; `psql` connects from the host on 5442 to `littlesteps` and `littlesteps_test`; all 3 databases exist after a clean volume creation (`pnpm infra:reset`); a test email sent via SMTP to port 1125 appeared in Mailpit's API and UI returned HTTP 200; `git check-ignore` confirms `.env`/`.env.local` ignored and `.env.example` tracked.
+- **Issue found and fixed during the ticket:** first init script used `psql -c "...\gexec"`, which Postgres rejected; changed to feed SQL via stdin and re-verified on a fresh volume.
+- **Not verified:** the exact `.env.example` values for the API are only exercised once TKT-007/010 consume them (the connection strings were validated manually with psql). Other projects' containers on ports 5433/1025/8025 were left untouched.
+- **Commit:** see `git log` on `feature/TKT-004-local-dev-env`, merged to `main`.
+- **Next:** TKT-006 (`packages/shared`).

@@ -1,0 +1,37 @@
+# Local development infrastructure for LittleSteps.
+# Dev-only credentials below are intentionally fake; never reuse them anywhere real.
+name: littlesteps
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-littlesteps}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-littlesteps_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-littlesteps}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5442}:5432"
+    volumes:
+      - littlesteps_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MAILPIT_SMTP_HOST_PORT:-1125}:1025"
+      - "127.0.0.1:${MAILPIT_UI_HOST_PORT:-8125}:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  littlesteps_pgdata:

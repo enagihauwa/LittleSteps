@@ -12,7 +12,7 @@ Planning delivered; **do not write application code until the user approves the 
 
 ## Working rules
 
-- Environment: Windows 11, PowerShell/Git Bash, Node 24, pnpm 10, Docker, local PostgreSQL 18 also installed (Docker Postgres uses host port 5433 to avoid conflict). Use forward-slash paths in scripts; keep scripts cross-platform.
+- Environment: Windows 11, PowerShell/Git Bash, Node 24, pnpm 10, Docker, local PostgreSQL 18 and other projects' containers also run here (LittleSteps Docker uses host ports 5442 Postgres, 1125 SMTP, 8125 Mailpit UI; never touch other projects' containers). Use forward-slash paths in scripts; keep scripts cross-platform.
 - Before editing, read existing files; never overwrite work you haven't understood.
 - Verify, don't assume: run tests/lint/typecheck and quote real results. Check current stable versions of Next, Nest, Prisma before pinning (ADR-012); read their docs for breaking changes.
 - Keep scope tight to the ticket; if you spot extra work, add it to the backlog instead of doing it.

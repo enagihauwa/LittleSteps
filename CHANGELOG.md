@@ -13,5 +13,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Git repository initialised with ignore and line-ending rules (TKT-001).
 - pnpm workspace, TypeScript base config and placeholder packages (TKT-002).
 - ESLint, Prettier, EditorConfig and husky pre-commit hooks (TKT-003).
+- Docker Compose dev stack (Postgres 17, Mailpit), env examples and infra scripts (TKT-004).
 
 No application code yet.

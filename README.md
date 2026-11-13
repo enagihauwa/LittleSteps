@@ -39,13 +39,27 @@ Node.js 24 (or the version in `.nvmrc`), pnpm 10, Docker (PostgreSQL + Mailpit),
 
 ```bash
 pnpm install
-cp .env.example .env           # fill local values; never commit .env
-docker compose up -d           # Postgres + Mailpit
-pnpm db:migrate && pnpm db:seed
+pnpm infra:up                  # Postgres + Mailpit in Docker (works with no .env)
+cp apps/api/.env.example apps/api/.env             # never commit real .env files
+cp apps/web/.env.example apps/web/.env.local
+pnpm db:migrate && pnpm db:seed                    # after TKT-010
 pnpm dev                       # web on :3000, API on :4000 (docs at /api/docs)
 ```
 
 Common scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm e2e`.
+
+### Local infrastructure (available now — TKT-004)
+
+| Service       | Host address                                    | Notes                                                                                                                                 |
+| ------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL 17 | `127.0.0.1:5442`                                | User `littlesteps`, password `littlesteps_dev_only` (fake, dev only). Databases: `littlesteps`, `littlesteps_test`, `littlesteps_e2e` |
+| Mailpit       | SMTP `127.0.0.1:1125`, UI http://localhost:8125 | Catches all outgoing dev email                                                                                                        |
+
+- Ports are deliberately unusual so they don't clash with other local Postgres/Mailpit instances. Override via the root `.env` (see `.env.example`).
+- Services bind to `127.0.0.1` only.
+- `pnpm infra:down` stops the services and keeps data. **`pnpm infra:reset` deletes the dev database volume** (and re-creates the test databases) — local data only.
+- The test databases are created by `docker/postgres/init/` only when the data volume is first created; after changing that script run `pnpm infra:reset`.
+- Prisma connection strings use `?schema=public` (Prisma-specific); plain `psql` needs the URL without it.
 
 ## Principles
 

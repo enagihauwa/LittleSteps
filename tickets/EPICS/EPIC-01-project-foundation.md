@@ -45,7 +45,7 @@ Goal: a clean monorepo with tooling, a reproducible local environment, CI and a 
 
 **TICKET ID:** TKT-004
 **TICKET TITLE:** Local development environment (Docker Compose, env files)
-**EPIC:** 01 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002
+**EPIC:** 01 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002
 
 **DESCRIPTION / OBJECTIVE:** One-command local infrastructure with no secrets in the repo.
 **SCOPE:** `docker-compose.yml` (PostgreSQL 17 with named volume, health check; Mailpit for email), `.env.example` per app (DATABASE_URL, JWT secrets placeholders, COOKIE settings, MAIL_*), docs in README (setup, reset DB), separate `littlesteps_test` database creation script.
