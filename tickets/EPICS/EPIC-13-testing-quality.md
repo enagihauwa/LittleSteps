@@ -1,0 +1,111 @@
+# EPIC 13 — Testing and Quality (Milestone 8)
+
+Standard DoD: see [../README.md](../README.md). Unit/integration tests are written *within* feature tickets; this epic adds cross-cutting E2E, audits and reviews.
+
+---
+**TICKET ID:** TKT-073
+**TICKET TITLE:** Playwright setup and E2E environment
+**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-029, TKT-012
+
+**DESCRIPTION / OBJECTIVE:** Reproducible browser tests against a real API and DB.
+**SCOPE:** `e2e` workspace with Playwright (Chromium, WebKit, mobile viewport projects), global setup (migrate + seed e2e DB, start API/web), fixtures for registered parent and child, mailer access (Mailpit API) for reset tests, trace/screenshot on failure, CI job.
+**IMPLEMENTATION NOTES:** E2E DB distinct from dev/test DBs.
+**ACCEPTANCE CRITERIA:** A smoke test (load landing, register) passes locally and in CI configuration; failures produce traces.
+**TESTING REQUIREMENTS:** The smoke test itself.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+**TICKET ID:** TKT-074
+**TICKET TITLE:** E2E — complete parent and child journey
+**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-073, TKT-059, TKT-063, TKT-067
+
+**DESCRIPTION / OBJECTIVE:** Prove the eight critical journeys.
+**SCOPE:** One spec covering: register → login → create child → open child dashboard → complete an alphabet lesson → progress recorded (verified via UI and API) → reward earned (first-lesson badge) → parent views progress report.
+**IMPLEMENTATION NOTES:** Uses real seeded alphabet lesson 1 via tap and drag.
+**ACCEPTANCE CRITERIA:** Spec passes on Chromium and WebKit mobile/desktop projects, no flakiness over 5 consecutive runs.
+**TESTING REQUIREMENTS:** The spec; stability runs recorded.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+**TICKET ID:** TKT-075
+**TICKET TITLE:** E2E — edge cases, error states and games
+**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-074, TKT-056, TKT-071
+
+**DESCRIPTION / OBJECTIVE:** Cover failure paths and each game type.
+**SCOPE:** Duplicate email, invalid inputs, wrong password and lockout/429, expired session and refresh, password reset via Mailpit, child limit (6), cross-parent URL access, API outage state in child UI, parent gate, break reminder, each game type completable by drag/tap/keyboard, CSP console violations = 0, reduced-motion emulation.
+**IMPLEMENTATION NOTES:** Organise specs by feature.
+**ACCEPTANCE CRITERIA:** All listed scenarios automated and passing.
+**TESTING REQUIREMENTS:** The specs.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+**TICKET ID:** TKT-076
+**TICKET TITLE:** Authorisation and tenant-isolation test suite
+**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-065, TKT-070
+
+**DESCRIPTION / OBJECTIVE:** Systematic proof that no endpoint leaks cross-parent data.
+**SCOPE:** Matrix test enumerating every route (from OpenAPI) and asserting: unauthenticated → 401 unless `@Public`; parent B accessing parent A's child resources → 404; mutation endpoints reject missing `X-LS-Client`; no public route returns child data; fails when a new route lacks an isolation case.
+**IMPLEMENTATION NOTES:** Builds on TKT-024 route coverage and TKT-032 helper.
+**ACCEPTANCE CRITERIA:** Suite passes; deliberately broken ownership check in a scratch branch makes it fail (verified once).
+**TESTING REQUIREMENTS:** The suite.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+**TICKET ID:** TKT-077
+**TICKET TITLE:** Accessibility audit and fixes
+**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-075
+
+**DESCRIPTION / OBJECTIVE:** Verify NFR-3.
+**SCOPE:** axe-playwright scan of every route/state; manual keyboard pass and screen-reader spot checks (NVDA on Windows if available); reduced-motion verification; contrast verification; fix findings; `docs/ACCESSIBILITY.md` with results and known gaps.
+**IMPLEMENTATION NOTES:** Record limits of automated checks honestly.
+**ACCEPTANCE CRITERIA:** Zero axe violations (serious/critical) across scanned routes; keyboard-only completion of core journeys; findings and remaining gaps documented.
+**TESTING REQUIREMENTS:** Automated axe suite added to e2e.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+**TICKET ID:** TKT-078
+**TICKET TITLE:** Responsive layout checks
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-075
+
+**DESCRIPTION / OBJECTIVE:** Verify layouts across devices.
+**SCOPE:** Playwright projects at 360×640, 390×844, 768×1024, 1024×768, 1440×900; assertions for no horizontal scroll, tap targets ≥ 48 px in child UI, no overlapping controls on key screens; screenshots reviewed.
+**ACCEPTANCE CRITERIA:** Automated assertions pass; layout defects fixed or ticketed.
+**IMPLEMENTATION NOTES:** Real-device checks listed as a manual checklist.
+**TESTING REQUIREMENTS:** The specs.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+**TICKET ID:** TKT-079
+**TICKET TITLE:** Performance checks
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-075
+
+**DESCRIPTION / OBJECTIVE:** Validate NFR-4.
+**SCOPE:** Lighthouse CI (mobile profile) for landing, child home, lesson; bundle size report per route; API read-endpoint timing under light load (autocannon/k6 locally); DB query review (`EXPLAIN` on dashboard queries); lazy-load heavy game code; report in `docs/PERFORMANCE.md`.
+**ACCEPTANCE CRITERIA:** Targets in NFR-4 met or deviations documented with follow-up tickets.
+**IMPLEMENTATION NOTES:** Measure, don't guess.
+**TESTING REQUIREMENTS:** The measurement scripts.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+**TICKET ID:** TKT-080
+**TICKET TITLE:** Security review
+**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-076, TKT-071
+
+**DESCRIPTION / OBJECTIVE:** Pre-launch security assessment.
+**SCOPE:** OWASP ASVS L1 checklist walk-through; auth/session/cookie review; dependency audit (`pnpm audit`) and fixes; secret scan across history; rate-limit verification; header scan; error leakage review; injection and XSS review; run the `/security-review` skill; findings table in `docs/SECURITY_REVIEW.md`.
+**ACCEPTANCE CRITERIA:** No open critical/high findings; medium findings fixed or accepted with rationale.
+**IMPLEMENTATION NOTES:** Fixes become small tickets if large.
+**TESTING REQUIREMENTS:** Regression tests for each fix.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+**TICKET ID:** TKT-081
+**TICKET TITLE:** Privacy review
+**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-070, TKT-072
+
+**DESCRIPTION / OBJECTIVE:** Verify privacy claims match behaviour.
+**SCOPE:** Inspect network traffic (no third parties), cookies and storage inventory, logs for PII, DB fields vs notice, export/deletion behaviour, child UI for external links/tracking; update DPIA; list items requiring counsel.
+**ACCEPTANCE CRITERIA:** Notice, DPIA and implementation agree; inventory documented; gaps ticketed.
+**IMPLEMENTATION NOTES:** Evidence captured in `docs/PRIVACY_REVIEW.md`.
+**TESTING REQUIREMENTS:** Playwright assertion that all requests are same-origin in child flows.
+**DEFINITION OF DONE:** Standard DoD.

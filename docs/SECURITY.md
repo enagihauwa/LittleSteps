@@ -1,0 +1,57 @@
+# LittleSteps — Security, Privacy and Child Safety
+
+Status: DRAFT v0.1 (planned controls — none implemented yet). This is engineering guidance, **not legal advice**; legal review is required before public launch (see PRD Q5).
+
+## 1. Principles
+Parent-managed accounts · data minimisation · default-deny authorisation · no tracking or advertising · safe by default for children.
+
+## 2. Threat model summary
+
+| Asset | Threats | Controls |
+|---|---|---|
+| Parent credentials | Brute force, credential stuffing, leaks | Argon2id, rate limiting + backoff, generic errors, breached-password-style minimum rules (length ≥ 10, deny very common passwords) |
+| Sessions | Theft, CSRF, fixation | httpOnly+Secure+SameSite cookies, short access tokens, rotating hashed refresh tokens with reuse detection, custom header on mutations, strict CORS |
+| Child data | Cross-parent access (IDOR) | Ownership checks in every child-scoped query, 404 on mismatch, automated isolation tests |
+| Child | Contact with strangers, exposure to external content | No messaging, no profiles visible to others, no external links in child UI, CSP restricting origins, no UGC |
+| Infrastructure | Secrets leakage, injection, XSS, dependency vulns | Env-only secrets, Prisma parameterised queries, output encoding (React), CSP, helmet, dependency audit in CI |
+| Privacy | Over-collection, retention | Minimal fields, deletion cascade, export, no IP/device data attached to children |
+
+## 3. Requirement checklist (from brief §8) and planned implementation
+
+| # | Requirement | Plan / Ticket |
+|---|---|---|
+| 1 | Parent-managed accounts | Children have no credentials (TKT-032, 034) |
+| 2 | Secure auth and hashing | Argon2id, JWT cookies (TKT-022–024) |
+| 3 | Strict authorisation | Global AuthGuard, ownership helper (TKT-024, 032, 076) |
+| 4 | Parent–child isolation | Isolation suite (TKT-076) |
+| 5 | Validation and sanitisation | Global ValidationPipe whitelist; trim/length limits; React escaping; no raw HTML rendering (TKT-008) |
+| 6 | Rate limiting | `@nestjs/throttler` on auth/reset/delete (TKT-024) |
+| 7 | Secure API config | helmet, CORS allow-list, body size limits, disabled `x-powered-by` (TKT-008) |
+| 8–9 | Env secrets, no hardcoded credentials | Env schema validation; secret scanning in CI (TKT-004, 005, 007) |
+| 10 | No public child profiles | No public routes expose child data (TKT-076) |
+| 11 | No child messaging | Out of scope by design; documented |
+| 12 | No unrestricted external links | CSP `default-src 'self'`, ESLint rule and tests banning external anchors in `(child)` (TKT-071) |
+| 13 | No unnecessary PII | Nickname/age group/avatar only (TKT-010) |
+| 14 | Consent and privacy notices | ConsentRecord, notice pages (TKT-027, 069) |
+| 15 | Secure media handling | No uploads in MVP; allow-listed same-origin assets; ADR required before adding uploads (TKT-036) |
+
+## 4. Password and session policy
+- Minimum 10 characters, max 128; reject top common passwords list; no composition rules that encourage weak patterns.
+- Argon2id (memory ≥ 19 MiB, time cost ≥ 2, parallelism 1 — OWASP minimum, tuned in TKT-022).
+- Access token 15 min; refresh 30 days sliding; logout and password change revoke sessions.
+- Login failures return a generic error; timing equalised by hashing a dummy value for unknown emails.
+
+## 5. Child-mode limitations (honest disclosure)
+Child mode runs inside the parent's authenticated browser session. The parent gate is a **UX barrier** against accidental exits, not a security boundary against a determined older child using the same device. Mitigations: sensitive actions (change password, delete child/account, export) always require re-entering the password; child routes expose no account data. Documented in the privacy notice.
+
+## 6. Privacy and NDPA alignment (Nigeria Data Protection Act 2023)
+Planned measures (to be reviewed by counsel): lawful basis = parental consent, recorded with version and time; purpose limitation (learning and progress only); minimisation; storage limitation (deletion on request, cleanup of tokens); data subject rights (access/export, rectification, erasure) exposed in the parent area; security safeguards (this document); DPIA completed before launch (TKT-072); assess NDPC registration/compliance-audit obligations based on volume; breach response procedure documented (incident contact, 72-hour notification target to the NDPC where required); cross-border transfer note if hosting is outside Nigeria (processor agreements, safeguards). Other regimes (GDPR-K, COPPA, UK Age Appropriate Design Code) are used as design references where users from those regions are expected; not formally certified.
+
+## 7. Logging and data handling
+No passwords, tokens, cookies or email addresses in logs (pino redaction). Child nickname is not logged. Backups encrypted by the host; retention 14–30 days; deletion requests propagate on backup expiry (documented).
+
+## 8. Secure development practices
+Dependency audit and secret scanning in CI; Dependabot or equivalent; code review checklist in AGENTS.md; security review (TKT-080) and privacy review (TKT-081) before MVP sign-off.
+
+## 9. Incident response (outline)
+Detect → contain (revoke sessions, rotate secrets) → assess scope → notify affected parents and regulator as required → remediate → post-incident review. Full runbook in TKT-088.
