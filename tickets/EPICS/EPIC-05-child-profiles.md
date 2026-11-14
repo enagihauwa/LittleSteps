@@ -36,7 +36,7 @@ Standard DoD: see [../README.md](../README.md).
 
 **DESCRIPTION / OBJECTIVE:** Safe hand-off from parent to child and back (ADR-003).
 **SCOPE:** `/play/[childId]` route group entry; `ActiveChildProvider` verifying the child via API (404 → redirect); child layout shows no account info; "grown-ups" icon → `ParentGate` (arithmetic challenge + press-and-hold `GateButton`, accessible alternative described) → parent area; calm-mode toggle reachable behind the gate; documented limitation in SECURITY.md.
-**IMPLEMENTATION NOTES:** Gate difficulty suits adults, not 2–5 year-olds; no data stored client-side except calm-mode preference.
+**IMPLEMENTATION NOTES:** The calm-mode toggle behind the gate calls `useMotionPreference().setCalmMode` (TKT-018). Gate difficulty suits adults, not 2–5 year-olds; no data stored client-side except calm-mode preference.
 **ACCEPTANCE CRITERIA:** Selecting a profile opens child home placeholder; direct navigation to another parent's childId shows not-found; gate blocks exit until solved; gate keyboard/screen-reader operable.
 **TESTING REQUIREMENTS:** RTL tests (gate pass/fail, redirects); unit tests for challenge generation.
 **DEFINITION OF DONE:** Standard DoD.

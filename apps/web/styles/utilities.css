@@ -1,0 +1,57 @@
+/*
+ * Accessibility utilities. Colours come from tokens only (no raw values).
+ * Rationale: docs/DESIGN_SYSTEM.md section 8.
+ */
+
+/* Keyboard focus ring: 3 px, drawn with a gap so its contrast is measured against the page
+   (the focus colour passes 3:1 on every page and surface; see styles/contrast-pairs.ts). */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}
+
+/* For elements clipped by a scroll container or edge, where an outer ring would be cut off. */
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -3px;
+  }
+}
+
+@layer base {
+  /* Safe default: every interactive element shows the ring, so no component can forget it.
+     :where() keeps specificity at zero, so the focus-ring utilities above can override. */
+  :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  /* Elements focused only by code (like <main> after "Skip to content") are not controls. */
+  :where([tabindex="-1"]):focus-visible {
+    outline: none;
+  }
+}
+
+/* Reduced motion: the device/browser setting, or the in-app calm mode (MotionProvider sets
+   data-motion="reduced" on <html>). Plain CSS animation and transitions become instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

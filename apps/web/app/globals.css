@@ -11,6 +11,9 @@
 /* Design tokens: palette, type scale, radius, shadows, and the parent/child themes. */
 @import "../styles/tokens.css";
 
+/* Focus ring and reduced-motion rules. */
+@import "../styles/utilities.css";
+
 @layer base {
   /* Parent theme is the default; child routes switch with data-theme="child". */
   body {

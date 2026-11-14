@@ -5,18 +5,13 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import { findHardcodedColours } from "./colour-scan";
+
 /**
  * Design rule: raw colour values live ONLY in styles/tokens.css. Everything else uses token
  * utilities (bg-page, text-fg, ...), so themes, contrast checks and future palette changes
  * stay in one place.
  */
-const HEX = /#[0-9a-fA-F]{3,8}\b/g;
-const COLOUR_FUNCTION = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix)\(/g;
-
-export function findHardcodedColours(source: string): string[] {
-  return [...(source.match(HEX) ?? []), ...(source.match(COLOUR_FUNCTION) ?? [])];
-}
-
 const WEB_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SKIP_DIRS = new Set(["node_modules", ".next", "coverage", ".turbo"]);
 const SCANNED = /\.(?:ts|tsx|mts|js|jsx|mjs|css|mdx|html)$/;

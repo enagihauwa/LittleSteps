@@ -149,3 +149,34 @@ Mobile-first. Breakpoints: 360 (small phone), 640, 1024, 1440. Child layouts: po
 
 - Child: persistent "Home" and "Back" buttons, no hidden gestures, a small parent-gate "grown-ups" icon.
 - Parent: top bar (logo, child selector, account menu), left nav on desktop collapsing to bottom/hamburger on mobile.
+
+## 11. Motion and accessibility utilities (implemented in TKT-018)
+
+### Reduced motion: system setting OR in-app calm mode
+
+- `useMotionPreference()` (`hooks/`) returns `{ reduced, systemReduced, calmMode, setCalmMode }`. **`reduced` is true if either source is on.** The system setting is the device's "reduce motion"; calm mode is an in-app switch stored on this device (`localStorage` key `ls.calmMode`; blocked storage is handled, the choice then lasts for the page view). The calm-mode switch itself arrives with the parent settings page (TKT-031) and the child "grown-ups" area (TKT-034); it calls `setCalmMode`.
+- `MotionProvider` (root layout) applies it everywhere: Framer Motion's `MotionConfig` is `"user"` normally and `"always"` in calm mode, and `<html data-motion="reduced|full">` lets plain CSS follow calm mode. The system setting is also handled in CSS by a `prefers-reduced-motion` media query, so it works before JavaScript loads. The calm-mode choice applies right after hydration (a very brief moment of full motion is possible on first paint).
+- **Shared animations** live in `lib/motion-variants.ts` and are used through `useMotionVariants(name)`. Each has a full and a calm form with states `rest` and `play`:
+
+| Name        | Full form                                          | Calm form (opacity only)  | Duration (full / calm) |
+| ----------- | -------------------------------------------------- | ------------------------- | ---------------------- |
+| `enter`     | fade in + rise 16 px                               | fade in                   | 0.25 s / 0.2 s         |
+| `bounce`    | hop and squash (positive feedback)                 | one gentle dim-and-return | 0.4 s / 0.6 s          |
+| `wiggle`    | soft side-to-side shake ("try again", never harsh) | one gentle dim-and-return | 0.4 s / 0.6 s          |
+| `celebrate` | scale up with a little tilt (stars, badges)        | one gentle dim-and-return | 1.2 s / 0.9 s          |
+
+Tests enforce: calm forms use **no** translation, scale or rotation; feedback ≤ 0.4 s; celebrations ≤ the 1.8 s token; calm dim-and-return flashes ≤ 3 per second.
+
+### Keyboard focus
+
+Every interactive element gets a default 3 px focus ring in the `focus` token colour with a 3 px gap (so contrast is measured against the page, 6:1 or better). Use `focus-ring` for custom focusable elements and `focus-ring-inset` where an outer ring would be clipped. **Never remove an outline**; a test fails on any `outline: none` other than the programmatic-focus rule for `tabindex="-1"` targets.
+
+### Skip link, hidden text, announcements
+
+- `SkipLink` (root layout) is the first Tab stop and moves focus into the page. **Every page must wrap its content in `<main id="main-content">`**; a test fails if a `page.tsx` does not.
+- `VisuallyHidden` gives icon-only controls a text name. It is `sr-only` (clipped), never `display: none`.
+- `useAnnounce()` sends a message to screen readers through two always-present live regions: `announce("Saved")` (polite, the default) or `announce("Could not save", "assertive")` for urgent errors only. Repeating the same message is announced again; messages disappear after 6 s. Announce results of actions, not every keystroke. Using it outside the provider throws, so the feature cannot silently vanish.
+
+### Verified in a real browser
+
+Headless Microsoft Edge, driven over the DevTools protocol against the production build: Tab reaches the skip link (visible, fixed, solid 3 px outline); Enter moves focus to `<main id="main-content">`; with the OS reduce-motion setting emulated, `data-motion` becomes `reduced` and a 1 s transition computes to 0.00001 s; calm mode alone (stored in `localStorage`) does the same. Not yet verified: Safari and Firefox, and real screen readers (NVDA, VoiceOver); live regions were checked structurally, not by listening.

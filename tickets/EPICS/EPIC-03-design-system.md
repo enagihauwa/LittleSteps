@@ -62,7 +62,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **DESCRIPTION / OBJECTIVE:** Distinct layouts per route group with simple navigation.
 **SCOPE:** Marketing/landing page (real content, links to register/login/privacy), auth layout, parent layout (top bar, child selector slot, account menu, responsive nav), child layout (Home/Back, grown-ups icon, no external links), skip links, `not-found` and `error` pages in both themes, page titles.
-**IMPLEMENTATION NOTES:** Child layout includes no `<a href>` to external origins; lint rule added in TKT-071.
+**IMPLEMENTATION NOTES:** Child layout includes no `<a href>` to external origins; lint rule added in TKT-071. The shell must keep `<main id="main-content">` on every page (skip-link target, enforced by `app/skip-link-target.test.ts`). Also add a favicon/app icon: browsers request `/favicon.ico` on every page load and currently get a 404 (found during the TKT-018 browser check).
 **ACCEPTANCE CRITERIA:** All four layouts render at 360 px–1440 px without horizontal scroll; navigation reachable by keyboard; skip link works; 404/error pages are friendly.
 **TESTING REQUIREMENTS:** RTL navigation tests; viewport checks (Playwright viewport spot-checks later in TKT-078).
 **DEFINITION OF DONE:** Standard DoD.
@@ -71,7 +71,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **TICKET ID:** TKT-018
 **TICKET TITLE:** Motion and accessibility utilities
-**EPIC:** 03 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-013
+**EPIC:** 03 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-013
 
 **DESCRIPTION / OBJECTIVE:** One place for motion preferences and a11y helpers.
 **SCOPE:** `useMotionPreference` (system `prefers-reduced-motion` + in-app calm mode stored in `localStorage` wrapped in try/catch), shared Framer Motion variants (bounce, wiggle, celebrate) with reduced alternatives, `VisuallyHidden`, `SkipLink`, `useAnnounce` (aria-live), focus-ring utility classes.

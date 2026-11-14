@@ -127,7 +127,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **DESCRIPTION / OBJECTIVE:** Parent-controlled account area.
 **SCOPE:** `/settings`: edit display name, change password, break-reminder minutes (UI for TKT-060 setting), calm-mode toggle, delete account (confirmation dialog + password), sign out.
-**IMPLEMENTATION NOTES:** Sensitive actions require typing the password in a dialog.
+**IMPLEMENTATION NOTES:** Sensitive actions require typing the password in a dialog. The calm-mode toggle calls `useMotionPreference().setCalmMode` (TKT-018) and its label states what it does ("Calm mode: reduce movement").
 **ACCEPTANCE CRITERIA:** Each action works end-to-end and shows success/error states; deleting the account signs out and redirects to a farewell page.
 **TESTING REQUIREMENTS:** RTL tests for each form/dialog; axe check.
 **DEFINITION OF DONE:** Standard DoD.

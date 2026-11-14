@@ -19,7 +19,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 12    | TKT-012 | Backend test harness                               | 02   | P0  | M      | 010                     | DONE    |
 | 13    | TKT-013 | Scaffold Next.js + Tailwind + Vitest               | 03   | P0  | M      | 002, 003, 006           | DONE    |
 | 14    | TKT-014 | Design tokens, themes, typography                  | 03   | P0  | M      | 013                     | DONE    |
-| 15    | TKT-018 | Motion and accessibility utilities                 | 03   | P1  | S      | 013                     | BACKLOG |
+| 15    | TKT-018 | Motion and accessibility utilities                 | 03   | P1  | S      | 013                     | DONE    |
 | 16    | TKT-015 | Child UI primitives                                | 03   | P0  | L      | 014, 018                | BACKLOG |
 | 17    | TKT-016 | Parent UI primitives                               | 03   | P0  | L      | 014                     | BACKLOG |
 | 18    | TKT-017 | Layout shells and navigation                       | 03   | P1  | M      | 015, 016                | BACKLOG |
