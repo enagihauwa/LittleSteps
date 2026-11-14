@@ -1,5 +1,5 @@
 // LittleSteps database schema. Design rationale: docs/DATABASE_DESIGN.md.
-// Identity models (this file, TKT-010); content and progress models are added in TKT-011.
+// Identity models (TKT-010); content, progress and reward models (TKT-011).
 //
 // Prisma 7: the connection URL lives in prisma.config.ts, not here.
 
@@ -25,6 +25,42 @@ enum ConsentType {
   PRIVACY_NOTICE
   TERMS
   PARENTAL_CONSENT
+}
+
+enum ActivityType {
+  FLASHCARD
+  MULTIPLE_CHOICE
+  PICTURE_RECOGNITION
+  MATCHING
+  MEMORY
+  PUZZLE
+  SORTING
+  COUNTING
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+enum RewardType {
+  BADGE
+  MILESTONE
+}
+
+enum RewardRule {
+  FIRST_LESSON
+  LESSONS_COMPLETED
+  CATEGORY_COMPLETED
+  ALL_CATEGORIES_TRIED
+  PERFECT_ACTIVITY
 }
 
 /// A parent/guardian account. The only kind of account: children never have credentials.
@@ -104,8 +140,204 @@ model Child {
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
-  parent Parent @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  parent   Parent            @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  progress Progress[]
+  attempts ActivityAttempt[]
+  rewards  ChildReward[]
 
   @@unique([parentId, nickname])
   @@index([parentId])
+}
+
+// ---------------------------------------------------------------------------
+// Learning content. Content rows are retired with isPublished=false, never deleted once
+// learners have used them (learner data references content with ON DELETE RESTRICT).
+// Media is referenced by key (resolved by the web asset manifest), never by URL.
+// ---------------------------------------------------------------------------
+
+model Category {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// alphabet, numbers, colours-shapes, animals, objects (lower-case kebab-case, CHECK).
+  slug        String   @unique
+  title       String   @db.VarChar(80)
+  description String?  @db.VarChar(300)
+  iconKey     String   @db.VarChar(60)
+  /// Design-token name for the category colour, e.g. "alphabet".
+  colorToken  String   @db.VarChar(40)
+  sortOrder   Int
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  lessons Lesson[]
+
+  @@index([isPublished, sortOrder])
+}
+
+model Lesson {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  categoryId  String   @db.Uuid
+  slug        String
+  title       String   @db.VarChar(80)
+  iconKey     String?  @db.VarChar(60)
+  /// Youngest age group the lesson suits (lesson shown when minAgeGroup <= child age group).
+  minAgeGroup AgeGroup @default(AGE_2)
+  sortOrder   Int
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  category   Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  activities Activity[]
+  progress   Progress[]
+
+  @@unique([categoryId, slug])
+  @@unique([categoryId, sortOrder])
+  @@index([categoryId, isPublished])
+}
+
+model Activity {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lessonId    String       @db.Uuid
+  type        ActivityType
+  title       String       @db.VarChar(80)
+  /// Visible text equivalent of the spoken instruction (audio is never the only channel).
+  instruction String?      @db.VarChar(200)
+  audioKey    String?      @db.VarChar(80)
+  /// Type-specific settings, validated by the API and seed (e.g. number of pairs, bins).
+  config      Json         @default("{}")
+  sortOrder   Int
+  isPublished Boolean      @default(true)
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @db.Timestamptz(3)
+
+  lesson    Lesson            @relation(fields: [lessonId], references: [id], onDelete: Restrict)
+  questions Question[]
+  attempts  ActivityAttempt[]
+
+  @@unique([lessonId, sortOrder])
+  // Target of the composite foreign key on ActivityAttempt (keeps attempt.lessonId consistent).
+  @@unique([id, lessonId])
+}
+
+model Question {
+  id         String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  activityId String  @db.Uuid
+  /// Visible prompt text.
+  prompt     String? @db.VarChar(200)
+  audioKey   String? @db.VarChar(80)
+  /// Image or illustration key.
+  mediaKey   String? @db.VarChar(80)
+  sortOrder  Int
+
+  activity Activity       @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  options  AnswerOption[]
+
+  @@unique([activityId, sortOrder])
+}
+
+model AnswerOption {
+  id         String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  questionId String  @db.Uuid
+  label      String? @db.VarChar(80)
+  mediaKey   String? @db.VarChar(80)
+  audioKey   String? @db.VarChar(80)
+  isCorrect  Boolean @default(false)
+  /// Pairs items for matching and sorting (for example the bin an item belongs to).
+  matchGroup String? @db.VarChar(40)
+  sortOrder  Int
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, sortOrder])
+}
+
+// ---------------------------------------------------------------------------
+// Learner data. Everything below hangs off Child and is erased with it (ON DELETE CASCADE).
+// ---------------------------------------------------------------------------
+
+/// One row per child per lesson: aggregated status and best result.
+model Progress {
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  childId      String         @db.Uuid
+  lessonId     String         @db.Uuid
+  status       ProgressStatus @default(NOT_STARTED)
+  /// 0..3 (CHECK). Never decreases: replays can only improve it.
+  bestStars    Int            @default(0)
+  completedAt  DateTime?      @db.Timestamptz(3)
+  lastPlayedAt DateTime?      @db.Timestamptz(3)
+  createdAt    DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime       @updatedAt @db.Timestamptz(3)
+
+  child  Child  @relation(fields: [childId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Restrict)
+
+  @@unique([childId, lessonId])
+  @@index([childId, status])
+  @@index([lessonId])
+}
+
+/// One play-through of one activity. Stars are computed by the server, never by the client.
+model ActivityAttempt {
+  id             String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  childId        String        @db.Uuid
+  activityId     String        @db.Uuid
+  /// Denormalised for history and report queries. The composite foreign key below guarantees
+  /// it equals the lesson of the activity.
+  lessonId       String        @db.Uuid
+  status         AttemptStatus @default(IN_PROGRESS)
+  /// 0..3 (CHECK).
+  stars          Int           @default(0)
+  correctCount   Int           @default(0)
+  totalQuestions Int           @default(0)
+  hintsUsed      Int           @default(0)
+  retries        Int           @default(0)
+  /// Compact per-question outcomes as submitted and verified by the server.
+  answers        Json?
+  startedAt      DateTime      @default(now()) @db.Timestamptz(3)
+  completedAt    DateTime?     @db.Timestamptz(3)
+
+  child    Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  activity Activity @relation(fields: [activityId, lessonId], references: [id, lessonId], onDelete: Restrict)
+
+  @@index([childId, startedAt(sort: Desc)])
+  @@index([childId, lessonId])
+  @@index([activityId])
+}
+
+// ---------------------------------------------------------------------------
+// Rewards. Positive reinforcement only: no streaks, no loss, no penalties.
+// ---------------------------------------------------------------------------
+
+model Reward {
+  id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// Stable identifier, for example "first-lesson" (lower-case kebab-case, CHECK).
+  code        String     @unique
+  title       String     @db.VarChar(80)
+  description String     @db.VarChar(200)
+  type        RewardType
+  iconKey     String     @db.VarChar(60)
+  ruleType    RewardRule
+  /// Rule parameters, for example { "count": 5 } or { "categorySlug": "alphabet" }; validated in the API.
+  ruleParams  Json       @default("{}")
+  sortOrder   Int
+  isActive    Boolean    @default(true)
+
+  awards ChildReward[]
+}
+
+model ChildReward {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  childId   String   @db.Uuid
+  rewardId  String   @db.Uuid
+  /// The attempt that triggered the award (informational; no foreign key so history survives).
+  attemptId String?  @db.Uuid
+  awardedAt DateTime @default(now()) @db.Timestamptz(3)
+
+  child  Child  @relation(fields: [childId], references: [id], onDelete: Cascade)
+  reward Reward @relation(fields: [rewardId], references: [id], onDelete: Restrict)
+
+  // Awards are idempotent: a child can earn each reward once, even under concurrent requests.
+  @@unique([childId, rewardId])
+  @@index([childId, awardedAt])
 }

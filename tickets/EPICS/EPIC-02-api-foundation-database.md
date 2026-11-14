@@ -58,7 +58,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 
 **TICKET ID:** TKT-011
 **TICKET TITLE:** Content and progress schema migration
-**EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-010
+**EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-010
 
 **DESCRIPTION / OBJECTIVE:** Add Category, Lesson, Activity, Question, AnswerOption, Progress, ActivityAttempt, Reward, ChildReward.
 **SCOPE:** Models, enums, relations, unique constraints, indexes and CHECK constraints per DATABASE_DESIGN.md; second migration.
