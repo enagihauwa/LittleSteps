@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ChildGallery } from "./ChildGallery";
+import { ParentGallery } from "./ParentGallery";
 
 export const metadata: Metadata = {
   title: "Component gallery",
@@ -22,10 +23,11 @@ export default function GalleryPage() {
         <h1 className="font-heading text-ui-2xl font-bold">Component gallery</h1>
         <p className="text-ui-base text-fg-muted">
           Development only (returns 404 in production). Child components are shown inside the child
-          theme.
+          theme, parent components inside the parent theme.
         </p>
       </header>
       <ChildGallery />
+      <ParentGallery />
     </main>
   );
 }

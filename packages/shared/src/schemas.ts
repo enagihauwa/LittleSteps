@@ -4,25 +4,34 @@ import { AVATAR_KEYS, LIMITS } from "./constants";
 import { AGE_GROUPS } from "./enums";
 
 /** Trimmed, lower-cased email; the API stores it in this normalised form. */
-export const emailSchema = z.string().trim().toLowerCase().max(LIMITS.EMAIL_MAX).pipe(z.email());
+export const emailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .max(LIMITS.EMAIL_MAX, "That email address is too long")
+  .pipe(z.email("Enter a valid email address, like name@example.com"));
 
 /** Length rules only; the API additionally rejects very common passwords. */
 export const passwordSchema = z
   .string()
   .min(LIMITS.PASSWORD_MIN, `Use at least ${LIMITS.PASSWORD_MIN} characters`)
-  .max(LIMITS.PASSWORD_MAX);
+  .max(LIMITS.PASSWORD_MAX, `Use ${LIMITS.PASSWORD_MAX} characters or fewer`);
 
 export const displayNameSchema = z
   .string()
   .trim()
-  .min(LIMITS.DISPLAY_NAME_MIN)
-  .max(LIMITS.DISPLAY_NAME_MAX);
+  .min(LIMITS.DISPLAY_NAME_MIN, "Enter your name")
+  .max(LIMITS.DISPLAY_NAME_MAX, `Use ${LIMITS.DISPLAY_NAME_MAX} characters or fewer`);
 
 /** Child nickname: the only name we collect for a child. */
-export const nicknameSchema = z.string().trim().min(LIMITS.NICKNAME_MIN).max(LIMITS.NICKNAME_MAX);
+export const nicknameSchema = z
+  .string()
+  .trim()
+  .min(LIMITS.NICKNAME_MIN, "Enter a nickname")
+  .max(LIMITS.NICKNAME_MAX, `Use ${LIMITS.NICKNAME_MAX} characters or fewer`);
 
-export const ageGroupSchema = z.enum(AGE_GROUPS);
-export const avatarKeySchema = z.enum(AVATAR_KEYS);
+export const ageGroupSchema = z.enum(AGE_GROUPS, { error: "Choose an age group" });
+export const avatarKeySchema = z.enum(AVATAR_KEYS, { error: "Choose an avatar" });
 
 /** Fields a parent may set when creating or editing a child profile. */
 export const childInputSchema = z.object({

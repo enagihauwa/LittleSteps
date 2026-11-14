@@ -45,7 +45,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **TICKET ID:** TKT-016
 **TICKET TITLE:** Parent UI primitives (Button, fields, Alert, Card, Dialog, Table, Tabs)
-**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-014
+**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-014
 
 **DESCRIPTION / OBJECTIVE:** Calm, accessible components for forms and dashboards.
 **SCOPE:** `components/ui-parent`: Button, TextField, PasswordField (show/hide), Select, Checkbox, Alert, Card, Badge, Dialog (focus trap, Esc), Table, Tabs, EmptyState, Skeleton; `react-hook-form` + zod integration helper.
@@ -113,6 +113,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 **EPIC:** 03 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-015, TKT-016, TKT-019
 
 **DESCRIPTION / OBJECTIVE:** Visual review surface and a11y regression net for components.
+**NOTE (after TKT-015/016):** the gallery already exists with child and parent sections; this ticket extends it and adds the automated accessibility checks.
 **SCOPE:** `/dev/gallery` route enabled only in development (404 in production builds), showing all components/states (**started in TKT-015** with the child components and a guard test; this ticket adds the parent components and axe checks and verifies the production build); `vitest-axe` assertions in component tests; documentation of how to add components.
 **IMPLEMENTATION NOTES:** Not a Storybook (avoids extra dependency). Guard route with `process.env.NODE_ENV`.
 **ACCEPTANCE CRITERIA:** Gallery lists every component and variant; axe finds no violations in gallery tests; route absent in production build.

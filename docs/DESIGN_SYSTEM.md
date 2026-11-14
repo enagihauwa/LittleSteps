@@ -60,33 +60,38 @@ CSS custom properties inherit, so the parent theme's red "danger" roles would le
 
 ### Contrast (WCAG 2.2 AA), verified by tests
 
-Every foreground/background combination the design system allows is declared in `styles/contrast-pairs.ts` and checked against the real values in both themes (normal text 4.5:1; focus ring and control borders 3:1). Ratios as of TKT-014 (generated from the token file, no failures):
+Every foreground/background combination the design system allows is declared in `styles/contrast-pairs.ts` and checked against the real values in both themes (normal text 4.5:1; focus ring and control borders 3:1). Ratios as of TKT-016 (generated from the token file, no failures):
 
-| Combination                   | Role pair                                               | Needs | Parent     | Child      |
-| ----------------------------- | ------------------------------------------------------- | ----- | ---------- | ---------- |
-| text on page                  | `--t-fg` on `--t-page`                                  | 4.5:1 | 13.34 pass | 13.20 pass |
-| text on surface               | `--t-fg` on `--t-surface`                               | 4.5:1 | 14.68 pass | 14.68 pass |
-| muted text on page            | `--t-fg-muted` on `--t-page`                            | 4.5:1 | 6.87 pass  | 6.80 pass  |
-| muted text on surface         | `--t-fg-muted` on `--t-surface`                         | 4.5:1 | 7.56 pass  | 7.56 pass  |
-| link on page                  | `--t-link` on `--t-page`                                | 4.5:1 | 6.92 pass  | 6.84 pass  |
-| link on surface               | `--t-link` on `--t-surface`                             | 4.5:1 | 7.61 pass  | 7.61 pass  |
-| text on brand fill            | `--t-on-brand` on `--t-brand`                           | 4.5:1 | 5.48 pass  | 4.65 pass  |
-| text on accent fill           | `--t-on-accent` on `--t-accent`                         | 4.5:1 | 6.26 pass  | 6.26 pass  |
-| text on positive fill         | `--t-on-positive` on `--t-positive`                     | 4.5:1 | 5.51 pass  | 5.51 pass  |
-| text on danger fill           | `--t-on-danger-solid` on `--t-danger-solid`             | 4.5:1 | 6.57 pass  | 6.30 pass  |
-| success message               | `--t-success-fg` on `--t-success-bg`                    | 4.5:1 | 4.65 pass  | 4.65 pass  |
-| hint message                  | `--t-hint-fg` on `--t-hint-bg`                          | 4.5:1 | 5.37 pass  | 5.37 pass  |
-| error message                 | `--t-danger-fg` on `--t-danger-bg`                      | 4.5:1 | 5.60 pass  | 5.37 pass  |
-| error text on surface         | `--t-danger-fg` on `--t-surface`                        | 4.5:1 | 6.57 pass  | 6.30 pass  |
-| focus ring on page            | `--color-focus` on `--t-page`                           | 3:1   | 6.09 pass  | 6.03 pass  |
-| focus ring on surface         | `--color-focus` on `--t-surface`                        | 3:1   | 6.70 pass  | 6.70 pass  |
-| control border on surface     | `--t-border-strong` on `--t-surface`                    | 3:1   | 7.56 pass  | 7.56 pass  |
-| control border on page        | `--t-border-strong` on `--t-page`                       | 3:1   | 6.87 pass  | 6.80 pass  |
-| alphabet category label       | `--t-on-cat-alphabet` on `--t-cat-alphabet`             | 4.5:1 | 5.22 pass  | 5.22 pass  |
-| numbers category label        | `--t-on-cat-numbers` on `--t-cat-numbers`               | 4.5:1 | 4.65 pass  | 4.65 pass  |
-| colours-shapes category label | `--t-on-cat-colours-shapes` on `--t-cat-colours-shapes` | 4.5:1 | 6.26 pass  | 6.26 pass  |
-| animals category label        | `--t-on-cat-animals` on `--t-cat-animals`               | 4.5:1 | 5.51 pass  | 5.51 pass  |
-| objects category label        | `--t-on-cat-objects` on `--t-cat-objects`               | 4.5:1 | 9.94 pass  | 9.94 pass  |
+| Combination                       | Role pair                                               | Needs | Parent     | Child      |
+| --------------------------------- | ------------------------------------------------------- | ----- | ---------- | ---------- |
+| text on page                      | `--t-fg` on `--t-page`                                  | 4.5:1 | 13.34 pass | 13.20 pass |
+| text on surface                   | `--t-fg` on `--t-surface`                               | 4.5:1 | 14.68 pass | 14.68 pass |
+| muted text on page                | `--t-fg-muted` on `--t-page`                            | 4.5:1 | 6.87 pass  | 6.80 pass  |
+| muted text on surface             | `--t-fg-muted` on `--t-surface`                         | 4.5:1 | 7.56 pass  | 7.56 pass  |
+| link on page                      | `--t-link` on `--t-page`                                | 4.5:1 | 6.92 pass  | 6.84 pass  |
+| link on surface                   | `--t-link` on `--t-surface`                             | 4.5:1 | 7.61 pass  | 7.61 pass  |
+| text on brand fill                | `--t-on-brand` on `--t-brand`                           | 4.5:1 | 5.48 pass  | 4.65 pass  |
+| text on accent fill               | `--t-on-accent` on `--t-accent`                         | 4.5:1 | 6.26 pass  | 6.26 pass  |
+| text on positive fill             | `--t-on-positive` on `--t-positive`                     | 4.5:1 | 5.51 pass  | 5.51 pass  |
+| text on danger fill               | `--t-on-danger-solid` on `--t-danger-solid`             | 4.5:1 | 6.57 pass  | 6.30 pass  |
+| success message                   | `--t-success-fg` on `--t-success-bg`                    | 4.5:1 | 4.65 pass  | 4.65 pass  |
+| hint message                      | `--t-hint-fg` on `--t-hint-bg`                          | 4.5:1 | 5.37 pass  | 5.37 pass  |
+| error message                     | `--t-danger-fg` on `--t-danger-bg`                      | 4.5:1 | 5.60 pass  | 5.37 pass  |
+| error text on surface             | `--t-danger-fg` on `--t-surface`                        | 4.5:1 | 6.57 pass  | 6.30 pass  |
+| focus ring on page                | `--color-focus` on `--t-page`                           | 3:1   | 6.09 pass  | 6.03 pass  |
+| focus ring on surface             | `--color-focus` on `--t-surface`                        | 3:1   | 6.70 pass  | 6.70 pass  |
+| control border on surface         | `--t-border-strong` on `--t-surface`                    | 3:1   | 7.56 pass  | 7.56 pass  |
+| control border on page            | `--t-border-strong` on `--t-page`                       | 3:1   | 6.87 pass  | 6.80 pass  |
+| error text on page                | `--t-danger-fg` on `--t-page`                           | 4.5:1 | 5.97 pass  | 5.67 pass  |
+| invalid control border on surface | `--t-danger-solid` on `--t-surface`                     | 3:1   | 6.57 pass  | 6.30 pass  |
+| invalid control border on page    | `--t-danger-solid` on `--t-page`                        | 3:1   | 5.97 pass  | 5.67 pass  |
+| selected tab indicator on page    | `--t-brand` on `--t-page`                               | 3:1   | 4.98 pass  | 4.18 pass  |
+| selected tab indicator on surface | `--t-brand` on `--t-surface`                            | 3:1   | 5.48 pass  | 4.65 pass  |
+| alphabet category label           | `--t-on-cat-alphabet` on `--t-cat-alphabet`             | 4.5:1 | 5.22 pass  | 5.22 pass  |
+| numbers category label            | `--t-on-cat-numbers` on `--t-cat-numbers`               | 4.5:1 | 4.65 pass  | 4.65 pass  |
+| colours-shapes category label     | `--t-on-cat-colours-shapes` on `--t-cat-colours-shapes` | 4.5:1 | 6.26 pass  | 6.26 pass  |
+| animals category label            | `--t-on-cat-animals` on `--t-cat-animals`               | 4.5:1 | 5.51 pass  | 5.51 pass  |
+| objects category label            | `--t-on-cat-objects` on `--t-cat-objects`               | 4.5:1 | 9.94 pass  | 9.94 pass  |
 
 To allow a new combination, add it to `contrast-pairs.ts`; it must pass. Large display text is held to the same 4.5:1 for simplicity.
 
@@ -200,3 +205,25 @@ All live in `apps/web/components/ui-child` (import from `@/components/ui-child`)
 **Writing accessible names:** an accessible name is built by joining the text of the parts. Inline parts join **without a space** ("Alphabet2 of 3 stars"), so put an explicit `{" "}` between a title and any following part. A test and a Chrome accessibility-tree check cover this.
 
 **Verified in a real browser** (headless Edge, development server): all 17 interactive controls are at least 64 px in both directions and have names; a real press gives `matrix(0.94, 0, 0, 0.94, 0, 3)` (squash) normally and `transform: none; opacity: 0.8` under reduced motion or calm mode; Tab shows a 3 px focus ring; Enter and Space activate buttons; no horizontal scroll at 390 px.
+
+## 13. Parent components (implemented in TKT-016)
+
+All live in `apps/web/components/ui-parent` (import from `@/components/ui-parent`) and appear in the development-only gallery at **http://localhost:4900/dev/gallery**, below the child section. Parent screens are compact and calm: controls are at least 44 px tall (`min-h-touch-parent`), text is Inter, and colours come only from role utilities.
+
+| Component                                          | What it is                                                                 | Key rules                                                                                                                                                                                                                                                                                                                                   |
+| -------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`                                           | Variants `primary`, `secondary`, `danger`, `ghost` (a link-styled button). | `loading` uses `aria-disabled` and `aria-busy`, blocks clicks and form submission itself and keeps keyboard focus (a `disabled` button would drop focus mid-submit). Default `type="button"`.                                                                                                                                               |
+| `TextField`, `PasswordField`, `Select`, `Checkbox` | Labelled form controls.                                                    | Label, hint and error are tied to the control with `for`, `aria-describedby` and `aria-invalid`. Required fields show a visible `*` and a hidden "(required)". Errors use `role="alert"`. The password toggle keeps the stable name "Show password" and flips `aria-pressed`, so it is not announced twice. The checkbox row is 44 px tall. |
+| `Alert`                                            | `danger` (`role="alert"`), `success` and `hint` (`role="status"`).         | Each kind has its own icon, so meaning never depends on colour. Optional "Dismiss".                                                                                                                                                                                                                                                         |
+| `Card`, `Badge`, `EmptyState`, `Skeleton`          | Layout and status pieces.                                                  | `Card` is a section named by its heading (`headingLevel` is a prop). `SkeletonGroup` is one `role="status"` with `aria-busy`.                                                                                                                                                                                                               |
+| `DataTable`                                        | Typed table with a **required** caption.                                   | Column headers have `scope`, optional row header column, a keyboard-focusable labelled scroll region for narrow screens, and an empty message.                                                                                                                                                                                              |
+| `Tabs`                                             | WAI-ARIA tabs.                                                             | One tab stop (roving tabindex), Left/Right wrap, Home/End, selection follows focus. Controlled or uncontrolled.                                                                                                                                                                                                                             |
+| `Dialog`                                           | Modal on the native `<dialog>` element.                                    | Opens with `showModal()`, so the background is inert. Esc, the close button and a backdrop click close it; focus returns to the opener. Children render only while open. Use `autoFocus` to put initial focus on the safe choice (Cancel). Page scroll is locked while open.                                                                |
+
+**Forms:** `useZodForm(schema)` (react-hook-form with a small zod resolver in `lib/zod-resolver.ts`) validates with the same `@littlesteps/shared` schemas the API uses. It shows the first message per field, validates on blur ("onTouched") and focuses the first invalid field on submit. The shared schemas now carry human messages ("Enter a nickname", "Choose an age group"), never library defaults.
+
+**Writing the required-field label:** the label text and the hidden "(required)" are joined with an explicit space (`{" "}`), otherwise the name reads "Nickname(required)". A test and the Chrome accessibility tree check it.
+
+**Dialog focus note:** with a native modal dialog, Tab from the last control goes to the browser's own UI (in headless Chrome it passed through the first element of the document) before returning into the dialog. Background controls cannot be focused or clicked while it is open. This is the platform's behaviour and I kept it rather than adding a hand-made focus trap. Not tested in Safari or Firefox.
+
+**Verified in a real browser** (headless Edge, development server): 18 controls, none under 44 px; empty submit shows four human messages and focuses the first invalid field; the nickname's accessible name is "Nickname (required)" with its hint and error as description; the dialog is modal, focuses Cancel, closes on Esc and backdrop, restores focus and unlocks scrolling; tabs behave per the pattern; the table at 390 px wide scrolls inside its own region and the page does not overflow.

@@ -67,6 +67,31 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   },
   { name: "control border on page", fg: "--t-border-strong", bg: "--t-page", min: 3, themes: both },
 
+  // Added in TKT-016 (parent form controls, tabs)
+  { name: "error text on page", fg: "--t-danger-fg", bg: "--t-page", min: 4.5, themes: both },
+  {
+    name: "invalid control border on surface",
+    fg: "--t-danger-solid",
+    bg: "--t-surface",
+    min: 3,
+    themes: both,
+  },
+  {
+    name: "invalid control border on page",
+    fg: "--t-danger-solid",
+    bg: "--t-page",
+    min: 3,
+    themes: both,
+  },
+  { name: "selected tab indicator on page", fg: "--t-brand", bg: "--t-page", min: 3, themes: both },
+  {
+    name: "selected tab indicator on surface",
+    fg: "--t-brand",
+    bg: "--t-surface",
+    min: 3,
+    themes: both,
+  },
+
   // Category tiles: the label colour on each category fill
   ...CATEGORIES.map((slug): ContrastPair => ({
     name: `${slug} category label`,

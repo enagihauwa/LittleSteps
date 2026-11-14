@@ -26,5 +26,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Design tokens: palette, type scales, radius, shadows, touch targets and separate parent/child themes; self-hosted fonts; automated WCAG AA contrast, theme and no-hard-coded-colour checks; font licences recorded (TKT-014).
 - Motion and accessibility utilities: reduced-motion preference (device setting or in-app calm mode), shared animations with calm forms, skip link, visually-hidden text, screen-reader announcer and default focus ring (TKT-018).
 - Child UI components: BigButton, TileCard, StarMeter, ProgressDots and the Pip mascot, plus accent and positive colour roles and the first version of the development-only component gallery (TKT-015).
+- Parent UI components (Button, text/password/select/checkbox fields, Alert, Card, Badge, DataTable, Tabs, Dialog, EmptyState, Skeleton), a react-hook-form + zod helper, human-readable validation messages in the shared schemas, and a parent section in the component gallery (TKT-016).
 
 No application code yet.
