@@ -22,5 +22,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Prisma 7 setup, identity schema migration (Parent, Child, sessions, reset tokens, consent) with CHECK constraints, database readiness check and real-PostgreSQL tests (TKT-010).
 - Content, progress and reward schema migration (9 tables) with CHECK constraints, a composite foreign key for attempts, and real-PostgreSQL relationship tests (TKT-011).
 - Backend test harness: unit/integration Jest projects, per-worker test databases with automatic reset, data factories, minimal content fixture, in-memory mailer, `createTestApp`, coverage script (TKT-012).
+- Next.js 16 web app scaffold (App Router, Tailwind CSS 4, Vitest + React Testing Library), same-origin API proxy, route groups and ESLint rules scoped to the web app (TKT-013). Web dev port is 4900.
 
 No application code yet.

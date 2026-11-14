@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (colours, type scale, spacing, radius, shadows) and the separate child and
+ * parent themes are added in TKT-014. Keep this file free of component styles.
+ */

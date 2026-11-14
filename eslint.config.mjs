@@ -1,8 +1,23 @@
 import js from "@eslint/js";
+import nextVitals from "eslint-config-next/core-web-vitals";
 import prettier from "eslint-config-prettier";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import globals from "globals";
 import tseslint from "typescript-eslint";
+
+/**
+ * eslint-config-next is a list of config objects, some of which have no `files` (they would
+ * apply to the whole repo). Scope every entry to the web app so API and shared code are
+ * unaffected. The global-ignores entry is passed through unchanged.
+ */
+const scopeToWeb = (config) => {
+  if (Object.keys(config).every((key) => key === "ignores" || key === "name")) return config;
+  const files = config.files ? config.files.map((glob) => `apps/web/${glob}`) : ["apps/web/**"];
+  const settings = config.settings
+    ? { ...config.settings, next: { rootDir: "apps/web/" } }
+    : undefined;
+  return { ...config, files, ...(settings ? { settings } : {}) };
+};
 
 export default tseslint.config(
   {
@@ -11,6 +26,7 @@ export default tseslint.config(
       "**/dist/**",
       "**/build/**",
       "**/.next/**",
+      "**/next-env.d.ts",
       "**/coverage/**",
       "**/generated/**",
       "**/playwright-report/**",
@@ -36,6 +52,13 @@ export default tseslint.config(
       eqeqeq: ["error", "always"],
       "no-console": ["warn", { allow: ["warn", "error"] }],
     },
+  },
+  ...nextVitals.map(scopeToWeb),
+  {
+    // Next's config swaps in its own parser for web files, and this rule needs the
+    // typescript-eslint parser's services. Type-only imports are still checked by tsc.
+    files: ["apps/web/**"],
+    rules: { "@typescript-eslint/consistent-type-imports": "off" },
   },
   {
     // Nest's dependency injection reads constructor parameter types at runtime

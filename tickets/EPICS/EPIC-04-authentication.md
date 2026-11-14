@@ -101,7 +101,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **DESCRIPTION / OBJECTIVE:** Complete the sign-in experience.
 **SCOPE:** `/login` page; logout in account menu; Next middleware redirecting unauthenticated users from `(parent)`/`(child)` routes to login (with safe `returnTo` allow-list to prevent open redirects); session bootstrap hook (`useParent`); expired-session handling.
-**IMPLEMENTATION NOTES:** Middleware checks only cookie presence; API is authority.
+**IMPLEMENTATION NOTES:** Next.js 16 renamed `middleware` to **`proxy`** (`proxy.ts`); use that convention. It checks only cookie presence; the API is the authority.
 **ACCEPTANCE CRITERIA:** Login succeeds/fails with correct messages; protected routes redirect; `returnTo` only accepts internal paths; logout clears session and returns to login.
 **TESTING REQUIREMENTS:** RTL tests; unit tests for `returnTo` sanitiser; middleware unit test.
 **DEFINITION OF DONE:** Standard DoD.

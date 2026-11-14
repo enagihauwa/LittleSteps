@@ -6,7 +6,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **TICKET ID:** TKT-013
 **TICKET TITLE:** Scaffold Next.js app with Tailwind CSS and Vitest
-**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002, TKT-003, TKT-006
+**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-002, TKT-003, TKT-006
 
 **DESCRIPTION / OBJECTIVE:** Create `apps/web` (App Router, TypeScript strict) ready for development and testing.
 **SCOPE:** Next.js (current stable, pinned), Tailwind CSS, Framer Motion, ESLint (next config merged with root), Vitest + React Testing Library + jest-dom, path aliases, folder structure from ARCHITECTURE.md, `/api/*` rewrite to API (ADR-002), env handling (`NEXT_PUBLIC_*` only for non-secrets).

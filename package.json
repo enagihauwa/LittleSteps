@@ -10,11 +10,11 @@
     "pnpm": ">=10"
   },
   "scripts": {
-    "dev": "pnpm -r --filter !littlesteps --parallel --if-present dev",
+    "dev": "pnpm --filter @littlesteps/shared build && pnpm -r --filter !littlesteps --parallel --if-present dev",
     "build": "pnpm -r --filter !littlesteps --if-present build",
     "lint": "eslint .",
     "typecheck": "pnpm --filter @littlesteps/shared build && pnpm -r --filter !littlesteps --if-present typecheck",
-    "test": "pnpm -r --filter !littlesteps --if-present test",
+    "test": "pnpm --filter @littlesteps/shared build && pnpm -r --filter !littlesteps --if-present test",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -32,6 +32,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.14.0",
+    "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "globals": "^17.14.0",

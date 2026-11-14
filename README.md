@@ -43,7 +43,7 @@ pnpm infra:up                  # Postgres + Mailpit in Docker (works with no .en
 cp apps/api/.env.example apps/api/.env             # never commit real .env files
 cp apps/web/.env.example apps/web/.env.local
 pnpm db:migrate && pnpm db:seed                    # after TKT-010
-pnpm dev                       # web on :3000, API on :4800 (docs at /api/docs)
+pnpm dev                       # web on :4900, API on :4800 (docs at :4800/api/docs)
 ```
 
 Common scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm e2e`.
@@ -72,6 +72,23 @@ pnpm db:generate                 # regenerate the Prisma client (also runs on in
 ```
 
 The generated client (`apps/api/src/generated/`) is git-ignored. See **Testing the API** below for the test commands.
+
+### Web app (available now — TKT-013)
+
+Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, Framer Motion, tested with Vitest and React Testing Library.
+
+```bash
+pnpm --filter @littlesteps/web dev       # http://localhost:4900  (dev server)
+pnpm --filter @littlesteps/web build     # production build
+pnpm --filter @littlesteps/web start     # serve the production build on :4900
+pnpm --filter @littlesteps/web test      # Vitest (add `:watch` to watch)
+```
+
+- Open **http://localhost:4900** (the server binds to `localhost`, which on Windows is IPv6 `::1`, so `127.0.0.1:4900` will not connect). Port 4900 is used because 3000 is commonly taken by other local projects (ADR-028).
+- **Same-origin API proxy (ADR-002):** the browser only talks to the web origin; Next.js forwards `/api/*` to the API (`API_PROXY_TARGET`, default `http://localhost:4800`; see `apps/web/.env.example`). Next evaluates rewrites when the app is built/started, so set the variable for both `build` and `start` in deployments. With both servers running, `http://localhost:4900/api/v1/health/ready` returns the API's readiness.
+- Layout: route groups `(marketing)`, `(auth)`, `(parent)`, `(child)` (placeholder layouts until TKT-017); `components/`, `features/`, `hooks/`, `services/`, `types/`, `styles/`, `lib/` follow docs/ARCHITECTURE.md. `@/*` maps to `apps/web/*`.
+- Next.js 16 note: the old `middleware` file convention is now called **`proxy`** (relevant for route protection, TKT-029).
+- The shared package must be built first; `pnpm dev`, `pnpm test` and `pnpm typecheck` at the repo root do that automatically.
 
 ### Testing the API (available now — TKT-012)
 
