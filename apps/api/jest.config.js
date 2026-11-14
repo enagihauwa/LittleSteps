@@ -11,6 +11,8 @@ const common = {
   rootDir: ".",
   testEnvironment: "node",
   moduleFileExtensions: ["js", "json", "ts"],
+  // Per-project "testTimeout" is ignored by Jest, so set it from a setup file (hooks included).
+  setupFilesAfterEnv: ["<rootDir>/test/helpers/jest-timeout.ts"],
   transform: {
     "[.]ts$": ["ts-jest", { tsconfig: "tsconfig.json" }],
   },
@@ -34,7 +36,6 @@ module.exports = {
       testMatch: ["<rootDir>/test/integration/**/*.int-spec.ts"],
       globalSetup: "<rootDir>/test/helpers/db-global-setup.ts",
       globalTeardown: "<rootDir>/test/helpers/db-global-teardown.ts",
-      testTimeout: 30000,
     },
   ],
   collectCoverageFrom: ["src/**/*.ts", "!src/main.ts", "!src/generated/**", "!src/**/*.module.ts"],

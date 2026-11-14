@@ -1,6 +1,6 @@
 # LittleSteps — Design System
 
-Status: DRAFT v0.1 — tokens finalised in TKT-014; components built in TKT-015/016.
+Status: **Tokens FINAL and implemented (TKT-014)**; components are built in TKT-015/016.
 
 Two deliberately distinct treatments share one token foundation:
 
@@ -16,39 +16,104 @@ Two deliberately distinct treatments share one token foundation:
 
 Friendly, curious, warm. Mascot: a small round creature ("Pip") used for guidance, encouragement and empty states (original SVG, TKT-015/019). Voice: short, positive, never negative ("Try again!" not "Wrong").
 
-## 2. Colour tokens
+## 2. Colour tokens (final, TKT-014)
 
-All text/background pairs must meet WCAG AA (4.5:1 body, 3:1 large text and UI). Final values are validated in TKT-014; initial proposal:
+Single source of truth: `apps/web/styles/tokens.css`. These are the **final** values. The draft palette in the first version of this document did not all pass: the berry `#E0509B` gave only 3.6:1 with white text or 4.1:1 with dark text, so it was darkened to `#C2307F`; white text on green fails (2.7:1), so green fills carry dark text; and a focus ring placed directly on a blue fill fails (1.4:1), so the ring is drawn with a gap and measured against the page.
 
-| Token           | Hex                        | Use                 |
-| --------------- | -------------------------- | ------------------- |
-| `primary-500`   | #3B82F6 → tuned to #2F6FE4 | Main actions, links |
-| `secondary-500` | #FF8A3D                    | Accents, highlights |
-| `sun-400`       | #FFCF33                    | Stars, rewards      |
-| `leaf-500`      | #3CB371                    | Success, "correct"  |
-| `berry-500`     | #E0509B                    | Playful accent      |
-| `sky-100`       | #EAF4FF                    | Child background    |
-| `ink-900`       | #1F2937                    | Text                |
-| `ink-600`       | #4B5563                    | Secondary text      |
-| `ink-100`       | #F3F4F6                    | Parent background   |
-| `cloud-0`       | #FFFFFF                    | Surfaces            |
-| `focus-ring`    | #1D4ED8 (3 px + offset)    | Focus indicator     |
+| Palette token                                 | Hex                                   | Use                                                                      |
+| --------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------ |
+| `cloud-0`                                     | #FFFFFF                               | Surfaces, text on dark fills                                             |
+| `sky-100`                                     | #EAF4FF                               | Child page background                                                    |
+| `ink-100` / `ink-300` / `ink-600` / `ink-900` | #F3F4F6 / #D1D5DB / #4B5563 / #1F2937 | Parent page background / decorative borders / muted text, borders / text |
+| `primary-100` / `500` / `600` / `700`         | #DCEBFF / #2F6FE4 / #2563D6 / #1B4DB3 | Brand actions (child 500, parent 600), links (700)                       |
+| `secondary-100` / `500` / `700`               | #FFE9D6 / #FF8A3D / #A63F00           | Gentle "try again" hints, accents, colours and shapes category           |
+| `sun-100` / `400` / `700`                     | #FFF5CC / #FFCF33 / #7A5600           | Stars, rewards, objects category                                         |
+| `leaf-100` / `500` / `700`                    | #DDF5E6 / #3CB371 / #1F7A47           | Success, animals category                                                |
+| `berry-100` / `500` / `700`                   | #FCE1EE / #C2307F / #A8236B           | Alphabet category                                                        |
+| `red-100` / `600`                             | #FDE8E8 / #B42318                     | **Parent area only**: errors and destructive actions                     |
+| `focus`                                       | #1D4ED8                               | Keyboard focus ring (3 px, with a gap)                                   |
 
-Category colours: alphabet = `berry`, numbers = `primary`, colours-shapes = `secondary`, animals = `leaf`, objects = `sun`. Feedback never relies on colour alone (icon + motion + text/audio). No red "error" treatment in child UI; use a soft orange wiggle plus "Try again".
+Only these colours exist: Tailwind's default palette, type sizes, radii, shadows and fonts are removed (`--color-*: initial` and friends), so `bg-red-500` or `text-xl` simply do not compile.
+
+### Roles, not colours
+
+Components never use palette colours directly. They use **role** utilities that resolve through the nearest `data-theme` wrapper (`parent` is the default; child routes use `data-theme="child"`):
+
+| Role utility                                                                               | Meaning                                                            |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `bg-page`, `bg-surface`, `text-fg`, `text-fg-muted`, `text-link`                           | Page, card, body text, secondary text, links                       |
+| `bg-brand` + `text-on-brand`                                                               | Main action fill and its label                                     |
+| `bg-success`/`text-on-success`, `bg-hint`/`text-on-hint`                                   | Positive message, gentle hint message                              |
+| `bg-danger`/`text-on-danger`, `bg-danger-solid`/`text-on-danger-solid`                     | Error message, destructive button (soft orange in the child theme) |
+| `bg-cat-alphabet` + `text-on-cat-alphabet` (and numbers, colours-shapes, animals, objects) | Category tile fill and its label                                   |
+| `border-border`, `border-border-strong`, `ring-focus`                                      | Decorative border, control border (3:1), focus ring                |
+| `rounded-control`, `rounded-card`, `shadow-card`                                           | Corner radius and shadow that differ per theme                     |
+| `font-body`, `font-heading`, `min-h-touch` / `min-w-touch`                                 | Typeface and minimum target size that differ per theme             |
+
+**Rule: no raw colour values outside `tokens.css`.** A test scans the web source for hex and `rgb()/hsl()/oklch()` literals and fails on any (including Tailwind arbitrary values such as `bg-[#fff]`).
+
+### Child safety in the tokens
+
+CSS custom properties inherit, so the parent theme's red "danger" roles would leak into child screens. The child theme therefore **remaps** the danger roles to the soft orange hint colours, and a test fails if any child-theme role resolves through the red palette. Failure in the child UI is a gentle orange wiggle plus "Try again", never red.
+
+### Contrast (WCAG 2.2 AA), verified by tests
+
+Every foreground/background combination the design system allows is declared in `styles/contrast-pairs.ts` and checked against the real values in both themes (normal text 4.5:1; focus ring and control borders 3:1). Ratios as of TKT-014 (generated from the token file, no failures):
+
+| Combination                   | Role pair                                               | Needs | Parent     | Child      |
+| ----------------------------- | ------------------------------------------------------- | ----- | ---------- | ---------- |
+| text on page                  | `--t-fg` on `--t-page`                                  | 4.5:1 | 13.34 pass | 13.20 pass |
+| text on surface               | `--t-fg` on `--t-surface`                               | 4.5:1 | 14.68 pass | 14.68 pass |
+| muted text on page            | `--t-fg-muted` on `--t-page`                            | 4.5:1 | 6.87 pass  | 6.80 pass  |
+| muted text on surface         | `--t-fg-muted` on `--t-surface`                         | 4.5:1 | 7.56 pass  | 7.56 pass  |
+| link on page                  | `--t-link` on `--t-page`                                | 4.5:1 | 6.92 pass  | 6.84 pass  |
+| link on surface               | `--t-link` on `--t-surface`                             | 4.5:1 | 7.61 pass  | 7.61 pass  |
+| text on brand fill            | `--t-on-brand` on `--t-brand`                           | 4.5:1 | 5.48 pass  | 4.65 pass  |
+| text on danger fill           | `--t-on-danger-solid` on `--t-danger-solid`             | 4.5:1 | 6.57 pass  | 6.30 pass  |
+| success message               | `--t-success-fg` on `--t-success-bg`                    | 4.5:1 | 4.65 pass  | 4.65 pass  |
+| hint message                  | `--t-hint-fg` on `--t-hint-bg`                          | 4.5:1 | 5.37 pass  | 5.37 pass  |
+| error message                 | `--t-danger-fg` on `--t-danger-bg`                      | 4.5:1 | 5.60 pass  | 5.37 pass  |
+| error text on surface         | `--t-danger-fg` on `--t-surface`                        | 4.5:1 | 6.57 pass  | 6.30 pass  |
+| focus ring on page            | `--color-focus` on `--t-page`                           | 3:1   | 6.09 pass  | 6.03 pass  |
+| focus ring on surface         | `--color-focus` on `--t-surface`                        | 3:1   | 6.70 pass  | 6.70 pass  |
+| control border on surface     | `--t-border-strong` on `--t-surface`                    | 3:1   | 7.56 pass  | 7.56 pass  |
+| control border on page        | `--t-border-strong` on `--t-page`                       | 3:1   | 6.87 pass  | 6.80 pass  |
+| alphabet category label       | `--t-on-cat-alphabet` on `--t-cat-alphabet`             | 4.5:1 | 5.22 pass  | 5.22 pass  |
+| numbers category label        | `--t-on-cat-numbers` on `--t-cat-numbers`               | 4.5:1 | 4.65 pass  | 4.65 pass  |
+| colours-shapes category label | `--t-on-cat-colours-shapes` on `--t-cat-colours-shapes` | 4.5:1 | 6.26 pass  | 6.26 pass  |
+| animals category label        | `--t-on-cat-animals` on `--t-cat-animals`               | 4.5:1 | 5.51 pass  | 5.51 pass  |
+| objects category label        | `--t-on-cat-objects` on `--t-cat-objects`               | 4.5:1 | 9.94 pass  | 9.94 pass  |
+
+To allow a new combination, add it to `contrast-pairs.ts`; it must pass. Large display text is held to the same 4.5:1 for simplicity.
 
 Dark mode: not in MVP for child UI; parent UI honours `prefers-color-scheme` in a later ticket if time allows.
 
-## 3. Typography
+## 3. Typography (final, TKT-014)
 
-- Child: rounded display font (candidate **Baloo 2** or **Nunito**, self-hosted via `next/font`), numbers/letters shown in a clear single-storey-"a" friendly face for letter learning (candidate _Andika_, designed for early readers). Final selection in TKT-014.
-- Parent: **Inter** or system UI stack.
-- Scale (rem): child — 1.25 / 1.75 / 2.5 / 4 / 8 (letter display up to 12 rem); parent — 0.875 / 1 / 1.125 / 1.5 / 2.
+Fonts are **self-hosted from npm packages** (`@fontsource-variable/*`, `@fontsource/andika`; SIL Open Font License 1.1, see `docs/ASSET_LICENSES.md`) and imported in `app/globals.css`. Nothing is fetched from Google or any external origin, at build or at runtime (a test checks this). Browsers download only the Latin subset that English text needs.
 
-## 4. Spacing, radius, shadows
+| Role            | Family (CSS name)              | Where                                                    | Latin file size  |
+| --------------- | ------------------------------ | -------------------------------------------------------- | ---------------- |
+| Parent text     | Inter (`Inter Variable`)       | `font-ui`: marketing, auth, parent area                  | 48 KB            |
+| Child text      | Nunito (`Nunito Variable`)     | `font-kid`: child body text                              | 40 KB            |
+| Child headings  | Baloo 2 (`Baloo 2 Variable`)   | `font-kid-display`: child headings, big numbers          | 36 KB            |
+| Letter learning | Andika (`Andika`, 400 and 700) | `font-letters`: letter cards (early-reader letter forms) | 20 KB per weight |
 
-- Spacing: 4 px base scale (4, 8, 12, 16, 24, 32, 48, 64). Child layouts use generous gaps (≥ 16 px between targets).
-- Radius: `sm 8`, `md 16`, `lg 24`, `xl 32`, `full`. Child components default `lg`+; parent default `md`.
-- Shadows: soft layered ("pillowy") for child cards; subtle `shadow-sm/md` for parent.
+A parent page therefore loads about 48 KB of font; a child page about 76 KB (plus Andika on letter screens).
+
+Type scales (rem, utilities `text-ui-*` and `text-kid-*`, each with a paired line height):
+
+- Parent: `ui-sm` 0.875 · `ui-base` 1 · `ui-lg` 1.125 · `ui-xl` 1.5 · `ui-2xl` 2
+- Child: `kid-body` 1.25 · `kid-title` 1.75 · `kid-heading` 2.5 · `kid-display` 4 · `kid-letter` 8 · `kid-letter-xl` 12
+
+## 4. Spacing, radius, shadows, targets, breakpoints (final, TKT-014)
+
+- Spacing: Tailwind's 4 px base scale. Child layouts use generous gaps (≥ 16 px between targets).
+- Radius: `sm` 8, `md` 16, `lg` 24, `xl` 32, `full`. Role utilities: `rounded-control` is `md` (parent) or `xl` (child); `rounded-card` is `md` or `lg`.
+- Shadows: `shadow-card` is the subtle `ui-sm` (parent) or the chunky "pillow" (child). Also available: `shadow-ui-md`, `shadow-pillow-pressed`.
+- Touch targets: `min-h-touch` / `min-w-touch` are 44 px (parent) and 64 px (child); a test checks the child theme is ≥ 64 px.
+- Breakpoints: `xs` 360, `sm` 640, `lg` 1024, `2xl` 1440 px (Tailwind's `md` 768 and `xl` 1280 also exist).
+- Motion tokens (CSS only for now): `--duration-press` 150 ms, `--duration-feedback` 250 ms, `--duration-celebrate` 1800 ms, `--ease-bounce`. The reduced-motion hook arrives in TKT-018.
 
 ## 5. Components (reusable, one implementation each)
 

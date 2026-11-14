@@ -1,0 +1,229 @@
+/*
+ * LittleSteps design tokens: the ONLY place raw colour values may appear (a test enforces it).
+ * Rationale and usage rules: docs/DESIGN_SYSTEM.md.
+ *
+ * Three layers:
+ *   1. Primitives     (@theme)          fixed palette, type scale, radius, shadows, motion
+ *   2. Role mapping   (@theme inline)   Tailwind utilities that read the runtime theme variables
+ *   3. Themes         (:root, [data-theme])  semantic "--t-*" roles per audience
+ *
+ * Components use ROLE utilities (bg-page, text-fg, bg-brand, rounded-control, ...) so they pick
+ * up the parent or child treatment from the nearest data-theme wrapper. Every foreground and
+ * background combination used with these roles is checked against WCAG AA by
+ * styles/tokens.test.ts.
+ */
+
+/* ------------------------------------------------------------------ 1. Primitives */
+@theme {
+  /* Remove Tailwind's default palette and scales so only design-system tokens exist. */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+
+  /* Neutrals */
+  --color-cloud-0: #ffffff;
+  --color-sky-100: #eaf4ff;
+  --color-ink-100: #f3f4f6;
+  --color-ink-300: #d1d5db;
+  --color-ink-600: #4b5563;
+  --color-ink-900: #1f2937;
+
+  /* Primary: blue */
+  --color-primary-100: #dcebff;
+  --color-primary-500: #2f6fe4;
+  --color-primary-600: #2563d6;
+  --color-primary-700: #1b4db3;
+
+  /* Secondary: orange (also the gentle "try again" hint colour; never red for children) */
+  --color-secondary-100: #ffe9d6;
+  --color-secondary-500: #ff8a3d;
+  --color-secondary-700: #a63f00;
+
+  /* Sun: yellow (stars, rewards, "objects" category) */
+  --color-sun-100: #fff5cc;
+  --color-sun-400: #ffcf33;
+  --color-sun-700: #7a5600;
+
+  /* Leaf: green (success, "animals" category) */
+  --color-leaf-100: #ddf5e6;
+  --color-leaf-500: #3cb371;
+  --color-leaf-700: #1f7a47;
+
+  /* Berry: pink ("alphabet" category). 500 is deliberately dark enough for white text. */
+  --color-berry-100: #fce1ee;
+  --color-berry-500: #c2307f;
+  --color-berry-700: #a8236b;
+
+  /* Red: parent area only (errors, destructive actions). Never used in the child theme. */
+  --color-red-100: #fde8e8;
+  --color-red-600: #b42318;
+
+  /* Keyboard focus ring colour. Drawn with a gap, so it is measured against the page. */
+  --color-focus: #1d4ed8;
+
+  /* Typefaces (self-hosted from npm packages, imported in globals.css; OFL licensed) */
+  --font-ui: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-kid: "Nunito Variable", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-kid-display: "Baloo 2 Variable", "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --font-letters: "Andika", "Nunito Variable", system-ui, sans-serif;
+
+  /* Parent type scale (rem) */
+  --text-ui-sm: 0.875rem;
+  --text-ui-sm--line-height: 1.25rem;
+  --text-ui-base: 1rem;
+  --text-ui-base--line-height: 1.5rem;
+  --text-ui-lg: 1.125rem;
+  --text-ui-lg--line-height: 1.75rem;
+  --text-ui-xl: 1.5rem;
+  --text-ui-xl--line-height: 2rem;
+  --text-ui-2xl: 2rem;
+  --text-ui-2xl--line-height: 2.5rem;
+
+  /* Child type scale (rem): large and sparse; letters are shown very big */
+  --text-kid-body: 1.25rem;
+  --text-kid-body--line-height: 1.75rem;
+  --text-kid-title: 1.75rem;
+  --text-kid-title--line-height: 2.25rem;
+  --text-kid-heading: 2.5rem;
+  --text-kid-heading--line-height: 3rem;
+  --text-kid-display: 4rem;
+  --text-kid-display--line-height: 1;
+  --text-kid-letter: 8rem;
+  --text-kid-letter--line-height: 1;
+  --text-kid-letter-xl: 12rem;
+  --text-kid-letter-xl--line-height: 1;
+
+  /* Corner radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-full: 9999px;
+
+  /* Shadows: "pillow" is the soft, chunky child look; "ui" is the subtle parent look */
+  --shadow-pillow: 0 6px 0 0 rgb(31 41 55 / 0.12), 0 14px 24px -10px rgb(31 41 55 / 0.2);
+  --shadow-pillow-pressed: 0 2px 0 0 rgb(31 41 55 / 0.14);
+  --shadow-ui-sm: 0 1px 2px 0 rgb(31 41 55 / 0.08);
+  --shadow-ui-md: 0 4px 12px -2px rgb(31 41 55 / 0.12);
+
+  /* Touch targets: WCAG 2.2 minimum is 24px; we use 44px (parent) and 64px (child) */
+  --spacing-touch-parent: 2.75rem;
+  --spacing-touch-child: 4rem;
+
+  /* Breakpoints (docs/DESIGN_SYSTEM.md section 9): 360, 640, 1024, 1440 */
+  --breakpoint-xs: 22.5rem;
+  --breakpoint-2xl: 90rem;
+
+  /* Motion (durations are CSS-only; the reduced-motion hook arrives in TKT-018) */
+  --duration-press: 150ms;
+  --duration-feedback: 250ms;
+  --duration-celebrate: 1800ms;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ------------------------------------------------------------------ 2. Role mapping */
+@theme inline {
+  --color-page: var(--t-page);
+  --color-surface: var(--t-surface);
+  --color-fg: var(--t-fg);
+  --color-fg-muted: var(--t-fg-muted);
+  --color-brand: var(--t-brand);
+  --color-on-brand: var(--t-on-brand);
+  --color-link: var(--t-link);
+  --color-border: var(--t-border);
+  --color-border-strong: var(--t-border-strong);
+  --color-success: var(--t-success-bg);
+  --color-on-success: var(--t-success-fg);
+  --color-hint: var(--t-hint-bg);
+  --color-on-hint: var(--t-hint-fg);
+  --color-danger: var(--t-danger-bg);
+  --color-on-danger: var(--t-danger-fg);
+  --color-danger-solid: var(--t-danger-solid);
+  --color-on-danger-solid: var(--t-on-danger-solid);
+
+  --color-cat-alphabet: var(--t-cat-alphabet);
+  --color-on-cat-alphabet: var(--t-on-cat-alphabet);
+  --color-cat-numbers: var(--t-cat-numbers);
+  --color-on-cat-numbers: var(--t-on-cat-numbers);
+  --color-cat-colours-shapes: var(--t-cat-colours-shapes);
+  --color-on-cat-colours-shapes: var(--t-on-cat-colours-shapes);
+  --color-cat-animals: var(--t-cat-animals);
+  --color-on-cat-animals: var(--t-on-cat-animals);
+  --color-cat-objects: var(--t-cat-objects);
+  --color-on-cat-objects: var(--t-on-cat-objects);
+
+  --font-body: var(--t-font-body);
+  --font-heading: var(--t-font-heading);
+  --radius-control: var(--t-radius-control);
+  --radius-card: var(--t-radius-card);
+  --shadow-card: var(--t-shadow-card);
+  --spacing-touch: var(--t-touch-target);
+}
+
+/* ------------------------------------------------------------------ 3. Themes */
+
+/* Parent theme (default): calm, compact, neutral. Used by marketing, auth and parent routes. */
+:root,
+[data-theme="parent"] {
+  --t-page: var(--color-ink-100);
+  --t-surface: var(--color-cloud-0);
+  --t-fg: var(--color-ink-900);
+  --t-fg-muted: var(--color-ink-600);
+  --t-brand: var(--color-primary-600);
+  --t-on-brand: var(--color-cloud-0);
+  --t-link: var(--color-primary-700);
+  --t-border: var(--color-ink-300);
+  --t-border-strong: var(--color-ink-600);
+
+  --t-success-bg: var(--color-leaf-100);
+  --t-success-fg: var(--color-leaf-700);
+  --t-hint-bg: var(--color-secondary-100);
+  --t-hint-fg: var(--color-secondary-700);
+  --t-danger-bg: var(--color-red-100);
+  --t-danger-fg: var(--color-red-600);
+  --t-danger-solid: var(--color-red-600);
+  --t-on-danger-solid: var(--color-cloud-0);
+
+  --t-cat-alphabet: var(--color-berry-500);
+  --t-on-cat-alphabet: var(--color-cloud-0);
+  --t-cat-numbers: var(--color-primary-500);
+  --t-on-cat-numbers: var(--color-cloud-0);
+  --t-cat-colours-shapes: var(--color-secondary-500);
+  --t-on-cat-colours-shapes: var(--color-ink-900);
+  --t-cat-animals: var(--color-leaf-500);
+  --t-on-cat-animals: var(--color-ink-900);
+  --t-cat-objects: var(--color-sun-400);
+  --t-on-cat-objects: var(--color-ink-900);
+
+  --t-font-body: var(--font-ui);
+  --t-font-heading: var(--font-ui);
+  --t-radius-control: var(--radius-md);
+  --t-radius-card: var(--radius-md);
+  --t-shadow-card: var(--shadow-ui-sm);
+  --t-touch-target: var(--spacing-touch-parent);
+}
+
+/*
+ * Child theme: playful, bold, rounded, big targets. Overrides only what differs.
+ * Custom properties inherit, so the parent theme's red "danger" roles would leak into child
+ * screens; they are therefore REMAPPED to the soft orange hint colours here. Children never
+ * see error-red or harsh failure styling (a test enforces this).
+ */
+[data-theme="child"] {
+  --t-page: var(--color-sky-100);
+  --t-brand: var(--color-primary-500);
+
+  --t-danger-bg: var(--color-secondary-100);
+  --t-danger-fg: var(--color-secondary-700);
+  --t-danger-solid: var(--color-secondary-700);
+  --t-on-danger-solid: var(--color-cloud-0);
+
+  --t-font-body: var(--font-kid);
+  --t-font-heading: var(--font-kid-display);
+  --t-radius-control: var(--radius-xl);
+  --t-radius-card: var(--radius-lg);
+  --t-shadow-card: var(--shadow-pillow);
+  --t-touch-target: var(--spacing-touch-child);
+}

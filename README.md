@@ -87,6 +87,7 @@ pnpm --filter @littlesteps/web test      # Vitest (add `:watch` to watch)
 - Open **http://localhost:4900** (the server binds to `localhost`, which on Windows is IPv6 `::1`, so `127.0.0.1:4900` will not connect). Port 4900 is used because 3000 is commonly taken by other local projects (ADR-028).
 - **Same-origin API proxy (ADR-002):** the browser only talks to the web origin; Next.js forwards `/api/*` to the API (`API_PROXY_TARGET`, default `http://localhost:4800`; see `apps/web/.env.example`). Next evaluates rewrites when the app is built/started, so set the variable for both `build` and `start` in deployments. With both servers running, `http://localhost:4900/api/v1/health/ready` returns the API's readiness.
 - Layout: route groups `(marketing)`, `(auth)`, `(parent)`, `(child)` (placeholder layouts until TKT-017); `components/`, `features/`, `hooks/`, `services/`, `types/`, `styles/`, `lib/` follow docs/ARCHITECTURE.md. `@/*` maps to `apps/web/*`.
+- **Design tokens:** `apps/web/styles/tokens.css` is the only place raw colours may appear; components use role utilities (`bg-page`, `text-fg`, `bg-brand`, `rounded-control`, ...) so the parent and child treatments switch by `data-theme`. Rules, the contrast table and fonts: `docs/DESIGN_SYSTEM.md`. Font licences: `docs/ASSET_LICENSES.md`.
 - Next.js 16 note: the old `middleware` file convention is now called **`proxy`** (relevant for route protection, TKT-029).
 - The shared package must be built first; `pnpm dev`, `pnpm test` and `pnpm typecheck` at the repo root do that automatically.
 
@@ -112,6 +113,7 @@ pnpm --filter @littlesteps/api test:coverage         # both projects + coverage 
   });
   ```
   Helpers: `test/helpers/` (`useTestDatabase`, `createTestApp`, `InMemoryMailer`), `test/factories/` (parents, children, content tree, attempts, rewards), `test/fixtures/minimal-content.ts` (a small alphabet lesson; a fixture, not product data).
+- **Slow machine?** Tests use generous timeouts (60 s API, 30 s web; `JEST_TIMEOUT_MS` overrides) because antivirus scanning of `node_modules`, Docker/WSL2 and IDEs can slow everything several-fold. Excluding the project folder from Windows Defender real-time scanning is the single biggest speed-up (your decision; I have not changed any system setting).
 - CI runs the same commands against a Postgres service (`TEST_DATABASE_URL`, name must end in `_test`).
 
 ### API documentation (available now — TKT-009)

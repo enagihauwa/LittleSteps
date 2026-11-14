@@ -15,5 +15,8 @@ export default defineConfig({
     include: ["**/*.{test,spec}.{ts,tsx}"],
     exclude: ["node_modules/**", ".next/**"],
     css: false,
+    // Safety nets against real hangs, not speed assertions (slow machines must not fail tests).
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
   },
 });

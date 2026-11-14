@@ -19,7 +19,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **TICKET ID:** TKT-014
 **TICKET TITLE:** Design tokens, themes and typography
-**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-013
+**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-013
 
 **DESCRIPTION / OBJECTIVE:** Implement colour, type, spacing, radius, shadow tokens for child and parent themes.
 **SCOPE:** Tailwind theme extension and CSS variables; child/parent theme scopes applied by route group; self-hosted fonts via `next/font` (finalise choices); contrast validation script/test for all documented text/background pairs; update DESIGN_SYSTEM.md with final values.
@@ -36,7 +36,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **DESCRIPTION / OBJECTIVE:** Reusable, accessible child-facing components.
 **SCOPE:** Components in `components/ui-child` with variants, sizes (≥ 64 px default), pressed/focus/disabled states, Framer Motion press feedback; `Mascot` SVG (Pip) with expressions; `StarMeter` (0–3 stars) and `ProgressDots`; `GateButton` (press-and-hold) moved to TKT-034.
-**IMPLEMENTATION NOTES:** Props typed; label required for icon-only buttons (enforced by types); illustrations are original SVGs in-repo.
+**IMPLEMENTATION NOTES:** Props typed; label required for icon-only buttons (enforced by types); illustrations are original SVGs in-repo. Style with the TKT-014 **role utilities** only (`bg-brand`, `text-on-brand`, `rounded-control`, `shadow-card`, `min-h-touch`, `font-heading`, category roles such as `bg-cat-alphabet`); no raw colours (a test fails on them). Wrap child screens in `data-theme="child"`.
 **ACCEPTANCE CRITERIA:** Each component renders per spec, is keyboard operable with visible focus, has accessible names, hit area ≥ 48 px (default 64 px), and respects reduced motion.
 **TESTING REQUIREMENTS:** RTL tests for rendering, interaction, a11y attributes, reduced-motion behaviour.
 **DEFINITION OF DONE:** Standard DoD.
