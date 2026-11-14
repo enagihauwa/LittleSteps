@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 
 import { Prisma, type PrismaClient } from "../../src/generated/prisma/client";
-import { createTestPrisma } from "../helpers/test-database";
+import { useTestDatabase } from "../helpers/use-test-database";
 
-/** Rows created here use this email prefix so cleanup never touches other data. */
+/** Prefix for generated emails and slugs (readability only; tests no longer rely on it). */
 const PREFIX = "dbtest-identity-";
 
 function uniqueEmail(): string {
@@ -13,14 +13,10 @@ function uniqueEmail(): string {
 describe("identity schema (real PostgreSQL)", () => {
   let prisma: PrismaClient;
 
+  // The harness creates this worker's database and empties it before every test.
+  const db = useTestDatabase();
   beforeAll(() => {
-    prisma = createTestPrisma();
-  });
-
-  afterAll(async () => {
-    // Cascades remove the children, sessions, tokens and consents of these parents.
-    await prisma.parent.deleteMany({ where: { email: { startsWith: PREFIX } } });
-    await prisma.$disconnect();
+    prisma = db.prisma;
   });
 
   async function createParent(overrides: Partial<Prisma.ParentCreateInput> = {}) {

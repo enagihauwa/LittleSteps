@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 
 import { Prisma, type PrismaClient } from "../../src/generated/prisma/client";
-import { createTestPrisma } from "../helpers/test-database";
+import { useTestDatabase } from "../helpers/use-test-database";
 
-/** Everything created here carries this prefix so cleanup never touches other data. */
+/** Prefix for generated emails and slugs (readability only; tests no longer rely on it). */
 const PREFIX = "dbtest-content-";
 
 const uid = (): string => randomUUID().slice(0, 8);
@@ -11,20 +11,10 @@ const uid = (): string => randomUUID().slice(0, 8);
 describe("content, progress and reward schema (real PostgreSQL)", () => {
   let prisma: PrismaClient;
 
+  // The harness creates this worker's database and empties it before every test.
+  const db = useTestDatabase();
   beforeAll(() => {
-    prisma = createTestPrisma();
-  });
-
-  afterAll(async () => {
-    // Learner data first (cascades from the parent), then content bottom-up (RESTRICT order).
-    await prisma.parent.deleteMany({ where: { email: { startsWith: PREFIX } } });
-    await prisma.activity.deleteMany({
-      where: { lesson: { category: { slug: { startsWith: PREFIX } } } },
-    });
-    await prisma.lesson.deleteMany({ where: { category: { slug: { startsWith: PREFIX } } } });
-    await prisma.category.deleteMany({ where: { slug: { startsWith: PREFIX } } });
-    await prisma.reward.deleteMany({ where: { code: { startsWith: PREFIX } } });
-    await prisma.$disconnect();
+    prisma = db.prisma;
   });
 
   // ---- builders -----------------------------------------------------------------------

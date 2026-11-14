@@ -71,7 +71,7 @@ Goal: a running, documented NestJS API on PostgreSQL via Prisma with a reliable 
 
 **TICKET ID:** TKT-012
 **TICKET TITLE:** Backend test harness (test DB, factories, seed utilities)
-**EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-010
+**EPIC:** 02 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-010
 
 **DESCRIPTION / OBJECTIVE:** Reliable, isolated integration tests for every later ticket.
 **SCOPE:** Test DB lifecycle (migrate before suite, truncate between tests or transaction rollback), factories for Parent/Child/Content, helper to create an authenticated supertest agent (completed once TKT-023 exists), in-memory mailer stub, Jest projects `unit` and `integration`, coverage reporting, seed-data loader callable from tests.

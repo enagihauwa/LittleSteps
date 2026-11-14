@@ -16,7 +16,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 9     | TKT-009 | Swagger/OpenAPI setup                              | 02   | P1  | S      | 008                     | DONE    |
 | 10    | TKT-010 | Prisma setup + identity schema migration           | 02   | P0  | M      | 007, 004                | DONE    |
 | 11    | TKT-011 | Content and progress schema migration              | 02   | P0  | M      | 010                     | DONE    |
-| 12    | TKT-012 | Backend test harness                               | 02   | P0  | M      | 010                     | BACKLOG |
+| 12    | TKT-012 | Backend test harness                               | 02   | P0  | M      | 010                     | DONE    |
 | 13    | TKT-013 | Scaffold Next.js + Tailwind + Vitest               | 03   | P0  | M      | 002, 003, 006           | BACKLOG |
 | 14    | TKT-014 | Design tokens, themes, typography                  | 03   | P0  | M      | 013                     | BACKLOG |
 | 15    | TKT-018 | Motion and accessibility utilities                 | 03   | P1  | S      | 013                     | BACKLOG |

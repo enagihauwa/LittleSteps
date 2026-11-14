@@ -5,12 +5,12 @@ import { Throttle } from "@nestjs/throttler";
 import { IsString, Length } from "class-validator";
 import request from "supertest";
 
-import { AppModule } from "../src/app.module";
-import { configureApp } from "../src/app.setup";
-import { ReadinessService } from "../src/health/readiness.service";
-import { PrismaService } from "../src/prisma/prisma.service";
-import { fakePrisma } from "./helpers/fake-prisma";
-import { TEST_ENV } from "./helpers/test-env";
+import { AppModule } from "../../src/app.module";
+import { configureApp } from "../../src/app.setup";
+import { ReadinessService } from "../../src/health/readiness.service";
+import { PrismaService } from "../../src/prisma/prisma.service";
+import { fakePrisma } from "../helpers/fake-prisma";
+import { TEST_ENV } from "../helpers/test-env";
 
 class EchoDto {
   @IsString()

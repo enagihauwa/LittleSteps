@@ -71,7 +71,31 @@ pnpm db:reset                    # DROPS and recreates the dev database (local d
 pnpm db:generate                 # regenerate the Prisma client (also runs on install)
 ```
 
-The generated client (`apps/api/src/generated/`) is git-ignored. Tests: `pnpm --filter @littlesteps/api test:unit` needs no database; `test:db` needs `pnpm infra:up` and applies migrations to the `littlesteps_test` database first (it refuses to run against any database whose name does not end in `_test`). `pnpm test` runs both.
+The generated client (`apps/api/src/generated/`) is git-ignored. See **Testing the API** below for the test commands.
+
+### Testing the API (available now — TKT-012)
+
+```bash
+pnpm test                                            # everything (shared + API unit + integration)
+pnpm --filter @littlesteps/api test:unit             # no database needed
+pnpm --filter @littlesteps/api test:integration      # real PostgreSQL; needs `pnpm infra:up`
+pnpm --filter @littlesteps/api test:coverage         # both projects + coverage summary (coverage/lcov-report)
+```
+
+- **unit** (`src/**/*.spec.ts`, `test/unit`, `test/http`): no database. `test/http` boots the whole app with a fake Prisma to test HTTP behaviour.
+- **integration** (`test/integration/*.int-spec.ts`): real PostgreSQL. `littlesteps_test` is the migrated _template_; every Jest worker lazily clones its **own** database (`littlesteps_test_w<N>`) and every table is emptied before each test, so tests are independent and run in parallel safely. Every helper refuses to touch a database whose name does not end in `_test` (or `_test_w<N>`).
+- **Writing an integration test:**
+  ```ts
+  const db = useTestDatabase(); // creates/resets this worker's database
+  it("...", async () => {
+    const child = await db.make.child(); // factories create unique rows (and their parents)
+    const app = await createTestApp(); // the real app on the same database
+    await app.request().get("/api/v1/..."); // app.agent() keeps cookies and sends X-LS-Client
+    await app.close();
+  });
+  ```
+  Helpers: `test/helpers/` (`useTestDatabase`, `createTestApp`, `InMemoryMailer`), `test/factories/` (parents, children, content tree, attempts, rewards), `test/fixtures/minimal-content.ts` (a small alphabet lesson; a fixture, not product data).
+- CI runs the same commands against a Postgres service (`TEST_DATABASE_URL`, name must end in `_test`).
 
 ### API documentation (available now — TKT-009)
 

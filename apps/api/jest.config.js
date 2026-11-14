@@ -1,8 +1,10 @@
 /**
  * Two Jest projects:
- *  - "unit": fast tests with no database (*.spec.ts, and HTTP-level *.int-spec.ts that fake Prisma)
- *  - "db":   tests against the real PostgreSQL test database (*.db-spec.ts). Migrations are
- *            applied first by the global setup. Needs `pnpm infra:up` locally.
+ *  - "unit":        no database. Pure logic in src/**.spec.ts, helper tests in test/unit, and
+ *                   HTTP-level tests of the app with a fake Prisma in test/http.
+ *  - "integration": real PostgreSQL. Each Jest worker gets its own database cloned from the
+ *                   migrated template and emptied before every test (see test/helpers/
+ *                   test-database.ts). Needs `pnpm infra:up` locally.
  * Globs (not regexes) are used on purpose to avoid escaping mistakes.
  */
 const common = {
@@ -20,15 +22,22 @@ module.exports = {
     {
       ...common,
       displayName: "unit",
-      testMatch: ["<rootDir>/src/**/*.spec.ts", "<rootDir>/test/**/*.int-spec.ts"],
+      testMatch: [
+        "<rootDir>/src/**/*.spec.ts",
+        "<rootDir>/test/unit/**/*.spec.ts",
+        "<rootDir>/test/http/**/*.spec.ts",
+      ],
     },
     {
       ...common,
-      displayName: "db",
-      testMatch: ["<rootDir>/test/**/*.db-spec.ts"],
+      displayName: "integration",
+      testMatch: ["<rootDir>/test/integration/**/*.int-spec.ts"],
       globalSetup: "<rootDir>/test/helpers/db-global-setup.ts",
+      globalTeardown: "<rootDir>/test/helpers/db-global-teardown.ts",
+      testTimeout: 30000,
     },
   ],
   collectCoverageFrom: ["src/**/*.ts", "!src/main.ts", "!src/generated/**", "!src/**/*.module.ts"],
   coverageDirectory: "coverage",
+  coverageReporters: ["text-summary", "lcov"],
 };

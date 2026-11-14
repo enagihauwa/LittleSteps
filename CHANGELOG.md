@@ -21,5 +21,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - OpenAPI/Swagger documentation (non-production), spec export script and spec validation test (TKT-009). API default port changed to 4800.
 - Prisma 7 setup, identity schema migration (Parent, Child, sessions, reset tokens, consent) with CHECK constraints, database readiness check and real-PostgreSQL tests (TKT-010).
 - Content, progress and reward schema migration (9 tables) with CHECK constraints, a composite foreign key for attempts, and real-PostgreSQL relationship tests (TKT-011).
+- Backend test harness: unit/integration Jest projects, per-worker test databases with automatic reset, data factories, minimal content fixture, in-memory mailer, `createTestApp`, coverage script (TKT-012).
 
 No application code yet.

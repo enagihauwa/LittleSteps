@@ -26,7 +26,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **IMPLEMENTATION NOTES:** `@nestjs/jwt`; secrets from env; auto-registration also signs in (reuses session creation).
 **ACCEPTANCE CRITERIA:** Login sets cookies; refresh rotates the token and invalidates the old one; reusing an old refresh token revokes the family; logout revokes session and clears cookies; expired access token yields 401.
 **TESTING REQUIREMENTS:** Unit (token service); integration (login ok/fail, refresh rotation, reuse detection, logout, expiry, header requirement).
-**DEFINITION OF DONE:** Standard DoD + test helper for authenticated agent completed in TKT-012 harness.
+**DEFINITION OF DONE:** Standard DoD + add `loginAs(parent)` (authenticated agent) to the TKT-012 harness (`test/helpers/create-test-app.ts`) and make `createFactories().parent()` hash a known password.
 
 ---
 
@@ -62,7 +62,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **DESCRIPTION / OBJECTIVE:** Secure email-based password reset.
 **SCOPE:** `mail` module (`MailService` interface; SMTP transport via nodemailer for Mailpit/production; in-memory transport for tests); `POST /auth/password-reset/request` (always 202, constant-time-ish), `/confirm` (single-use hashed token, 30-minute expiry, revokes all sessions); plain-text + simple HTML email template; link built from configured `WEB_BASE_URL`.
-**IMPLEMENTATION NOTES:** Production provider requires user approval (PRD Q3) — ticket completes with SMTP config only. Tokens never logged.
+**IMPLEMENTATION NOTES:** Production provider requires user approval (PRD Q3) — ticket completes with SMTP config only. Tokens never logged. Wire the real `MailService` so `createTestApp()` can swap in `InMemoryMailer` (`test/helpers/in-memory-mailer.ts`, built in TKT-012 with the `MailMessage` shape); align the production interface with that shape.
 **ACCEPTANCE CRITERIA:** Existing and non-existing emails get identical responses; valid token resets password once; expired/used/invalid tokens rejected; all sessions revoked; email visible in Mailpit during dev.
 **TESTING REQUIREMENTS:** Unit (token generation/hash); integration (full flow, expiry, reuse, enumeration safety).
 **DEFINITION OF DONE:** Standard DoD.
