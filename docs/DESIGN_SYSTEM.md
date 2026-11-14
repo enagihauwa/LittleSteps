@@ -1,6 +1,6 @@
 # LittleSteps — Design System
 
-Status: **Tokens FINAL and implemented (TKT-014)**; components are built in TKT-015/016.
+Status: **Tokens FINAL and implemented (TKT-014); child components implemented (TKT-015)**; parent components follow in TKT-016.
 
 Two deliberately distinct treatments share one token foundation:
 
@@ -52,6 +52,8 @@ Components never use palette colours directly. They use **role** utilities that 
 
 **Rule: no raw colour values outside `tokens.css`.** A test scans the web source for hex and `rgb()/hsl()/oklch()` literals and fails on any (including Tailwind arbitrary values such as `bg-[#fff]`).
 
+Two more roles were added in TKT-015 for buttons: `bg-accent` + `text-on-accent` (orange fill, dark label) and `bg-positive` + `text-on-positive` (green fill, dark label); both are contrast-checked in both themes.
+
 ### Child safety in the tokens
 
 CSS custom properties inherit, so the parent theme's red "danger" roles would leak into child screens. The child theme therefore **remaps** the danger roles to the soft orange hint colours, and a test fails if any child-theme role resolves through the red palette. Failure in the child UI is a gentle orange wiggle plus "Try again", never red.
@@ -69,6 +71,8 @@ Every foreground/background combination the design system allows is declared in 
 | link on page                  | `--t-link` on `--t-page`                                | 4.5:1 | 6.92 pass  | 6.84 pass  |
 | link on surface               | `--t-link` on `--t-surface`                             | 4.5:1 | 7.61 pass  | 7.61 pass  |
 | text on brand fill            | `--t-on-brand` on `--t-brand`                           | 4.5:1 | 5.48 pass  | 4.65 pass  |
+| text on accent fill           | `--t-on-accent` on `--t-accent`                         | 4.5:1 | 6.26 pass  | 6.26 pass  |
+| text on positive fill         | `--t-on-positive` on `--t-positive`                     | 4.5:1 | 5.51 pass  | 5.51 pass  |
 | text on danger fill           | `--t-on-danger-solid` on `--t-danger-solid`             | 4.5:1 | 6.57 pass  | 6.30 pass  |
 | success message               | `--t-success-fg` on `--t-success-bg`                    | 4.5:1 | 4.65 pass  | 4.65 pass  |
 | hint message                  | `--t-hint-fg` on `--t-hint-bg`                          | 4.5:1 | 5.37 pass  | 5.37 pass  |
@@ -180,3 +184,19 @@ Every interactive element gets a default 3 px focus ring in the `focus` token co
 ### Verified in a real browser
 
 Headless Microsoft Edge, driven over the DevTools protocol against the production build: Tab reaches the skip link (visible, fixed, solid 3 px outline); Enter moves focus to `<main id="main-content">`; with the OS reduce-motion setting emulated, `data-motion` becomes `reduced` and a 1 s transition computes to 0.00001 s; calm mode alone (stored in `localStorage`) does the same. Not yet verified: Safari and Firefox, and real screen readers (NVDA, VoiceOver); live regions were checked structurally, not by listening.
+
+## 12. Child components (implemented in TKT-015)
+
+All live in `apps/web/components/ui-child` (import from `@/components/ui-child`) and are shown in the development-only gallery at **http://localhost:4900/dev/gallery** (returns 404 in production). They style only with the role utilities from section 2, use the child 64 px target token, and are covered by tests.
+
+| Component      | What it is                                                                                                                                                                               | Key rules                                                                                                                                                                                                                                                   |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BigButton`    | The main button. Variants `primary`, `accent`, `positive`, `quiet`; sizes `md` (64 px) and `lg` (80 px); optional decorative `icon`.                                                     | Text buttons are named by their text. **Icon-only buttons require a `label`** (enforced by the types; no label means a compile error). Default `type="button"`. Press squashes the button; in calm/reduced motion it only dims. Disabled gives no feedback. |
+| `TileCard`     | A big tappable card for a category or lesson. Renders a real **link** (`href`) or a real **button** (`onClick`), never both. Tones: the five categories and `neutral`. Optional `stars`. | At least 160 px tall and 64 px wide. The picture is decorative. The accessible name is the title plus the star count ("Alphabet 3 of 3 stars").                                                                                                             |
+| `StarMeter`    | 0 to 3 stars, sizes sm/md/lg, optional pop-in `animate`.                                                                                                                                 | One image with a text alternative ("2 of 3 stars"). Earned stars are filled **and** outlined; empty stars are outlines only, so it never relies on colour. Any input is clamped to 0–3.                                                                     |
+| `ProgressDots` | Position in a lesson.                                                                                                                                                                    | Announced as one progress bar ("Activity 2 of 5"). Done = solid, current = big with a ring, upcoming = hollow. Counts are clamped to 1–20. Not interactive.                                                                                                 |
+| `Mascot` (Pip) | Original SVG character; expressions `happy`, `cheer`, `thinking`, `sleepy`; sizes sm/md/lg.                                                                                              | Decorative by default (hidden from assistive technology). Pass `label` only if the picture itself carries meaning. Drawn from palette colours with a dark outline; contains no text.                                                                        |
+
+**Writing accessible names:** an accessible name is built by joining the text of the parts. Inline parts join **without a space** ("Alphabet2 of 3 stars"), so put an explicit `{" "}` between a title and any following part. A test and a Chrome accessibility-tree check cover this.
+
+**Verified in a real browser** (headless Edge, development server): all 17 interactive controls are at least 64 px in both directions and have names; a real press gives `matrix(0.94, 0, 0, 0.94, 0, 3)` (squash) normally and `transform: none; opacity: 0.8` under reduced motion or calm mode; Tab shows a 3 px focus ring; Enter and Space activate buttons; no horizontal scroll at 390 px.

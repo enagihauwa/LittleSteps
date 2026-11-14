@@ -33,6 +33,14 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
 
   // Filled controls
   { name: "text on brand fill", fg: "--t-on-brand", bg: "--t-brand", min: 4.5, themes: both },
+  { name: "text on accent fill", fg: "--t-on-accent", bg: "--t-accent", min: 4.5, themes: both },
+  {
+    name: "text on positive fill",
+    fg: "--t-on-positive",
+    bg: "--t-positive",
+    min: 4.5,
+    themes: both,
+  },
   {
     name: "text on danger fill",
     fg: "--t-on-danger-solid",

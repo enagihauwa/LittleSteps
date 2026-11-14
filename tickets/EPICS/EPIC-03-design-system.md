@@ -32,7 +32,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **TICKET ID:** TKT-015
 **TICKET TITLE:** Child UI primitives (BigButton, TileCard, StarMeter, ProgressDots, Mascot)
-**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-014, TKT-018
+**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-014, TKT-018
 
 **DESCRIPTION / OBJECTIVE:** Reusable, accessible child-facing components.
 **SCOPE:** Components in `components/ui-child` with variants, sizes (≥ 64 px default), pressed/focus/disabled states, Framer Motion press feedback; `Mascot` SVG (Pip) with expressions; `StarMeter` (0–3 stars) and `ProgressDots`; `GateButton` (press-and-hold) moved to TKT-034.
@@ -113,7 +113,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 **EPIC:** 03 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-015, TKT-016, TKT-019
 
 **DESCRIPTION / OBJECTIVE:** Visual review surface and a11y regression net for components.
-**SCOPE:** `/dev/gallery` route enabled only in development (404 in production builds), showing all components/states; `vitest-axe` assertions in component tests; documentation of how to add components.
+**SCOPE:** `/dev/gallery` route enabled only in development (404 in production builds), showing all components/states (**started in TKT-015** with the child components and a guard test; this ticket adds the parent components and axe checks and verifies the production build); `vitest-axe` assertions in component tests; documentation of how to add components.
 **IMPLEMENTATION NOTES:** Not a Storybook (avoids extra dependency). Guard route with `process.env.NODE_ENV`.
 **ACCEPTANCE CRITERIA:** Gallery lists every component and variant; axe finds no violations in gallery tests; route absent in production build.
 **TESTING REQUIREMENTS:** RTL + axe tests; build-output check for the route.

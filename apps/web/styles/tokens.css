@@ -131,6 +131,10 @@
   --color-fg-muted: var(--t-fg-muted);
   --color-brand: var(--t-brand);
   --color-on-brand: var(--t-on-brand);
+  --color-accent: var(--t-accent);
+  --color-on-accent: var(--t-on-accent);
+  --color-positive: var(--t-positive);
+  --color-on-positive: var(--t-on-positive);
   --color-link: var(--t-link);
   --color-border: var(--t-border);
   --color-border-strong: var(--t-border-strong);
@@ -173,6 +177,10 @@
   --t-fg-muted: var(--color-ink-600);
   --t-brand: var(--color-primary-600);
   --t-on-brand: var(--color-cloud-0);
+  --t-accent: var(--color-secondary-500);
+  --t-on-accent: var(--color-ink-900);
+  --t-positive: var(--color-leaf-500);
+  --t-on-positive: var(--color-ink-900);
   --t-link: var(--color-primary-700);
   --t-border: var(--color-ink-300);
   --t-border-strong: var(--color-ink-600);

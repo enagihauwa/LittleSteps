@@ -66,3 +66,15 @@ export const CALM_VARIANTS: Record<MotionName, Variants> = {
 export function motionVariants(name: MotionName, reduced: boolean): Variants {
   return (reduced ? CALM_VARIANTS : FULL_VARIANTS)[name];
 }
+
+/**
+ * Feedback while a big button or tile is pressed. Full: it squashes down like a real button.
+ * Calm: opacity only (no movement). Used as Framer Motion's `whileTap`.
+ */
+export const PRESS_FULL = { scale: 0.94, y: 3 } as const;
+export const PRESS_CALM = { opacity: 0.8 } as const;
+export const PRESS_TRANSITION = { duration: 0.15 } as const;
+
+export function pressFeedback(reduced: boolean): typeof PRESS_FULL | typeof PRESS_CALM {
+  return reduced ? PRESS_CALM : PRESS_FULL;
+}

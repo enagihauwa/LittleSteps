@@ -25,5 +25,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Next.js 16 web app scaffold (App Router, Tailwind CSS 4, Vitest + React Testing Library), same-origin API proxy, route groups and ESLint rules scoped to the web app (TKT-013). Web dev port is 4900.
 - Design tokens: palette, type scales, radius, shadows, touch targets and separate parent/child themes; self-hosted fonts; automated WCAG AA contrast, theme and no-hard-coded-colour checks; font licences recorded (TKT-014).
 - Motion and accessibility utilities: reduced-motion preference (device setting or in-app calm mode), shared animations with calm forms, skip link, visually-hidden text, screen-reader announcer and default focus ring (TKT-018).
+- Child UI components: BigButton, TileCard, StarMeter, ProgressDots and the Pip mascot, plus accent and positive colour roles and the first version of the development-only component gallery (TKT-015).
 
 No application code yet.
