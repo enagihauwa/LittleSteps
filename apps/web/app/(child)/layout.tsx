@@ -1,14 +1,15 @@
 import type { ReactNode } from "react";
 
+import { ChildShell } from "@/components/shell";
+
 /**
- * Child mode (/play/...). Applies the child theme (docs/DESIGN_SYSTEM.md); the full navigation shell
- * arrives in TKT-017.
+ * Child mode (/play/...): the child theme with Home, Back and the grown-ups door.
  * Child routes must never link to external sites or show account details (docs/SECURITY.md).
  */
 export default function ChildLayout({ children }: { children: ReactNode }) {
   return (
     <div data-theme="child" className="min-h-dvh bg-page font-body text-fg">
-      {children}
+      <ChildShell>{children}</ChildShell>
     </div>
   );
 }

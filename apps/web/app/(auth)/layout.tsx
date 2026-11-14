@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 
-/**
- * Register, login and password reset. Applies the parent theme (docs/DESIGN_SYSTEM.md); the full navigation shell
- * arrives in TKT-017.
- */
+import { AuthShell } from "@/components/shell";
+
+/** Register, log in and password reset: the parent theme in a simple centred frame. */
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div data-theme="parent" className="min-h-dvh bg-page font-body text-fg">
-      {children}
+      <AuthShell>{children}</AuthShell>
     </div>
   );
 }

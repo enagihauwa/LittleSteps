@@ -100,6 +100,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 **EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-035, TKT-034, TKT-015, TKT-019
 
 **DESCRIPTION / OBJECTIVE:** The child's home screen.
+**NOTE (from TKT-017):** TKT-017 added a placeholder `/play` page (app/(child)/play/page.tsx); replace it.
 **SCOPE:** `/play/[childId]` home: welcome with nickname/avatar and spoken greeting button, category tiles (icon, colour, progress stars), category screen listing lesson tiles with status/stars, rewards shelf preview (data from TKT-062 when available; hidden until then), loading/empty/error states in a child-friendly style, calm entrance animations.
 **IMPLEMENTATION NOTES:** Minimal text; large tiles; works portrait/landscape.
 **ACCEPTANCE CRITERIA:** Dashboard lists real API content; navigation tile → category → lesson works by touch, mouse and keyboard; progress indicators reflect API data; no external links.

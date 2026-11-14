@@ -27,5 +27,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Motion and accessibility utilities: reduced-motion preference (device setting or in-app calm mode), shared animations with calm forms, skip link, visually-hidden text, screen-reader announcer and default focus ring (TKT-018).
 - Child UI components: BigButton, TileCard, StarMeter, ProgressDots and the Pip mascot, plus accent and positive colour roles and the first version of the development-only component gallery (TKT-015).
 - Parent UI components (Button, text/password/select/checkbox fields, Alert, Card, Badge, DataTable, Tabs, Dialog, EmptyState, Skeleton), a react-hook-form + zod helper, human-readable validation messages in the shared schemas, and a parent section in the component gallery (TKT-016).
+- Layout shells for the marketing, auth, parent and child areas (parent navigation with phone menu and account menu, child Home/Back/Grown-ups bar), a real landing page, friendly not-found and error pages in both themes, page titles, an app icon, a `ButtonLink` component, and placeholder pages for log in, register, dashboard and play (TKT-017).
 
 No application code yet.

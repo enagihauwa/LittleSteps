@@ -22,7 +22,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 15    | TKT-018 | Motion and accessibility utilities                 | 03   | P1  | S      | 013                     | DONE    |
 | 16    | TKT-015 | Child UI primitives                                | 03   | P0  | L      | 014, 018                | DONE    |
 | 17    | TKT-016 | Parent UI primitives                               | 03   | P0  | L      | 014                     | DONE    |
-| 18    | TKT-017 | Layout shells and navigation                       | 03   | P1  | M      | 015, 016                | BACKLOG |
+| 18    | TKT-017 | Layout shells and navigation                       | 03   | P1  | M      | 015, 016                | DONE    |
 | 19    | TKT-019 | Audio service and AudioButton                      | 03   | P0  | L      | 015                     | BACKLOG |
 | 20    | TKT-020 | Typed API client + TanStack Query                  | 03   | P0  | M      | 013, 006                | BACKLOG |
 | 21    | TKT-021 | Dev component gallery + a11y checks                | 03   | P2  | M      | 015, 016, 019           | BACKLOG |

@@ -58,7 +58,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **TICKET ID:** TKT-017
 **TICKET TITLE:** Layout shells and navigation (marketing, auth, parent, child)
-**EPIC:** 03 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-015, TKT-016
+**EPIC:** 03 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-015, TKT-016
 
 **DESCRIPTION / OBJECTIVE:** Distinct layouts per route group with simple navigation.
 **SCOPE:** Marketing/landing page (real content, links to register/login/privacy), auth layout, parent layout (top bar, child selector slot, account menu, responsive nav), child layout (Home/Back, grown-ups icon, no external links), skip links, `not-found` and `error` pages in both themes, page titles.

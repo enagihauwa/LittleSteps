@@ -1,10 +1,17 @@
 import { render } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import AuthLayout from "./(auth)/layout";
 import ChildLayout from "./(child)/layout";
 import MarketingLayout from "./(marketing)/layout";
 import ParentLayout from "./(parent)/layout";
+
+// The shells read the router; these tests only care about the theme wrapper.
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+  useParams: () => ({}),
+  useRouter: () => ({ back: vi.fn(), push: vi.fn() }),
+}));
 
 function wrapper(ui: React.ReactElement): HTMLElement {
   const { container } = render(ui);

@@ -4,6 +4,7 @@ export type { BadgeTone } from "./Badge";
 export { Badge } from "./Badge";
 export type { ButtonProps, ButtonVariant } from "./Button";
 export { Button } from "./Button";
+export { ButtonLink } from "./ButtonLink";
 export { Card } from "./Card";
 export { Checkbox } from "./Checkbox";
 export type { Column } from "./DataTable";

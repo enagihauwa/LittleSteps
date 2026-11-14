@@ -35,6 +35,7 @@ Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, n
 **EPIC:** 11 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-064, TKT-016, TKT-033
 
 **DESCRIPTION / OBJECTIVE:** The parent's landing page.
+**NOTE (from TKT-017):** TKT-017 added a placeholder `/dashboard` page (app/(parent)/dashboard/page.tsx); replace it.
 **SCOPE:** `/dashboard`: child selector (remembered per browser via localStorage, try/catch), summary cards (stars, lessons, categories, badges), per-category progress bars, last-played line, empty state for no activity, links to report/history; charts (if any) follow the dataviz skill guidance for accessibility with text alternatives.
 **IMPLEMENTATION NOTES:** Parent theme, not child theme; table/list alternatives for any chart.
 **ACCEPTANCE CRITERIA:** Shows real API data per child; switching children updates data; empty and loading states exist; accessible.
