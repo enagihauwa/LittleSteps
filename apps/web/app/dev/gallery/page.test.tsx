@@ -6,6 +6,7 @@ import { AudioProvider } from "@/components/shared/AudioProvider";
 import { CALM_MODE_KEY, resetCalmModeMemory } from "@/lib/motion-preference";
 import { mockMatchMedia } from "@/test-utils/match-media";
 
+import { GalleryView } from "./GalleryView";
 import GalleryPage, { metadata } from "./page";
 
 describe("component gallery (development only)", () => {
@@ -21,7 +22,7 @@ describe("component gallery (development only)", () => {
       mockMatchMedia(false);
       const { container } = render(
         <AudioProvider>
-          <GalleryPage />
+          <GalleryView />
         </AudioProvider>,
       );
       const main = screen.getByRole("main");
@@ -48,7 +49,7 @@ describe("component gallery (development only)", () => {
       mockMatchMedia(false);
       const { container } = render(
         <AudioProvider>
-          <GalleryPage />
+          <GalleryView />
         </AudioProvider>,
       );
       const expressions = [...container.querySelectorAll("svg[data-expression]")].map((svg) =>
@@ -64,7 +65,7 @@ describe("component gallery (development only)", () => {
       const user = userEvent.setup();
       render(
         <AudioProvider>
-          <GalleryPage />
+          <GalleryView />
         </AudioProvider>,
       );
       expect(screen.getByText("Buttons tapped: 0")).toBeInTheDocument();
@@ -83,7 +84,7 @@ describe("component gallery (development only)", () => {
       const user = userEvent.setup();
       render(
         <AudioProvider>
-          <GalleryPage />
+          <GalleryView />
         </AudioProvider>,
       );
       const toggle = screen.getByRole("checkbox", { name: /Calm mode/ });
@@ -97,7 +98,7 @@ describe("component gallery (development only)", () => {
       mockMatchMedia(false);
       const { container } = render(
         <AudioProvider>
-          <GalleryPage />
+          <GalleryView />
         </AudioProvider>,
       );
       const scope = container.querySelector('[data-theme="child"]') as HTMLElement;
@@ -110,10 +111,20 @@ describe("component gallery (development only)", () => {
     });
   });
 
+  describe("page", () => {
+    it("in development resolves to the gallery content", async () => {
+      mockMatchMedia(false);
+      render(<AudioProvider>{await GalleryPage()}</AudioProvider>);
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Component gallery" }),
+      ).toBeInTheDocument();
+    });
+  });
+
   describe("in production", () => {
-    it("does not exist: the page responds with a not-found error", () => {
+    it("does not exist: the page responds with a not-found error", async () => {
       vi.stubEnv("NODE_ENV", "production");
-      expect(() => GalleryPage()).toThrow();
+      await expect(GalleryPage()).rejects.toThrow();
     });
   });
 });

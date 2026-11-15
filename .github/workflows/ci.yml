@@ -59,6 +59,10 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # The development-only component gallery must not be in the production build.
+      - name: Check production build output
+        run: pnpm --filter @littlesteps/web check:build
+
       - name: Typecheck
         run: pnpm typecheck
 

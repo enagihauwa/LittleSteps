@@ -110,7 +110,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **TICKET ID:** TKT-021
 **TICKET TITLE:** Dev component gallery and automated accessibility checks
-**EPIC:** 03 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-015, TKT-016, TKT-019
+**EPIC:** 03 · **PRIORITY:** P2 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-015, TKT-016, TKT-019
 
 **DESCRIPTION / OBJECTIVE:** Visual review surface and a11y regression net for components.
 **NOTE (after TKT-015/016):** the gallery already exists with child and parent sections; this ticket extends it and adds the automated accessibility checks.

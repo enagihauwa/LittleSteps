@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
@@ -19,6 +19,21 @@ function pageFiles(dir: string): string[] {
   });
 }
 
+/**
+ * A page's own file, plus the files it imports from the same folder ("./View", import("./View")),
+ * because a page may delegate its markup to a sibling component (the dev gallery does, so its
+ * code can be left out of production builds).
+ */
+function pageSource(path: string): string {
+  const source = readFileSync(path, "utf8");
+  const importPattern = /(?:from|import\()\s*["']\.\/([A-Za-z0-9_-]+)["']/g;
+  const siblings = [...source.matchAll(importPattern)].flatMap((match) => {
+    const file = join(dirname(path), `${match[1]}.tsx`);
+    return existsSync(file) ? [readFileSync(file, "utf8")] : [];
+  });
+  return [source, ...siblings].join("\n");
+}
+
 describe("skip link target", () => {
   const pages = pageFiles(APP_DIR);
 
@@ -29,7 +44,7 @@ describe("skip link target", () => {
   it.each(pages.map((p) => [relative(APP_DIR, p).split(sep).join("/"), p] as const))(
     '%s has <main id="main-content">',
     (_name, path) => {
-      expect(readFileSync(path, "utf8")).toContain('id="main-content"');
+      expect(pageSource(path)).toContain('id="main-content"');
     },
   );
 });

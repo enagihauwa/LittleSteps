@@ -8,6 +8,7 @@ import {
   Alert,
   Badge,
   Button,
+  ButtonLink,
   Card,
   Checkbox,
   type Column,
@@ -159,6 +160,21 @@ export function ParentGallery() {
           >
             {loading ? "Saving…" : "Click to load"}
           </Button>
+        </div>
+        <p className="text-fg-muted">
+          Links that look like buttons (they go somewhere, so they are real links):
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <ButtonLink href="/dev/gallery#link-primary">Primary link</ButtonLink>
+          <ButtonLink href="/dev/gallery#link-secondary" variant="secondary">
+            Secondary link
+          </ButtonLink>
+          <ButtonLink href="/dev/gallery#link-danger" variant="danger">
+            Danger link
+          </ButtonLink>
+          <ButtonLink href="/dev/gallery#link-ghost" variant="ghost">
+            Ghost link
+          </ButtonLink>
         </div>
       </Section>
 

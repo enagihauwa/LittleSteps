@@ -25,7 +25,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 18    | TKT-017 | Layout shells and navigation                       | 03   | P1  | M      | 015, 016                | DONE    |
 | 19    | TKT-019 | Audio service and AudioButton                      | 03   | P0  | L      | 015                     | DONE    |
 | 20    | TKT-020 | Typed API client + TanStack Query                  | 03   | P0  | M      | 013, 006                | DONE    |
-| 21    | TKT-021 | Dev component gallery + a11y checks                | 03   | P2  | M      | 015, 016, 019           | BACKLOG |
+| 21    | TKT-021 | Dev component gallery + a11y checks                | 03   | P2  | M      | 015, 016, 019           | DONE    |
 | 22    | TKT-022 | Parent registration endpoint                       | 04   | P0  | M      | 008, 010, 012           | BACKLOG |
 | 23    | TKT-023 | Login, logout, refresh sessions                    | 04   | P0  | L      | 022                     | BACKLOG |
 | 24    | TKT-024 | AuthGuard, CurrentParent, throttling               | 04   | P0  | M      | 023                     | BACKLOG |

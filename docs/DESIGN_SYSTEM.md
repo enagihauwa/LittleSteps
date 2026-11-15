@@ -288,3 +288,25 @@ Audio supports a child who cannot read yet; it never replaces text. **Every soun
 **NOT verified: Safari / iOS and real devices.** I could not test Safari, iOS, or a physical device. What is known from documentation and not tested here: iOS Safari only starts audio and speech from a user gesture, speech may need a first spoken utterance inside a gesture before later ones work, a hardware silent switch can mute web audio, and the speech voice list loads late. The service is built for these (gesture-synchronous start, cancel-before-speak, timeout, graceful "unavailable") but this is unproven until someone taps the gallery buttons on an iPhone or iPad. **Please do this check** at `/dev/gallery` ("AudioButton and SoundToggle") when the app is reachable from a device, and tell me what you hear.
 
 **Not yet sourced:** real animal-sound recordings and any recorded voice (PRD Q1, awaiting a licence decision). Until then speech covers words, letters and numbers.
+
+## 16. Component gallery, accessibility checks and adding a component (implemented in TKT-021)
+
+**The gallery** is at `/dev/gallery` (development only). It shows every child and parent component and variant, plus audio buttons, the loading and error states and a live API demo (press its button to send the requests). In production the route returns 404 **and the gallery code is not in the build at all**: `page.tsx` imports the content only inside the development branch, and `pnpm --filter @littlesteps/web check:build` (run in CI after the build) fails if the route is servable or if any build file contains gallery-only text.
+
+**Automated accessibility checks** use `axe-core` directly through `test-utils/axe.ts` (`expectNoA11yViolations(container)`), not the `vitest-axe` wrapper, which has not been updated since January 2025. In jsdom two rules are adjusted: `color-contrast` is off (jsdom has no layout; contrast is covered by the token tests in `styles/contrast-pairs.ts` and by an axe run in a real browser), and `region` is on only for whole pages (`{ page: true }`). Tests prove the helper notices real problems (an unnamed button, an image without alt text, an unlabelled input, invalid ARIA, a malformed list, content outside landmarks).
+
+- `app/dev/gallery/a11y.test.tsx`: the whole gallery as first shown, with the dialog open, with form errors, with sound off, and in calm mode.
+- `components/a11y.test.tsx`: the four shells (menus open), every page, the not-found and error pages in both themes, loading and error states, the query boundary, audio buttons and link buttons.
+- `app/dev/gallery/coverage.test.ts`: every component exported from `components/ui-child` and `components/ui-parent`, and every component file in `components/shared`, must be used in the gallery unless it is on the short exemption list in that test (providers and other things with no visible output, each with a reason).
+
+**Adding a component: checklist**
+
+1. Put it in the right place: `components/ui-child` (child area, 64 px targets), `components/ui-parent` (parent area, 44 px), or `components/shared`. Export it from the folder's `index.ts` if it has one.
+2. Style it only with role utilities from `styles/tokens.css` (no raw colours; a test enforces it). Any new foreground/background pair goes into `styles/contrast-pairs.ts` and must pass in both themes.
+3. Make it keyboard operable with a visible focus ring, give it an accessible name (the visible text where possible), and respect reduced motion (`useMotionVariants`).
+4. Write its tests: behaviour, keyboard, states (disabled, error, loading, muted...), and negative checks for the behaviour that matters.
+5. **Show every variant and state in the gallery** (`ChildGallery.tsx`, `ParentGallery.tsx`). The coverage test fails until you do, and the axe tests then check it.
+6. Check it in a real browser at 360 px and desktop width (screenshot), and say in the ticket what you could not verify.
+7. Update this document (component table) and the changelog.
+
+**Verified in a real browser** (axe-core 4.14.0 injected into headless Edge, including real colour contrast): no violations on any page at 360 and 1280 px, or in the interactive states (form errors, dialog, sound off, calm mode, phone menu, account menu). Items axe marked "needs review" were examined and are listed in `tickets/COMPLETED.md`.
