@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { AudioButton } from "@/components/shared/AudioButton";
+import { SoundToggle } from "@/components/shared/SoundToggle";
 import {
   BigButton,
   type BigButtonVariant,
@@ -147,6 +149,23 @@ export function ChildGallery() {
             disabled={step === 5}
             onClick={() => setStep((n) => Math.min(5, n + 1))}
           />
+        </div>
+      </Section>
+
+      <Section title="AudioButton and SoundToggle">
+        <p className="text-kid-body">
+          Each button always shows its words. Sounds play only when tapped. Turn sound off and the
+          buttons stay usable, with the speaker crossed out.
+        </p>
+        <div className="flex flex-wrap items-center gap-4">
+          <SoundToggle />
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <AudioButton caption="Chime" audioKey="chime" />
+          <AudioButton caption="Pop" audioKey="pop" />
+          <AudioButton caption="Sparkle" audioKey="sparkle" />
+          <AudioButton caption="Apple" variant="primary" />
+          <AudioButton caption="A is for apple" audioKey="not-in-the-manifest" variant="positive" />
         </div>
       </Section>
 

@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import { AnnouncerProvider } from "@/components/shared/Announcer";
+import { AudioProvider } from "@/components/shared/AudioProvider";
 import { MotionProvider } from "@/components/shared/MotionProvider";
 import { SkipLink } from "@/components/shared/SkipLink";
 
@@ -24,8 +25,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <MotionProvider>
           <AnnouncerProvider>
-            <SkipLink />
-            {children}
+            <AudioProvider>
+              <SkipLink />
+              {children}
+            </AudioProvider>
           </AnnouncerProvider>
         </MotionProvider>
       </body>

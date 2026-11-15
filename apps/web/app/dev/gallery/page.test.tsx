@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { AudioProvider } from "@/components/shared/AudioProvider";
 import { CALM_MODE_KEY, resetCalmModeMemory } from "@/lib/motion-preference";
 import { mockMatchMedia } from "@/test-utils/match-media";
 
@@ -18,7 +19,11 @@ describe("component gallery (development only)", () => {
   describe("in development", () => {
     it("shows every child component in the child theme, in the main landmark the skip link targets", () => {
       mockMatchMedia(false);
-      const { container } = render(<GalleryPage />);
+      const { container } = render(
+        <AudioProvider>
+          <GalleryPage />
+        </AudioProvider>,
+      );
       const main = screen.getByRole("main");
       expect(main).toHaveAttribute("id", "main-content");
       expect(container.querySelector('[data-theme="child"]')).toBeInTheDocument();
@@ -28,6 +33,7 @@ describe("component gallery (development only)", () => {
         "TileCard",
         "StarMeter",
         "ProgressDots",
+        "AudioButton and SoundToggle",
         "Mascot (Pip)",
       ]) {
         expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
@@ -40,7 +46,11 @@ describe("component gallery (development only)", () => {
 
     it("shows all four mascot expressions", () => {
       mockMatchMedia(false);
-      const { container } = render(<GalleryPage />);
+      const { container } = render(
+        <AudioProvider>
+          <GalleryPage />
+        </AudioProvider>,
+      );
       const expressions = [...container.querySelectorAll("svg[data-expression]")].map((svg) =>
         svg.getAttribute("data-expression"),
       );
@@ -52,7 +62,11 @@ describe("component gallery (development only)", () => {
     it("lets you try the components: buttons count taps and progress moves", async () => {
       mockMatchMedia(false);
       const user = userEvent.setup();
-      render(<GalleryPage />);
+      render(
+        <AudioProvider>
+          <GalleryPage />
+        </AudioProvider>,
+      );
       expect(screen.getByText("Buttons tapped: 0")).toBeInTheDocument();
       await user.click(screen.getByRole("button", { name: "primary" }));
       expect(screen.getByText("Buttons tapped: 1")).toBeInTheDocument();
@@ -67,7 +81,11 @@ describe("component gallery (development only)", () => {
     it("has a calm-mode switch that really changes the stored preference", async () => {
       mockMatchMedia(false);
       const user = userEvent.setup();
-      render(<GalleryPage />);
+      render(
+        <AudioProvider>
+          <GalleryPage />
+        </AudioProvider>,
+      );
       const toggle = screen.getByRole("checkbox", { name: /Calm mode/ });
       expect(toggle).not.toBeChecked();
       await user.click(toggle);
@@ -77,7 +95,11 @@ describe("component gallery (development only)", () => {
 
     it("every interactive child element has an accessible name", () => {
       mockMatchMedia(false);
-      const { container } = render(<GalleryPage />);
+      const { container } = render(
+        <AudioProvider>
+          <GalleryPage />
+        </AudioProvider>,
+      );
       const scope = container.querySelector('[data-theme="child"]') as HTMLElement;
       const controls = scope.querySelectorAll("button, a[href]");
       expect(controls.length).toBeGreaterThan(10);

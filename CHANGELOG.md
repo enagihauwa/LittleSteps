@@ -28,5 +28,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Child UI components: BigButton, TileCard, StarMeter, ProgressDots and the Pip mascot, plus accent and positive colour roles and the first version of the development-only component gallery (TKT-015).
 - Parent UI components (Button, text/password/select/checkbox fields, Alert, Card, Badge, DataTable, Tabs, Dialog, EmptyState, Skeleton), a react-hook-form + zod helper, human-readable validation messages in the shared schemas, and a parent section in the component gallery (TKT-016).
 - Layout shells for the marketing, auth, parent and child areas (parent navigation with phone menu and account menu, child Home/Back/Grown-ups bar), a real landing page, friendly not-found and error pages in both themes, page titles, an app icon, a `ButtonLink` component, and placeholder pages for log in, register, dashboard and play (TKT-017).
+- Audio: `AudioService` (clips by key with speech fallback, one sound at a time, persistent mute, no autoplay), `AudioProvider`, `useAudio`, `AudioButton` with visible caption, `SoundToggle`, three generated sample sounds with licence records, and an audio section in the component gallery (TKT-019). Not tested on Safari/iOS.
 
 No application code yet.

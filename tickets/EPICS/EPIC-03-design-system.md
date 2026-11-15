@@ -84,7 +84,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **TICKET ID:** TKT-019
 **TICKET TITLE:** Audio service and AudioButton (including iOS Safari spike)
-**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-015
+**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-015
 
 **DESCRIPTION / OBJECTIVE:** Reliable audio playback with visible alternatives.
 **SCOPE:** `AudioService` (play clip by `audioKey` via asset manifest, fall back to `speechSynthesis` for provided text; stop/queue; user-gesture unlock for iOS; mute preference; failure-tolerant); `AudioButton` showing a speaker icon plus visible caption text; asset manifest and `public/audio` conventions; 2–3 licensed sample clips with source/licence recorded in `docs/ASSET_LICENSES.md`; document findings from testing Safari/Chrome behaviour.
