@@ -22,6 +22,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-022
 
 **DESCRIPTION / OBJECTIVE:** Session lifecycle per ARCHITECTURE §5.
+**NOTE (from TKT-020):** the web API client already calls `POST /api/v1/auth/refresh` (cookies only, header `X-LS-Client: web`) once on a 401 and treats any non-2xx as failure; match that contract.
 **SCOPE:** `POST /auth/login`, `/auth/refresh`, `/auth/logout`; JWT access (15 min) in httpOnly cookie; opaque refresh token hashed in `RefreshSession` with rotation and family reuse detection; cookie attributes (`Secure` in production, `SameSite=Lax`, path scoping); generic invalid-credential errors with timing equalisation; scheduled cleanup of expired sessions; `X-LS-Client` header requirement on mutations.
 **IMPLEMENTATION NOTES:** `@nestjs/jwt`; secrets from env; auto-registration also signs in (reuses session creation).
 **ACCEPTANCE CRITERIA:** Login sets cookies; refresh rotates the token and invalidates the old one; reusing an old refresh token revokes the family; logout revokes session and clears cookies; expired access token yields 401.

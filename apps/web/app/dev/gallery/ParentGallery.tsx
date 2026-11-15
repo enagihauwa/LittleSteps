@@ -23,6 +23,8 @@ import {
 } from "@/components/ui-parent";
 import { useZodForm } from "@/hooks/useZodForm";
 
+import { DataStatesDemo } from "./DataStatesDemo";
+
 /** The real child-profile rules from the shared package, plus a consent box for the demo. */
 const addChildForm = childInputSchema.extend({
   confirmed: z.literal(true, { error: "Please confirm you are this child's parent or guardian" }),
@@ -274,6 +276,10 @@ export function ParentGallery() {
           <Skeleton className="h-6 w-48" />
           <Skeleton className="h-24 w-full" />
         </SkeletonGroup>
+      </Section>
+
+      <Section title="API client, loading and error states">
+        <DataStatesDemo />
       </Section>
     </div>
   );

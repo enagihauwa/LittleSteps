@@ -151,3 +151,60 @@ Structured JSON logs (pino) with request ID and redaction of cookies/authorizati
 - Single-region deployment.
 - No offline support; PWA possible later.
 - Localisation and a content CMS are future epics; the schema leaves room (slug keys, `locale` can be added to content tables).
+
+## Frontend data access (implemented in TKT-020)
+
+Features never call `fetch` themselves. They use the typed API client, usually through TanStack Query.
+
+**API client** (`apps/web/services/apiClient.ts`, errors in `services/api-error.ts`)
+
+```ts
+import { apiClient } from "@/services/apiClient";
+import { childInputSchema } from "@littlesteps/shared"; // pass a schema to check a reply
+
+const children = await apiClient.get("/children");
+const created = await apiClient.post("/children", {
+  nickname: "Ada",
+  ageGroup: "AGE_3",
+  avatarKey: "fox",
+});
+const checked = await apiClient.get("/some/thing", { schema: childInputSchema }); // parse error if the shape is wrong
+```
+
+- Same origin through the Next proxy (ADR-002), base path `/api/v1`, JSON only.
+- Every request sends cookies (`credentials: "include"`), `Accept: application/json` and `X-LS-Client: web`.
+- Every failure is an `ApiError` with `kind` (`http`, `network`, `timeout`, `parse`), `status` (0 when there was no reply), `code` (one of the shared error codes), `requestId`, `details` and `fieldErrors()` (first message per form field). Replies that are not JSON (a proxy's HTML page) are handled; unknown error codes are ignored.
+- Optional `schema` (zod) checks a successful reply; a mismatch is a `parse` error.
+- 15 s timeout by default (`timeoutMs` per client or per request). Passing `signal` cancels; a cancelled call rethrows the abort, not an ApiError. An already-cancelled signal sends nothing.
+- **401 handling:** one shared refresh (`POST /auth/refresh`) when several requests get 401 at the same time, then each request is retried once. A request that was already in flight when another one renewed the session retries without a second refresh. If the refresh fails or the retry is still 401, the 401 is thrown and `onSessionExpired` is called (so the app can go to log in). Auth endpoints (`/auth/*`) never trigger a refresh. The refresh endpoint arrives with TKT-023; until then a 401 simply ends in the error path.
+- The client itself retries nothing else.
+
+**TanStack Query** (`lib/query`, `QueryProvider` in the root layout)
+
+- Reads (queries) retry automatically **only** for failures that can pass by themselves (no connection, timeout, 5xx), twice, after 1 s then 2 s. 4xx errors are never retried.
+- Writes (mutations) are **never** retried automatically (repeating a POST could do it twice).
+- Data is fresh for 30 s; no refetch when the tab regains focus (a child mid-game must not see content jump).
+- **Key conventions** (`lib/query/query-keys.ts`): always build keys with `queryKeys`; keys go from general to specific (`["children", childId, "progress"]`); child data always includes the child id; invalidate by prefix (`queryKeys.children.all()`); keys hold ids and filters only, never tokens or personal text.
+- One client per browser session, created in `QueryProvider` (never a module-level singleton, so nothing is shared between users).
+
+**Standard states** (`components/shared`)
+
+```tsx
+const query = useQuery({
+  queryKey: queryKeys.children.all(),
+  queryFn: ({ signal }) => apiClient.get("/children", { signal }),
+});
+
+<QueryBoundary
+  query={query}
+  isEmpty={(list) => list.length === 0}
+  empty={<EmptyState title="No children yet" />}
+>
+  {(list) => <ChildList items={list} />}
+</QueryBoundary>;
+```
+
+- `LoadingState`: grey placeholders announced as "Loading" (parent) or Pip thinking with the word "Loading" (child).
+- `ErrorState`: friendly words chosen by the error code through `describeApiError` (never the server's text, a status number or a stack). Announced as an alert, "Try again" only when trying again can help, and a support reference (the request id) in the parent variant. The child variant is "Oops! Let's try again" with one big button and no codes.
+- `QueryBoundary`: loading, error with retry, empty message, or the data.
+- A demo with real calls (success, 404, no connection) is in the dev gallery ("API client, loading and error states"); it only sends requests when you press its button.

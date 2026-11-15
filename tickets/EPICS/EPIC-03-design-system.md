@@ -97,7 +97,7 @@ Goal: a scaffolded web app with two distinct visual treatments, reusable compone
 
 **TICKET ID:** TKT-020
 **TICKET TITLE:** Typed API client and TanStack Query setup
-**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-013, TKT-006
+**EPIC:** 03 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-013, TKT-006
 
 **DESCRIPTION / OBJECTIVE:** Decouple UI from raw HTTP.
 **SCOPE:** `services/apiClient.ts` (fetch with `credentials: 'include'`, `X-LS-Client` header, JSON parsing, typed `ApiError`, automatic one-time refresh-and-retry on 401 once TKT-023 exists), `QueryClientProvider`, standard error/empty/loading components, query key conventions.
