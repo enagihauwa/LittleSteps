@@ -40,6 +40,7 @@ Parent-managed accounts · data minimisation · default-deny authorisation · no
 
 - Minimum 10 characters, max 128; reject top common passwords list; no composition rules that encourage weak patterns.
 - Argon2id (memory ≥ 19 MiB, time cost ≥ 2, parallelism 1 — OWASP minimum, tuned in TKT-022).
+- **Implemented in TKT-022:** Argon2id with memory 19,456 KiB, time cost 2, parallelism 1 (about 70 ms per hash on the development machine, Windows, Node 24); the settings live inside every hash and `needsRehash` lets a login upgrade old hashes. Password rules are in `packages/shared/src/passwords.ts` (shared by the web form and the API): a denylist of common passwords, common words with digits or look-alike symbols, repeated or sequential patterns, and passwords built from the email or name. This is **not a breach check** and cannot replace a breached-password service; revisit before launch (see the open items in the ticket record).
 - Access token 15 min; refresh 30 days sliding; logout and password change revoke sessions.
 - Login failures return a generic error; timing equalised by hashing a dummy value for unknown emails.
 

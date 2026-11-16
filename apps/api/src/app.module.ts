@@ -4,12 +4,14 @@ import { APP_GUARD } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { LoggerModule } from "nestjs-pino";
 
+import { AuthModule } from "./auth/auth.module";
 import { CommonModule } from "./common/common.module";
 import { buildPinoHttpOptions } from "./common/logging/logger.config";
 import type { Env } from "./config/env.schema";
 import { parseEnv } from "./config/env.schema";
 import { HealthModule } from "./health/health.module";
 import { PrismaModule } from "./prisma/prisma.module";
+import { UsersModule } from "./users/users.module";
 
 /**
  * Root module. Built through `register()` so the environment is validated when the app is
@@ -42,6 +44,8 @@ export class AppModule {
         CommonModule,
         HealthModule,
         PrismaModule,
+        UsersModule,
+        AuthModule,
       ],
       providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
     };

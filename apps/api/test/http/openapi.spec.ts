@@ -57,6 +57,34 @@ describe("OpenAPI documentation", () => {
       expect(doc.paths["/api/v1/health/ready"].get.responses["503"]).toBeDefined();
     });
 
+    it("documents POST /auth/register without any secret field in its responses", async () => {
+      app = await createApp(TEST_ENV);
+      const doc = (await request(app.getHttpServer()).get("/api/docs-json").expect(200)).body;
+      const op = doc.paths["/api/v1/auth/register"].post;
+
+      expect(op.tags).toEqual(["Auth"]);
+      for (const status of ["201", "400", "409", "429"]) expect(op.responses[status]).toBeDefined();
+
+      const parent = doc.components.schemas.ParentDto;
+      expect(Object.keys(parent.properties).sort()).toEqual([
+        "createdAt",
+        "displayName",
+        "email",
+        "id",
+      ]);
+      expect(JSON.stringify(parent)).not.toMatch(/password|hash/i);
+
+      const register = doc.components.schemas.RegisterDto;
+      expect(register.required).toEqual(
+        expect.arrayContaining(["email", "password", "displayName", "consent"]),
+      );
+      expect(register.properties.password).toMatchObject({
+        minLength: 10,
+        maxLength: 128,
+        format: "password",
+      });
+    });
+
     it("passes strict OpenAPI schema validation (checked on every API change)", async () => {
       app = await createApp(TEST_ENV);
       const { body } = await request(app.getHttpServer()).get("/api/docs-json").expect(200);

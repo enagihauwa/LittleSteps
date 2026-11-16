@@ -6,7 +6,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **TICKET ID:** TKT-022
 **TICKET TITLE:** Parent registration endpoint
-**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-008, TKT-010, TKT-012
+**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-008, TKT-010, TKT-012
 
 **DESCRIPTION / OBJECTIVE:** `POST /auth/register` with secure password storage.
 **SCOPE:** `auth` and `users` modules; DTO validation (email format, normalise lower-case, password 10–128 chars, common-password denylist, displayName 1–60); Argon2id hashing (verify package installs on Windows and CI — ADR-006); duplicate email handling without leaking beyond necessity; consent payload validated (details stored in TKT-027); Swagger docs.

@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { AVATAR_KEYS, LIMITS } from "./constants";
 import { AGE_GROUPS } from "./enums";
+import { passwordWeakness } from "./passwords";
 
 /** Trimmed, lower-cased email; the API stores it in this normalised form. */
 export const emailSchema = z
@@ -58,3 +59,33 @@ export const paginationQuerySchema = z.object({
     .default(LIMITS.PAGE_SIZE_DEFAULT),
 });
 export type PaginationQuery = z.infer<typeof paginationQuerySchema>;
+
+/**
+ * What a parent agrees to when registering. Only the shape is checked here; whether the versions
+ * are the CURRENT policy versions is checked when consent is stored (TKT-027).
+ */
+export const consentInputSchema = z.object({
+  privacyNoticeVersion: z.string().trim().min(1, "Privacy notice version is required").max(20),
+  termsVersion: z.string().trim().min(1, "Terms version is required").max(20),
+  parentalConsent: z.literal(true, {
+    error: "You must confirm you are the child's parent or guardian",
+  }),
+});
+export type ConsentInput = z.infer<typeof consentInputSchema>;
+
+/** Body of POST /auth/register. */
+export const registerInputSchema = z
+  .object({
+    email: emailSchema,
+    password: passwordSchema,
+    displayName: displayNameSchema,
+    consent: consentInputSchema,
+  })
+  .superRefine((value, ctx) => {
+    const message = passwordWeakness(value.password, {
+      email: value.email,
+      displayName: value.displayName,
+    });
+    if (message) ctx.addIssue({ code: "custom", path: ["password"], message });
+  });
+export type RegisterInput = z.infer<typeof registerInputSchema>;

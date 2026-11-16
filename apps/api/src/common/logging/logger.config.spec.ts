@@ -115,3 +115,42 @@ describe("logger configuration", () => {
     expect(raw).toContain('"attempts":3'); // non-sensitive fields are kept
   });
 });
+
+describe("logger configuration: request bodies", () => {
+  it("never logs the request body, so a registration password cannot reach the logs", async () => {
+    const { stream, lines } = captureStream();
+    const logger = pinoHttp(buildPinoHttpOptions({ level: "info", pretty: false }), stream);
+    const server = createServer((req, res) => {
+      logger(req, res);
+      req.resume(); // read (and ignore) the body
+      req.on("end", () => {
+        res.statusCode = 201;
+        res.end("{}");
+      });
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const { port } = server.address() as AddressInfo;
+
+    try {
+      await fetch(`http://127.0.0.1:${port}/api/v1/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-LS-Client": "web" },
+        body: JSON.stringify({
+          email: "parent@example.com",
+          password: "hunter2-super-secret",
+          displayName: "Ada",
+        }),
+      });
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      const raw = JSON.stringify(lines());
+
+      expect(lines()).toHaveLength(1);
+      expect(raw).not.toContain("hunter2-super-secret");
+      expect(raw).not.toContain("parent@example.com");
+      expect(raw).not.toContain('"password"');
+    } finally {
+      server.closeAllConnections();
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+});

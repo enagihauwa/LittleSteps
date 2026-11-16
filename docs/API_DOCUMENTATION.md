@@ -24,15 +24,15 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 
 ## Auth (TKT-022–027)
 
-| Method | Path                         | Auth                    | Purpose                                                                                                                        |
-| ------ | ---------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| POST   | /auth/register               | Public                  | Create parent; body `{ email, password, displayName, consent: { privacyNoticeVersion, termsVersion, parentalConsent: true } }` |
-| POST   | /auth/login                  | Public                  | `{ email, password }` → sets cookies                                                                                           |
-| POST   | /auth/refresh                | Public (refresh cookie) | Rotate refresh token                                                                                                           |
-| POST   | /auth/logout                 | Parent                  | Revoke current session                                                                                                         |
-| POST   | /auth/password-reset/request | Public                  | `{ email }` → always 202                                                                                                       |
-| POST   | /auth/password-reset/confirm | Public                  | `{ token, newPassword }`                                                                                                       |
-| GET    | /consent/current             | Public                  | Current policy versions                                                                                                        |
+| Method | Path                         | Auth                    | Purpose                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------ | ---------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST   | /auth/register               | Public                  | **Implemented (TKT-022).** Create parent; body `{ email, password, displayName, consent: { privacyNoticeVersion, termsVersion, parentalConsent: true } }`. `201` returns `{ id, email, displayName, createdAt }` (no password, no hash, no cookies: the parent is not signed in). `400 VALIDATION_FAILED` with per-field `details`; `409 CONFLICT` for an existing email (generic message, ADR-038); `429`. Details below. |
+| POST   | /auth/login                  | Public                  | `{ email, password }` → sets cookies                                                                                                                                                                                                                                                                                                                                                                                       |
+| POST   | /auth/refresh                | Public (refresh cookie) | Rotate refresh token                                                                                                                                                                                                                                                                                                                                                                                                       |
+| POST   | /auth/logout                 | Parent                  | Revoke current session                                                                                                                                                                                                                                                                                                                                                                                                     |
+| POST   | /auth/password-reset/request | Public                  | `{ email }` → always 202                                                                                                                                                                                                                                                                                                                                                                                                   |
+| POST   | /auth/password-reset/confirm | Public                  | `{ token, newPassword }`                                                                                                                                                                                                                                                                                                                                                                                                   |
+| GET    | /consent/current             | Public                  | Current policy versions                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 ## Parent profile (TKT-025)
 
@@ -85,3 +85,36 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 | GET    | /children/:childId/dashboard/summary  | Stars, lessons completed, categories explored, rewards |
 | GET    | /children/:childId/dashboard/history  | Paginated attempts                                     |
 | GET    | /children/:childId/dashboard/practice | Rule-based practice suggestions                        |
+
+### POST /auth/register (implemented, TKT-022)
+
+| Field         | Rules                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `email`       | Required. Trimmed and lower-cased before it is stored, so `Ada@Example.com` and `ada@example.com` are the same account. Valid address, at most 254 characters.                                                                                                                                                                                                                                               |
+| `password`    | Required, 10 to 128 characters (any characters, spaces and unicode allowed). Rejected when it is a very common password (`password123`), a common word with digits or symbols added (`Welcome2024!!`, `p@ssw0rd`), a repeated or sequential pattern (`1111111111`, `abcdefghij`), or equal to the email, its local part or the display name. No "must contain a symbol" rules. Never logged, never returned. |
+| `displayName` | Required, trimmed, 1 to 60 characters.                                                                                                                                                                                                                                                                                                                                                                       |
+| `consent`     | Required object: `privacyNoticeVersion` and `termsVersion` (1 to 20 characters) and `parentalConsent` which must be exactly `true`. Only validated for now; stored as consent records by TKT-027, which will also check the versions against the current policy.                                                                                                                                             |
+
+Unknown properties (at the top level or inside `consent`) are rejected with `400`; the client cannot set `id`, `passwordHash` or anything else.
+
+Passwords are stored only as **Argon2id** hashes (19 MiB memory, 2 passes, 1 lane: the OWASP minimum recorded in docs/SECURITY.md), with a fresh salt for every hash. The settings are stored inside each hash, so they can be raised later and old hashes still verify.
+
+**Duplicate email (ADR-038):** `409` with `code: "CONFLICT"` and the generic message "We could not create an account with those details". The response says nothing more than the status itself (it does not repeat the email), and the password is hashed before the database is touched, so a duplicate takes about as long as a success. This does let someone learn that an email is registered; that is accepted so a parent who forgot they have an account can be told, and it is limited by rate limiting (stricter limits arrive in TKT-024). Simultaneous registrations are safe: the database's unique constraint decides, so exactly one wins.
+
+Example validation error:
+
+```json
+{
+  "statusCode": 400,
+  "error": "Bad Request",
+  "message": "Validation failed",
+  "requestId": "…",
+  "code": "VALIDATION_FAILED",
+  "details": [
+    {
+      "field": "password",
+      "message": "That password is too common. Choose something harder to guess."
+    }
+  ]
+}
+```
