@@ -322,3 +322,11 @@
 - **Tests:** 17 real-PostgreSQL integration tests: login needed, create/list/read/update, 7 invalid-input cases, nickname clash (and another parent may reuse it), 9 simultaneous creates give exactly 6, cross-parent read/update/delete all 404 and nothing changes, not-found looks the same as not-yours, delete with wrong or missing password, cascade to progress, other children untouched.
 - **Not done / notes:** no separate guard class (the ticket allows the helper alone); no deliberate-break checks (kept to scope); not exercised against a running server (integration tests use the real app and database).
 - **Next:** TKT-033 (child profile management UI).
+
+## TKT-033 — Child profile management UI (2026-11-16)
+
+- **Implemented:** `/children` (cards with avatar, nickname, age, "Start playing" link to `/play/:id`, Edit, Delete); add/edit dialog (nickname, age, avatar radio group using the shared schema); delete dialog needing the password; "Add your first child" prompt when there are none; add button off with a message at 6; registration now goes to `/children`. 10 original SVG avatars in `features/children/Avatar.tsx`. No new dependencies.
+- **Tests:** 9 new RTL tests (list, empty prompt, create, field messages, nickname taken, limit, edit, delete, wrong password) plus axe on the list.
+- **Real browser (headless Edge, my API + the running web server):** log in, empty prompt, add with errors then success, duplicate nickname message, second child, edit dialog with the picker, mobile width without sideways scrolling, wrong then right password on delete; screenshots checked (found the owl and panda eye details hidden behind the face; fixed); avatar colours live in tokens.css as the no-raw-colours test requires. Test account deleted, my API stopped.
+- **Not done / notes:** the child area behind "Start playing" is built in TKT-034+; no keyboard-only walkthrough beyond the axe and radio-group tests.
+- **Next:** TKT-034 (child mode entry, active-child context and parent gate).

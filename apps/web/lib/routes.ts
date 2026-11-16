@@ -25,8 +25,8 @@ export function childHome(childId: string | undefined): string {
   return childId ? `${ROUTES.play}/${encodeURIComponent(childId)}` : ROUTES.play;
 }
 
-/** Where a parent goes after registering. TKT-033 changes this to the child-profile onboarding. */
-export const AFTER_REGISTER_ROUTE = ROUTES.dashboard;
+/** Where a parent goes after registering. The children page shows the onboarding while there are no profiles. */
+export const AFTER_REGISTER_ROUTE = ROUTES.children;
 
 export const PARENT_NAV = [
   { href: ROUTES.dashboard, label: "Dashboard" },

@@ -28,6 +28,31 @@
   --color-ink-100: #f3f4f6;
   --color-ink-300: #d1d5db;
   --color-ink-600: #4b5563;
+  /* Child avatar illustrations (features/children/Avatar.tsx) */
+  --color-avatar-fox-bg: #ffe3c9;
+  --color-avatar-fox: #f08a3c;
+  --color-avatar-bear-bg: #e9dcc9;
+  --color-avatar-bear: #a8744a;
+  --color-avatar-bunny-bg: #fde4ef;
+  --color-avatar-bunny: #f4f1f6;
+  --color-avatar-bunny-line: #f2a7c3;
+  --color-avatar-panda-bg: #dff3e4;
+  --color-avatar-lion-bg: #fff0bd;
+  --color-avatar-lion: #f3c45a;
+  --color-avatar-lion-mane: #c98a2b;
+  --color-avatar-owl-bg: #dfe7ff;
+  --color-avatar-owl: #9b7bd1;
+  --color-avatar-cat-bg: #e6e1f5;
+  --color-avatar-cat: #9aa0ad;
+  --color-avatar-frog-bg: #e0f5d8;
+  --color-avatar-frog: #6cc24a;
+  --color-avatar-elephant-bg: #dcecf7;
+  --color-avatar-elephant: #9db8cf;
+  --color-avatar-penguin-bg: #d8eefc;
+  --color-avatar-penguin: #33405a;
+  --color-avatar-beak: #f5a524;
+  --color-avatar-ink: #2b2b3a;
+  --color-avatar-white: #ffffff;
   --color-ink-900: #1f2937;
 
   /* Primary: blue */

@@ -19,7 +19,7 @@ Standard DoD: see [../README.md](../README.md).
 
 **TICKET ID:** TKT-033
 **TICKET TITLE:** Child profile management UI
-**EPIC:** 05 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-032, TKT-016, TKT-029
+**EPIC:** 05 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-032, TKT-016, TKT-029
 
 **DESCRIPTION / OBJECTIVE:** Parents manage profiles in the web app.
 **SCOPE:** `/children` list with cards (avatar, nickname, age group, "Start playing" button), create/edit dialog with avatar picker (fixed illustrated avatars, keyboard accessible), delete confirmation with password, empty state and onboarding after registration, limit message at 6.
