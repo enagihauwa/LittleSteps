@@ -41,7 +41,8 @@ vi.mock("@/services/apiClient", () => ({
 vi.mock("next/navigation", () => ({
   usePathname: () => "/dashboard",
   useParams: () => ({}),
-  useRouter: () => ({ back: vi.fn(), push: vi.fn() }),
+  useRouter: () => ({ back: vi.fn(), push: vi.fn(), replace: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
 }));
 
 function withProviders(ui: ReactElement) {
@@ -120,7 +121,7 @@ describe("shells: automated accessibility checks (axe)", () => {
 describe("pages: automated accessibility checks (axe)", () => {
   it.each([
     ["landing", <MarketingPage key="m" />],
-    ["log in", <AuthLoginPage key="l" />],
+    ["log in", withProviders(<AuthLoginPage key="l" />)],
     ["register", withProviders(<AuthRegisterPage key="r" />)],
     ["dashboard", <DashboardPage key="d" />],
     ["play", <PlayPage key="p" />],

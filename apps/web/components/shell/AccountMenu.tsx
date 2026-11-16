@@ -15,7 +15,13 @@ export interface AccountMenuItem {
  * Esc or a click/tab outside closes it; Esc returns focus to the button. Sign-out is added
  * with route protection (TKT-029).
  */
-export function AccountMenu({ items }: { items: readonly AccountMenuItem[] }) {
+export function AccountMenu({
+  items,
+  onLogout,
+}: {
+  items: readonly AccountMenuItem[];
+  onLogout?: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -72,6 +78,23 @@ export function AccountMenu({ items }: { items: readonly AccountMenuItem[] }) {
             </Link>
           </li>
         ))}
+        {onLogout ? (
+          <li>
+            <button
+              type="button"
+
+              onClick={() => {
+                setOpen(false);
+
+                onLogout();
+              }}
+
+              className="flex min-h-touch-parent w-full cursor-pointer items-center rounded-control px-3 text-left text-ui-base text-fg hover:bg-page"
+            >
+              Log out
+            </button>
+          </li>
+        ) : null}
       </ul>
     </div>
   );

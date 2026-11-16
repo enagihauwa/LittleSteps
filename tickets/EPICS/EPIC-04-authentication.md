@@ -100,7 +100,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **TICKET ID:** TKT-029
 **TICKET TITLE:** Login, logout and route protection
-**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-028
+**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-028
 
 **DESCRIPTION / OBJECTIVE:** Complete the sign-in experience.
 **NOTE (from TKT-017):** TKT-017 added a placeholder `/login` page (app/(auth)/login/page.tsx); replace it. Add Sign out to the parent account menu (components/shell/AccountMenu).

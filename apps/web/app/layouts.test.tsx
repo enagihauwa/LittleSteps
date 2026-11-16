@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -6,7 +7,11 @@ import ChildLayout from "./(child)/layout";
 import MarketingLayout from "./(marketing)/layout";
 import ParentLayout from "./(parent)/layout";
 
-// The shells read the router; these tests only care about the theme wrapper.
+// The shells read the router and the parent area asks the API who is signed in; these tests only
+// care about the theme wrapper.
+vi.mock("@/services/apiClient", () => ({
+  apiClient: { get: vi.fn(() => new Promise(() => undefined)), post: vi.fn() },
+}));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
   useParams: () => ({}),
@@ -14,7 +19,9 @@ vi.mock("next/navigation", () => ({
 }));
 
 function wrapper(ui: React.ReactElement): HTMLElement {
-  const { container } = render(ui);
+  const { container } = render(
+    <QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>,
+  );
   const el = container.firstElementChild;
   if (!(el instanceof HTMLElement)) throw new Error("layout rendered no wrapper element");
   return el;

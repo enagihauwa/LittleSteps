@@ -18,7 +18,10 @@ import { Logo } from "./Logo";
 export function ParentShell({
   children,
   childSelector,
+  onLogout,
 }: {
+  /** Called by the account menu's Log out button. */
+  onLogout?: () => void;
   children: ReactNode;
   /** Slot for the child selector (built with child profiles, TKT-033). */
   childSelector?: ReactNode;
@@ -36,7 +39,10 @@ export function ParentShell({
           <Logo />
           <div className="ml-auto flex items-center gap-2">
             {childSelector}
-            <AccountMenu items={[{ href: ROUTES.settings, label: "Settings" }]} />
+            <AccountMenu
+              items={[{ href: ROUTES.settings, label: "Settings" }]}
+              {...(onLogout ? { onLogout } : {})}
+            />
             <button
               type="button"
               aria-expanded={menuOpen}
