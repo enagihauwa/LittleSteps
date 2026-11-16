@@ -46,7 +46,7 @@ export class AccountService {
    * Re-checks the password for a sensitive action. It shares the login backoff, so a stolen
    * session cannot be used to guess the password quickly. Returns the verified parent.
    */
-  private async confirmPassword(parentId: string, password: string) {
+  async confirmPassword(parentId: string, password: string) {
     const parent = await this.users.findByIdWithHash(parentId);
     if (!parent) throw this.notLoggedIn();
     this.backoff.begin(parent.email);

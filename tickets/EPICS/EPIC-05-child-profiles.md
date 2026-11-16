@@ -6,7 +6,7 @@ Standard DoD: see [../README.md](../README.md).
 
 **TICKET ID:** TKT-032
 **TICKET TITLE:** Child profile API with ownership enforcement
-**EPIC:** 05 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-024, TKT-011
+**EPIC:** 05 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-024, TKT-011
 
 **DESCRIPTION / OBJECTIVE:** CRUD for child profiles with strict parent isolation.
 **SCOPE:** `children` module: `GET/POST /children`, `GET/PATCH/DELETE /children/:childId`; DTO validation (nickname 1–20 trimmed, ageGroup enum, avatarKey from shared list); max 6 per parent; unique nickname per parent (409); deletion requires password; reusable `ChildOwnershipGuard`/`assertOwned` returning 404 for other parents' children; start the isolation test suite (helper used by later tickets).

@@ -36,7 +36,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 29    | TKT-029 | Login, logout, route protection                                              | 04   | P0  | M      | 028                     | DONE    |
 | 30    | TKT-030 | Password reset pages                                                         | 04   | P2  | S      | 026, 029                | DONE    |
 | 31    | TKT-031 | Parent settings page                                                         | 04   | P1  | M      | 025, 029                | DONE    |
-| 32    | TKT-032 | Child profile API                                                            | 05   | P0  | M      | 024, 011                | BACKLOG |
+| 32    | TKT-032 | Child profile API                                                            | 05   | P0  | M      | 024, 011                | DONE    |
 | 33    | TKT-033 | Child profile management UI                                                  | 05   | P0  | M      | 032, 016, 029           | BACKLOG |
 | 34    | TKT-034 | Child mode entry + parent gate                                               | 05   | P0  | M      | 033, 017, 018           | BACKLOG |
 | 35    | TKT-089 | Child motion and colour direction                                            | 15   | P1  | M      | 014, 015, 018           | BACKLOG |

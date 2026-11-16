@@ -178,3 +178,10 @@ A limit is checked before anything else about the request (before the password i
 - **Confirm.** A wrong, used or expired token is always the same `400` on `token`. A weak, short or personal new password is a `400` on `newPassword` and does **not** use up the link. On success: the password is replaced (Argon2id), every session of the parent is revoked, other unused links are deleted, and any sign-in pause for that email is lifted. The parent is not signed in; the web app sends them to log in. Limited to 10 a minute per IP.
 - **Mail.** `MailService` is an abstract class; `SmtpMailService` sends through SMTP using `MAIL_HOST`, `MAIL_PORT`, `MAIL_FROM` (Mailpit in development: http://localhost:8125) and optionally `MAIL_USER` + `MAIL_PASSWORD` (both or neither) and `MAIL_SECURE`. Tests swap in `InMemoryMailer`. **No production email provider is chosen**; that needs your approval (PRD Q3).
 - **Timing.** The two cases do almost the same work (a token is made either way; the email is not awaited), but an existing address also does a short database write, so a very precise attacker could still measure a few milliseconds; the per-IP limit makes that impractical.
+
+### Child profiles (implemented, TKT-032)
+
+- **Fields.** A child has only `id`, `nickname` (1–20 characters, trimmed), `ageGroup` (`AGE_2`–`AGE_5`), `avatarKey` (from the shared list) and `createdAt`. Anything else is a `400`.
+- **Ownership.** Every route loads the child with `ChildrenService.findOwned(parentId, childId)`; a child of another parent, a missing id and a malformed id are all the same `404`. Other modules must load a child this way.
+- **Limits.** At most 6 children per parent (`409 CONFLICT`, checked under a lock on the parent row so simultaneous requests cannot exceed it). A nickname must be unique among one parent's children (`409 CONFLICT`); two parents may use the same one.
+- **Delete.** `DELETE /children/:childId` with `{ password }`; ownership is checked first (404), then the password (`403 INVALID_CREDENTIALS`, shares the login attempt limit). The database cascades to progress, attempts and rewards.

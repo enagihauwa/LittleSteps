@@ -41,6 +41,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Login page, log out in the account menu, route protection (`proxy.ts` with a safe `returnTo`), silent renewal of an expired session, and `useParent` (TKT-029).
 - Forgot-password and reset-password pages, with the token taken from the link and removed from the address, and no referrer sent (TKT-030).
 - Parent settings page: name, break reminder, change password, calm mode, sign out, delete account with password, and a farewell page (TKT-031).
+- Child profile API: list, add, read, change and delete with strict parent ownership, a limit of 6 and unique nicknames (TKT-032).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

@@ -50,6 +50,13 @@ import { TokensService } from "./tokens.service";
     ClientHeaderGuard,
   ],
   // The guards are registered globally in AppModule; they are exported so it can build them.
-  exports: [PasswordHasher, TokensService, SessionsService, JwtAuthGuard, ClientHeaderGuard],
+  exports: [
+    AccountService,
+    PasswordHasher,
+    TokensService,
+    SessionsService,
+    JwtAuthGuard,
+    ClientHeaderGuard,
+  ],
 })
 export class AuthModule {}

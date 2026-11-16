@@ -315,3 +315,10 @@
 - **Real check (my API + the running web server):** page loads; name/reminder saved; wrong current password refused (403), change password (204); delete with wrong password refused, delete (204); login afterwards fails; farewell page loads. The test account deleted itself; my API stopped.
 - **Not done / notes:** not driven in a real browser (API and unit tests only); no settings page axe test in the page-level suite (the component test has one); the break reminder is only stored here, TKT-060 uses it.
 - **Next:** TKT-032 (child profile API).
+
+## TKT-032 — Child profile API (2026-11-16)
+
+- **Implemented:** `GET/POST /children`, `GET/PATCH/DELETE /children/:childId`; `ChildrenService.findOwned` (404 for another parent's, missing or malformed ids) as the one way to load a child; max 6 per parent under a row lock; unique nickname per parent (409); delete needs the password (ownership first, then password). `AccountService.confirmPassword` made public for this. API_DOCUMENTATION.md updated. No new dependencies.
+- **Tests:** 17 real-PostgreSQL integration tests: login needed, create/list/read/update, 7 invalid-input cases, nickname clash (and another parent may reuse it), 9 simultaneous creates give exactly 6, cross-parent read/update/delete all 404 and nothing changes, not-found looks the same as not-yours, delete with wrong or missing password, cascade to progress, other children untouched.
+- **Not done / notes:** no separate guard class (the ticket allows the helper alone); no deliberate-break checks (kept to scope); not exercised against a running server (integration tests use the real app and database).
+- **Next:** TKT-033 (child profile management UI).
