@@ -14,6 +14,7 @@ import {
 import { ClientHeaderGuard } from "./client-header.guard";
 import type { RequestWithParent } from "./current-parent.decorator";
 import { JwtAuthGuard } from "./jwt-auth.guard";
+import type { PasswordResetService } from "./password-reset.service";
 import {
   CLEANUP_FIRST_RUN_MS,
   CLEANUP_INTERVAL_MS,
@@ -210,7 +211,11 @@ describe("SessionCleanup", () => {
 
   it("starts no timers in tests", () => {
     const sessions = { deleteExpired: jest.fn() };
-    const cleanup = new SessionCleanup(sessions as unknown as SessionsService, configFor("test"));
+    const cleanup = new SessionCleanup(
+      sessions as unknown as SessionsService,
+      { deleteExpired: jest.fn().mockResolvedValue(0) } as unknown as PasswordResetService,
+      configFor("test"),
+    );
     cleanup.onModuleInit();
     jest.advanceTimersByTime(CLEANUP_INTERVAL_MS * 3);
     expect(sessions.deleteExpired).not.toHaveBeenCalled();
@@ -221,6 +226,7 @@ describe("SessionCleanup", () => {
     const sessions = { deleteExpired: jest.fn().mockResolvedValue(0) };
     const cleanup = new SessionCleanup(
       sessions as unknown as SessionsService,
+      { deleteExpired: jest.fn().mockResolvedValue(0) } as unknown as PasswordResetService,
       configFor("production"),
     );
     cleanup.onModuleInit();
@@ -242,6 +248,7 @@ describe("SessionCleanup", () => {
     const sessions = { deleteExpired: jest.fn().mockResolvedValue(0) };
     const cleanup = new SessionCleanup(
       sessions as unknown as SessionsService,
+      { deleteExpired: jest.fn().mockResolvedValue(0) } as unknown as PasswordResetService,
       configFor("development"),
     );
     cleanup.onModuleInit();
@@ -256,6 +263,7 @@ describe("SessionCleanup", () => {
     };
     const cleanup = new SessionCleanup(
       sessions as unknown as SessionsService,
+      { deleteExpired: jest.fn().mockResolvedValue(0) } as unknown as PasswordResetService,
       configFor("production"),
     );
     await expect(cleanup.run()).resolves.toBeUndefined();

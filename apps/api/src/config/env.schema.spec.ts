@@ -128,3 +128,20 @@ describe("rate limiting and proxy settings", () => {
     expect(parseEnv({ ...validProd, RATE_LIMIT_SCALE: "1", TRUST_PROXY: "1" }).TRUST_PROXY).toBe(1);
   });
 });
+
+describe("mail settings", () => {
+  it("need no login for a local mail catcher", () => {
+    const env = parseEnv(validDev);
+    expect(env.MAIL_USER).toBeUndefined();
+    expect(env.MAIL_SECURE).toBe(false);
+  });
+
+  it("take a login only as a pair", () => {
+    expect(messageFor({ ...validDev, MAIL_USER: "u" })).toMatch(/MAIL_USER and MAIL_PASSWORD/);
+    expect(messageFor({ ...validDev, MAIL_PASSWORD: "p" })).toMatch(/MAIL_USER and MAIL_PASSWORD/);
+    expect(
+      parseEnv({ ...validDev, MAIL_USER: "u", MAIL_PASSWORD: "p", MAIL_SECURE: "true" })
+        .MAIL_SECURE,
+    ).toBe(true);
+  });
+});

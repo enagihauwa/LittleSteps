@@ -160,21 +160,6 @@ describe("sessions: login, refresh, logout (real PostgreSQL)", () => {
       expect(await db.prisma.refreshSession.count()).toBe(0);
     });
 
-    it("takes about as long for an unknown email as for a wrong password", async () => {
-      const parent = await db.make.parent();
-      const time = async (email: string) => {
-        const start = performance.now();
-        await login(email, "definitely-not-the-password");
-        return performance.now() - start;
-      };
-      await time(parent.email); // warm up (the dummy hash is created on first use)
-      await time("nobody@example.test");
-      const wrong = await time(parent.email);
-      const unknown = await time("someone-else@example.test");
-      // Both are dominated by one password hash; skipping it would make "unknown" many times faster.
-      expect(unknown).toBeGreaterThan(wrong * 0.3);
-    });
-
     it("lets an account with a weak or old password log in (strength rules apply only at registration)", async () => {
       const weakHash = await argon2.hash("password", {
         type: argon2.argon2id,

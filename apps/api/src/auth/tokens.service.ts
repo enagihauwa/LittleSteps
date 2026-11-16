@@ -53,9 +53,13 @@ export class TokensService {
     }
   }
 
-  /** 256 random bits, URL-safe. This is what the browser holds; the database holds only its hash. */
-  generateRefreshToken(): string {
+  /** 256 random bits, URL-safe. Used for refresh tokens and reset links: only the hash is stored. */
+  generateOpaqueToken(): string {
     return randomBytes(32).toString("base64url");
+  }
+
+  generateRefreshToken(): string {
+    return this.generateOpaqueToken();
   }
 
   /** SHA-256 hex. Enough for a high-entropy random token (no salt or slow hash needed). */

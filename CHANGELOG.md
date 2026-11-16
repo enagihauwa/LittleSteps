@@ -36,6 +36,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Rate limiting: stricter per-route limits on register, login, refresh and logout with `429` and `Retry-After`, a per-email failed-login backoff, `RATE_LIMIT_SCALE` and `TRUST_PROXY` settings, and a route-coverage test that enforces default-deny (TKT-024).
 - Parent profile: `GET/PATCH /me`, `POST /me/change-password` (ends other sessions) and `DELETE /me` (erases all data), with password confirmation that shares the login attempt limit; reusable validators and cookie helpers (TKT-025).
 - Consent records: `GET /consent/current`, registration stores the privacy notice, terms and parental-consent records atomically with the parent and refuses out-of-date policy versions; no IP or device data (TKT-027).
+- Password reset: `POST /auth/password-reset/request` and `/confirm` (single-use hashed links, 30 minutes, ends all sessions), a `MailService` abstraction with SMTP (Mailpit in development) and an in-memory test mailer, optional SMTP login settings (TKT-026).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

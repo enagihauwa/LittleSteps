@@ -14,6 +14,7 @@ import type { Env } from "./config/env.schema";
 import { parseEnv } from "./config/env.schema";
 import { ConsentModule } from "./consent/consent.module";
 import { HealthModule } from "./health/health.module";
+import { MailModule } from "./mail/mail.module";
 import { PrismaModule } from "./prisma/prisma.module";
 import { UsersModule } from "./users/users.module";
 
@@ -51,6 +52,7 @@ export class AppModule {
         UsersModule,
         AuthModule,
         ConsentModule,
+        MailModule,
       ],
       // Guards run in this order: rate limit, then the client header (CSRF), then login.
       providers: [

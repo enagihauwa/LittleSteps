@@ -31,7 +31,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 24    | TKT-024 | AuthGuard, CurrentParent, throttling                                         | 04   | P0  | M      | 023                     | DONE    |
 | 25    | TKT-027 | Consent records and policy versioning                                        | 04   | P1  | S      | 022                     | DONE    |
 | 26    | TKT-025 | Parent profile endpoints                                                     | 04   | P1  | M      | 024                     | DONE    |
-| 27    | TKT-026 | Password reset API + mail abstraction                                        | 04   | P1  | M      | 024, 004                | BACKLOG |
+| 27    | TKT-026 | Password reset API + mail abstraction                                        | 04   | P1  | M      | 024, 004                | DONE    |
 | 28    | TKT-028 | Registration page with consent                                               | 04   | P0  | M      | 016, 017, 020, 027      | BACKLOG |
 | 29    | TKT-029 | Login, logout, route protection                                              | 04   | P0  | M      | 028                     | BACKLOG |
 | 30    | TKT-030 | Password reset pages                                                         | 04   | P2  | S      | 026, 029                | BACKLOG |

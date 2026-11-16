@@ -9,6 +9,7 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import {
+  ApiAcceptedResponse,
   ApiBadRequestResponse,
   ApiConflictResponse,
   ApiCreatedResponse,
@@ -27,7 +28,9 @@ import { API_TAGS } from "../openapi/openapi";
 import { ParentDto } from "../users/parent.dto";
 import { AuthService } from "./auth.service";
 import { LoginDto } from "./dto/login.dto";
+import { ConfirmPasswordResetDto, RequestPasswordResetDto } from "./dto/password-reset.dto";
 import { RegisterDto } from "./dto/register.dto";
+import { PasswordResetService } from "./password-reset.service";
 import { Public } from "./public.decorator";
 import { refreshCookieOf } from "./request-cookies";
 import { SessionCookies } from "./session-cookies.service";
@@ -41,6 +44,7 @@ export class AuthController {
   constructor(
     private readonly auth: AuthService,
     private readonly cookies: SessionCookies,
+    private readonly passwordReset: PasswordResetService,
   ) {}
 
   @Public()
@@ -134,5 +138,41 @@ export class AuthController {
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
     await this.auth.logout(refreshCookieOf(req));
     this.cookies.clear(res);
+  }
+
+  @Public()
+  @AuthThrottle("resetRequest")
+  @Post("password-reset/request")
+  @HttpCode(HttpStatus.ACCEPTED)
+  @ApiOperation({
+    summary: "Ask for a password reset email",
+    description:
+      "Always answers 202 with no body, whether or not the address has an account, so it cannot be used to find accounts. If it does, an email with a single-use link (valid 30 minutes) is sent; asking again within a minute sends nothing new, and only the newest link works.",
+  })
+  @ApiAcceptedResponse({ description: "Accepted. Nothing is revealed about the address." })
+  @ApiBadRequestResponse({ description: "The email is not a valid address (VALIDATION_FAILED)." })
+  @ApiForbiddenResponse({ description: "Missing `X-LS-Client` header (code FORBIDDEN)." })
+  @ApiTooManyRequestsResponse({ description: "Too many requests (code RATE_LIMITED)." })
+  async requestPasswordReset(@Body() body: RequestPasswordResetDto): Promise<void> {
+    await this.passwordReset.request(body.email);
+  }
+
+  @Public()
+  @AuthThrottle("resetConfirm")
+  @Post("password-reset/confirm")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({
+    summary: "Set a new password from a reset link",
+    description:
+      "Uses the token from the emailed link, once. Ends every session of the parent. Does not sign in. A wrong, used or expired link is always the same 400 on `token`; a weak new password is a 400 on `newPassword` and does not use up the link.",
+  })
+  @ApiNoContentResponse({ description: "Password changed; log in with the new one." })
+  @ApiBadRequestResponse({
+    description: "Invalid or expired link, or an unacceptable new password.",
+  })
+  @ApiForbiddenResponse({ description: "Missing `X-LS-Client` header (code FORBIDDEN)." })
+  @ApiTooManyRequestsResponse({ description: "Too many requests (code RATE_LIMITED)." })
+  async confirmPasswordReset(@Body() body: ConfirmPasswordResetDto): Promise<void> {
+    await this.passwordReset.confirm(body.token, body.newPassword);
   }
 }

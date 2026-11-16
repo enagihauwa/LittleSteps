@@ -60,7 +60,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **TICKET ID:** TKT-026
 **TICKET TITLE:** Password reset API and mail abstraction
-**EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-024, TKT-004
+**EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-024, TKT-004
 
 **DESCRIPTION / OBJECTIVE:** Secure email-based password reset.
 **SCOPE:** `mail` module (`MailService` interface; SMTP transport via nodemailer for Mailpit/production; in-memory transport for tests); `POST /auth/password-reset/request` (always 202, constant-time-ish), `/confirm` (single-use hashed token, 30-minute expiry, revokes all sessions); plain-text + simple HTML email template; link built from configured `WEB_BASE_URL`.

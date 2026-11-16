@@ -13,6 +13,7 @@ import { JwtAuthGuard } from "./jwt-auth.guard";
 import { LoginBackoff } from "./login-backoff.service";
 import { MeController } from "./me.controller";
 import { PasswordHasher } from "./password-hasher.service";
+import { PasswordResetService } from "./password-reset.service";
 import { SessionCleanup } from "./session-cleanup.service";
 import { SessionCookies } from "./session-cookies.service";
 import { SessionsService } from "./sessions.service";
@@ -38,6 +39,7 @@ import { TokensService } from "./tokens.service";
   providers: [
     AuthService,
     AccountService,
+    PasswordResetService,
     PasswordHasher,
     TokensService,
     SessionsService,

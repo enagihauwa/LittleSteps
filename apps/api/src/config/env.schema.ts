@@ -41,15 +41,24 @@ const baseSchema = z.object({
   MAIL_HOST: z.string().min(1),
   MAIL_PORT: z.coerce.number().int().min(1).max(65535),
   MAIL_FROM: z.string().min(3),
+  /** SMTP login and TLS, only for a real mail server (Mailpit needs none). Both or neither. */
+  MAIL_USER: z.string().min(1).optional(),
+  MAIL_PASSWORD: z.string().min(1).optional(),
+  MAIL_SECURE: z.stringbool().default(false),
 
   SEED_DEMO_PASSWORD: z.string().optional(),
 });
 
 export const envSchema = baseSchema.superRefine((env, ctx) => {
-  if (env.NODE_ENV !== "production") return;
-
   const issue = (path: string, message: string) =>
     ctx.addIssue({ code: "custom", path: [path], message });
+
+  // Applies everywhere: a login without a password (or the reverse) is always a mistake.
+  if (Boolean(env.MAIL_USER) !== Boolean(env.MAIL_PASSWORD)) {
+    issue("MAIL_USER", "MAIL_USER and MAIL_PASSWORD must be set together");
+  }
+
+  if (env.NODE_ENV !== "production") return;
 
   if (PLACEHOLDER_PATTERN.test(env.JWT_ACCESS_SECRET)) {
     issue("JWT_ACCESS_SECRET", "placeholder secret is not allowed in production");

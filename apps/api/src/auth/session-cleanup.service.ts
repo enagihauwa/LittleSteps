@@ -2,6 +2,7 @@ import { Injectable, Logger, type OnModuleDestroy, type OnModuleInit } from "@ne
 import { ConfigService } from "@nestjs/config";
 
 import type { Env } from "../config/env.schema";
+import { PasswordResetService } from "./password-reset.service";
 import { SessionsService } from "./sessions.service";
 
 export const CLEANUP_FIRST_RUN_MS = 60_000;
@@ -21,6 +22,7 @@ export class SessionCleanup implements OnModuleInit, OnModuleDestroy {
 
   constructor(
     private readonly sessions: SessionsService,
+    private readonly resets: PasswordResetService,
     private readonly config: ConfigService<Env, true>,
   ) {}
 
@@ -42,7 +44,10 @@ export class SessionCleanup implements OnModuleInit, OnModuleDestroy {
   async run(): Promise<void> {
     try {
       const removed = await this.sessions.deleteExpired();
-      if (removed > 0) this.logger.log(`Removed ${removed} expired sessions`);
+      const links = await this.resets.deleteExpired();
+      if (removed + links > 0) {
+        this.logger.log(`Removed ${removed} expired sessions and ${links} expired reset links`);
+      }
     } catch (error) {
       this.logger.warn(
         `Session cleanup failed: ${error instanceof Error ? error.message : "unknown"}`,

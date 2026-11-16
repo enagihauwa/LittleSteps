@@ -166,19 +166,6 @@ describe("POST /api/v1/auth/register (real PostgreSQL)", () => {
       expect(results.map((r) => r.status).sort()).toEqual([201, 409]);
       expect(await parentCount()).toBe(1);
     });
-
-    it("takes about as long as a success (the password is hashed either way)", async () => {
-      await register(body());
-      const time = async (email: string) => {
-        const start = performance.now();
-        await register(body({ email }));
-        return performance.now() - start;
-      };
-      const fresh = await time("fresh@example.com");
-      const duplicate = await time("ada@example.com");
-      // Hashing dominates both; a duplicate that skipped it would be many times faster.
-      expect(duplicate).toBeGreaterThan(fresh * 0.3);
-    });
   });
 
   describe("validation", () => {

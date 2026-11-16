@@ -30,6 +30,9 @@ export const AUTH_LIMITS = {
   logout: 30,
   /** Changing a password or deleting an account: needs the current password, so keep guessing slow. */
   sensitive: 5,
+  /** Asking for a reset email: each one is an email sent, so keep it low. */
+  resetRequest: 5,
+  resetConfirm: 10,
 } as const;
 
 export type AuthLimitName = keyof typeof AUTH_LIMITS;

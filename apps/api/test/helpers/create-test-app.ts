@@ -5,8 +5,10 @@ import request from "supertest";
 
 import { AppModule } from "../../src/app.module";
 import { configureApp } from "../../src/app.setup";
+import { MailService } from "../../src/mail/mail.service";
 import { PrismaService } from "../../src/prisma/prisma.service";
 import { TEST_PASSWORD } from "../factories";
+import { InMemoryMailer } from "./in-memory-mailer";
 import { workerDatabaseUrl } from "./test-database";
 import { TEST_ENV } from "./test-env";
 
@@ -19,6 +21,8 @@ export interface TestAppOptions {
 
 export interface TestApp {
   app: NestExpressApplication;
+  /** Captures every email the app sends (no SMTP in tests). */
+  mailer: InMemoryMailer;
   /** The application's own Prisma client, connected to this worker's test database. */
   prisma: PrismaService;
   /** A fresh supertest request against the app. */
@@ -46,16 +50,21 @@ export async function createTestApp(options: TestAppOptions = {}): Promise<TestA
   Object.assign(process.env, TEST_ENV, { DATABASE_URL: workerDatabaseUrl() }, options.env);
 
   try {
+    const mailer = new InMemoryMailer();
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule.register()],
       controllers: options.controllers ?? [],
-    }).compile();
+    })
+      .overrideProvider(MailService)
+      .useValue(mailer)
+      .compile();
     const app = moduleRef.createNestApplication<NestExpressApplication>();
     configureApp(app);
     await app.init();
 
     return {
       app,
+      mailer,
       prisma: app.get(PrismaService),
       request: () => request(app.getHttpServer()),
       agent: () => request.agent(app.getHttpServer()).set("X-LS-Client", "web"),
