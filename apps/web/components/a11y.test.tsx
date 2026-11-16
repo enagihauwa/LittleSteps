@@ -4,8 +4,10 @@ import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
 import { describe, it, vi } from "vitest";
 
+import AuthForgotPage from "@/app/(auth)/forgot-password/page";
 import AuthLoginPage from "@/app/(auth)/login/page";
 import AuthRegisterPage from "@/app/(auth)/register/page";
+import AuthResetPage from "@/app/(auth)/reset-password/page";
 import ChildError from "@/app/(child)/error";
 import ChildNotFound from "@/app/(child)/not-found";
 import PlayPage from "@/app/(child)/play/page";
@@ -122,6 +124,8 @@ describe("pages: automated accessibility checks (axe)", () => {
   it.each([
     ["landing", <MarketingPage key="m" />],
     ["log in", withProviders(<AuthLoginPage key="l" />)],
+    ["forgot password", withProviders(<AuthForgotPage key="f" />)],
+    ["reset password", withProviders(<AuthResetPage key="rp" />)],
     ["register", withProviders(<AuthRegisterPage key="r" />)],
     ["dashboard", <DashboardPage key="d" />],
     ["play", <PlayPage key="p" />],

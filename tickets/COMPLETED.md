@@ -299,3 +299,11 @@
 - **Bug found by the real browser and fixed:** React's development double-run sent two refresh requests with the same token, and the second tripped reuse detection and ended the session. The login page now renews at most once per visit (and a test covers it).
 - **Not done / notes:** no "Forgot your password?" link on the login form (TKT-030 adds the reset pages and that link); `/settings` and `/children` are not built yet (404 after login if returned to); signed-in parents visiting /login are not redirected away (not in scope); no deliberate-break checks this time (kept to the ticket's scope).
 - **Next:** TKT-030 (password reset pages).
+
+## TKT-030 — Password reset pages (2026-11-16)
+
+- **Implemented:** `/forgot-password` (neutral "check your email" answer) and `/reset-password` (token read from the link's `#token=` part, removed from the address and history at once; invalid, expired, used or missing link shows a "send me a new link" path); "Forgot your password?" link on the login form; `Referrer-Policy: no-referrer` on `/reset-password`. No new dependencies.
+- **Tests:** 12 new RTL tests (forms, neutral message, token handling and clean-up under StrictMode, weak password, invalid link, network error, axe) plus a config test for the header and two new axe page checks.
+- **Real check:** with my API and Mailpit: register, request, read the emailed link, confirm (204), reuse of the link refused (400), old password refused, new password logs in; the page really sends the no-referrer header. Test account and email deleted, my API stopped.
+- **Not done / notes:** the ticket text says `?token=` but the API's link (ADR-046) uses `#token=`, so the page reads the fragment; the pages were not driven in a real browser this time (unit tests only).
+- **Next:** TKT-031 (parent settings page).

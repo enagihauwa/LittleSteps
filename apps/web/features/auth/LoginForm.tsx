@@ -97,6 +97,11 @@ export function LoginForm() {
         Log in
       </Button>
       <p className="text-ui-sm text-fg-muted">
+        <Link className="underline" href={ROUTES.forgotPassword}>
+          Forgot your password?
+        </Link>
+      </p>
+      <p className="text-ui-sm text-fg-muted">
         New here?{" "}
         <Link className="underline" href={ROUTES.register}>
           Create a parent account

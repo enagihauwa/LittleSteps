@@ -34,7 +34,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 27    | TKT-026 | Password reset API + mail abstraction                                        | 04   | P1  | M      | 024, 004                | DONE    |
 | 28    | TKT-028 | Registration page with consent                                               | 04   | P0  | M      | 016, 017, 020, 027      | DONE    |
 | 29    | TKT-029 | Login, logout, route protection                                              | 04   | P0  | M      | 028                     | DONE    |
-| 30    | TKT-030 | Password reset pages                                                         | 04   | P2  | S      | 026, 029                | BACKLOG |
+| 30    | TKT-030 | Password reset pages                                                         | 04   | P2  | S      | 026, 029                | DONE    |
 | 31    | TKT-031 | Parent settings page                                                         | 04   | P1  | M      | 025, 029                | BACKLOG |
 | 32    | TKT-032 | Child profile API                                                            | 05   | P0  | M      | 024, 011                | BACKLOG |
 | 33    | TKT-033 | Child profile management UI                                                  | 05   | P0  | M      | 032, 016, 029           | BACKLOG |

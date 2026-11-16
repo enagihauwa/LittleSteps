@@ -114,7 +114,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **TICKET ID:** TKT-030
 **TICKET TITLE:** Password reset pages
-**EPIC:** 04 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-026, TKT-029
+**EPIC:** 04 · **PRIORITY:** P2 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-026, TKT-029
 
 **DESCRIPTION / OBJECTIVE:** Web flow for forgotten passwords.
 **SCOPE:** `/forgot-password` and `/reset-password?token=` pages; neutral confirmation message; token invalid/expired states; token removed from URL after load (history replace) and `Referrer-Policy: no-referrer` on the page.
