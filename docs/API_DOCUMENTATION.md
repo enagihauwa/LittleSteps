@@ -36,13 +36,13 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 
 ## Parent profile (TKT-025)
 
-| Method | Path                | Purpose                                       |
-| ------ | ------------------- | --------------------------------------------- |
-| GET    | /me                 | Current parent                                |
-| PATCH  | /me                 | Update displayName, breakReminderMinutes      |
-| POST   | /me/change-password | `{ currentPassword, newPassword }`            |
-| DELETE | /me                 | `{ password }` — deletes account and all data |
-| GET    | /me/export          | Export all data (JSON) — TKT-070              |
+| Method | Path                | Purpose                                                                                                                     |
+| ------ | ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| GET    | /me                 | **Implemented (TKT-025).** The signed-in parent: `{ id, email, displayName, breakReminderMinutes, createdAt }`              |
+| PATCH  | /me                 | **Implemented (TKT-025).** `{ displayName?, breakReminderMinutes? }` (5 to 120, or `null` = off); only what is sent changes |
+| POST   | /me/change-password | **Implemented (TKT-025).** `{ currentPassword, newPassword }` → `204`; ends the parent's other sessions, keeps this one     |
+| DELETE | /me                 | **Implemented (TKT-025).** `{ password }` → `204`; erases the parent and all their data, clears the cookies                 |
+| GET    | /me/export          | Export all data (JSON) — TKT-070                                                                                            |
 
 ## Children (TKT-032)
 
@@ -155,3 +155,10 @@ A limit is checked before anything else about the request (before the password i
 **Which address is "the client"?** By default (`TRUST_PROXY=0`) the connection's address, and `X-Forwarded-For` is ignored so it cannot be faked. **Behind the Next.js proxy every visitor currently shares the web server's address, so the per-IP limits act as one limit for the whole site, and the per-email backoff is what protects accounts.** Setting `TRUST_PROXY=1` with only Next in front is **not safe**: the Next rewrite passes a client's own `X-Forwarded-For` through (verified in TKT-024), so a client could fake its address and dodge the per-IP limits. Passing the real client address to the API safely is TKT-100.
 
 **Protected routes.** Every route needs a login unless it is marked `@Public()`. A test lists every registered route and fails if the set of public routes changes without the expected list being updated, if a protected route answers anything but 401 when called without a login, or if a public route that changes something lacks its own stricter limit.
+
+### Parent profile and account (implemented, TKT-025)
+
+- All four routes need a login (the default) and the `X-LS-Client` header on writes. `PATCH /me` rejects unknown properties (email and password cannot be changed there).
+- **Password confirmation.** Change-password and delete need the current password. A wrong one is **`403` with code `INVALID_CREDENTIALS`** (never 401, which would make the web app try to refresh the session). Confirmation shares the **login attempt limit** per email, so a stolen session cannot be used to guess the password (5 tries, then `429` with `Retry-After`). Both routes are also limited to 5 requests a minute per IP.
+- **Change password:** the new password follows the registration rules, must differ from the current one, and ends every other login session of the parent. The session making the request stays signed in (the access token carries a session id, `sid`, so no extra cookie is needed). Other devices' access tokens still work until they expire (up to 15 minutes).
+- **Delete account:** one database delete; children, progress, attempts, rewards, sessions, consents and reset tokens go with the parent (the schema cascades). Shared content is untouched. A leftover access token for a deleted account is answered `401`.

@@ -4,12 +4,14 @@ import { JwtModule } from "@nestjs/jwt";
 
 import type { Env } from "../config/env.schema";
 import { UsersModule } from "../users/users.module";
+import { AccountService } from "./account.service";
 import { ACCESS_TTL_SECONDS, JWT_AUDIENCE, JWT_ISSUER } from "./auth.constants";
 import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import { ClientHeaderGuard } from "./client-header.guard";
 import { JwtAuthGuard } from "./jwt-auth.guard";
 import { LoginBackoff } from "./login-backoff.service";
+import { MeController } from "./me.controller";
 import { PasswordHasher } from "./password-hasher.service";
 import { SessionCleanup } from "./session-cleanup.service";
 import { SessionCookies } from "./session-cookies.service";
@@ -32,9 +34,10 @@ import { TokensService } from "./tokens.service";
       }),
     }),
   ],
-  controllers: [AuthController],
+  controllers: [AuthController, MeController],
   providers: [
     AuthService,
+    AccountService,
     PasswordHasher,
     TokensService,
     SessionsService,

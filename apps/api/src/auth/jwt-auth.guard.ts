@@ -40,7 +40,7 @@ export class JwtAuthGuard implements CanActivate {
     if (!verified) {
       throw new UnauthorizedException({ message: "Please log in", code: "UNAUTHENTICATED" });
     }
-    request.parent = { id: verified.parentId };
+    request.parent = { id: verified.parentId, sessionId: verified.sessionId };
     return true;
   }
 }

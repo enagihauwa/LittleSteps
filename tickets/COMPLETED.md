@@ -251,3 +251,13 @@
 - **Process note:** my real-server check first failed to start my own web server because Next refuses a second dev server in the same folder: I used the project's existing dev server on port 4900 as the proxy and did not stop it.
 - **Commit:** see `git log` on `feature/TKT-024-throttling`, merged to `main`.
 - **Next:** TKT-025 (parent profile endpoints).
+
+## TKT-025 — Parent profile endpoints (2026-11-16)
+
+- **Implemented:** `GET/PATCH /me`, `POST /me/change-password`, `DELETE /me` (`MeController`, `AccountService`); `breakReminderMinutes` (5 to 120 or null) validated and now part of the parent object; `SessionsService.revokeOthers`; the access token carries the session id (`sid`); ADR-045.
+- **Reuse (kept small):** the text-cleaning and password-strength validators moved to `common/validation/decorators.ts` and are shared by registration and the new DTOs; `refreshCookieOf` is shared; test cookie helpers moved to `test/helpers/cookies.ts`; one `confirmPassword` method serves both sensitive actions.
+- **Tests (real runs):** see the final run in the ticket report. New `me.int-spec.ts` on real PostgreSQL (login needed, fields, trimming, null, 9 invalid bodies, change password end to end, other sessions ended and this one kept, wrong password 403, weak/short/unchanged/personal new password, shared attempt limit, delete cascade counted across every child table with another parent's data and shared content untouched, wrong or missing password, session invalid afterwards) plus token tests for the session id. Eight negative checks.
+- **Real server check:** register, GET, PATCH, a rejected reminder (400), a second login, wrong password (403), change password (204), this device still signed in, the other device's refresh 401, delete with a wrong then the right password, then 401 everywhere and 0 parents and 0 sessions left.
+- **Not verified / notes:** other devices' access tokens keep working until they expire (up to 15 minutes); the web settings screens are TKT-030 so the web side is untested against these routes; deletion is immediate (no grace period or confirmation email); consent records and any later tables must keep cascading (the delete test counts today's tables).
+- **Commit:** see `git log` on `feature/TKT-025-parent-profile`, merged to `main`.
+- **Next:** TKT-026 (password reset request and confirm).

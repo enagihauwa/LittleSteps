@@ -104,7 +104,7 @@ export class AuthService {
       throw new UnauthorizedException({ message: "Please log in again", code: "UNAUTHENTICATED" });
     }
     return {
-      accessToken: await this.tokens.signAccessToken(result.parentId),
+      accessToken: await this.tokens.signAccessToken(result.parentId, result.familyId),
       refreshToken: result.refresh.token,
     };
   }
@@ -115,10 +115,8 @@ export class AuthService {
   }
 
   private async openSession(parentId: string): Promise<SessionTokens> {
-    const [refresh, accessToken] = await Promise.all([
-      this.sessions.start(parentId),
-      this.tokens.signAccessToken(parentId),
-    ]);
+    const refresh = await this.sessions.start(parentId);
+    const accessToken = await this.tokens.signAccessToken(parentId, refresh.familyId);
     return { accessToken, refreshToken: refresh.token };
   }
 

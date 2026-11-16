@@ -91,10 +91,10 @@ describe("JwtAuthGuard", () => {
   });
 
   it("puts the verified parent id on the request", async () => {
-    tokens.verifyAccessToken.mockResolvedValue({ parentId: "parent-1" });
+    tokens.verifyAccessToken.mockResolvedValue({ parentId: "parent-1", sessionId: "family-1" });
     const request: RequestWithParent = { cookies: { [ACCESS_COOKIE]: "good" } } as never;
     await expect(guard.canActivate(contextFor(request))).resolves.toBe(true);
-    expect(request.parent).toEqual({ id: "parent-1" });
+    expect(request.parent).toEqual({ id: "parent-1", sessionId: "family-1" });
     expect(tokens.verifyAccessToken).toHaveBeenCalledWith("good");
   });
 });

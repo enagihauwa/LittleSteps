@@ -17,6 +17,7 @@ import {
 import { type AuthenticatedParent, CurrentParent } from "../../src/auth/current-parent.decorator";
 import { SessionsService } from "../../src/auth/sessions.service";
 import { TEST_PASSWORD } from "../factories";
+import { attribute, cookiesOf, hasAttribute, isCleared } from "../helpers/cookies";
 import { createTestApp, type TestApp } from "../helpers/create-test-app";
 import { useTestDatabase } from "../helpers/use-test-database";
 
@@ -33,33 +34,6 @@ class ProbeController {
     return { ok: true };
   }
 }
-
-interface ParsedCookie {
-  value: string;
-  attributes: string[];
-  raw: string;
-}
-
-/** Reads the Set-Cookie headers of a response into name -> cookie. */
-function cookiesOf(res: SuperResponse): Record<string, ParsedCookie> {
-  const headers = (res.headers["set-cookie"] as unknown as string[] | undefined) ?? [];
-  const result: Record<string, ParsedCookie> = {};
-  for (const raw of headers) {
-    const [pair = "", ...attributes] = raw.split(";").map((part) => part.trim());
-    const eq = pair.indexOf("=");
-    result[pair.slice(0, eq)] = { value: pair.slice(eq + 1), attributes, raw };
-  }
-  return result;
-}
-
-const hasAttribute = (cookie: ParsedCookie | undefined, name: string) =>
-  cookie?.attributes.some((a) => a.toLowerCase() === name.toLowerCase()) ?? false;
-const attribute = (cookie: ParsedCookie | undefined, name: string) =>
-  cookie?.attributes
-    .find((a) => a.toLowerCase().startsWith(`${name.toLowerCase()}=`))
-    ?.split("=")[1];
-const isCleared = (cookie: ParsedCookie | undefined) =>
-  !!cookie && cookie.value === "" && /expires=thu, 01 jan 1970/i.test(cookie.raw);
 
 const b64 = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
 
@@ -100,6 +74,7 @@ describe("sessions: login, refresh, logout (real PostgreSQL)", () => {
         id: parent.id,
         email: parent.email,
         displayName: parent.displayName,
+        breakReminderMinutes: 20,
         createdAt: parent.createdAt.toISOString(),
       });
 

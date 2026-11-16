@@ -13,7 +13,13 @@ describe("UsersService.createParent", () => {
     const create = jest.fn().mockResolvedValue({ id: "1" });
     await serviceWith(create).createParent(input);
     const args = create.mock.calls[0]?.[0] as { select: Record<string, boolean>; data: unknown };
-    expect(args.select).toEqual({ id: true, email: true, displayName: true, createdAt: true });
+    expect(args.select).toEqual({
+      id: true,
+      email: true,
+      displayName: true,
+      breakReminderMinutes: true,
+      createdAt: true,
+    });
     expect(args.select).not.toHaveProperty("passwordHash");
     expect(args.data).toEqual(input);
   });

@@ -25,20 +25,15 @@ import type { Request, Response } from "express";
 import { AuthThrottle } from "../common/rate-limit";
 import { API_TAGS } from "../openapi/openapi";
 import { ParentDto } from "../users/parent.dto";
-import { REFRESH_COOKIE } from "./auth.constants";
 import { AuthService } from "./auth.service";
 import { LoginDto } from "./dto/login.dto";
 import { RegisterDto } from "./dto/register.dto";
 import { Public } from "./public.decorator";
+import { refreshCookieOf } from "./request-cookies";
 import { SessionCookies } from "./session-cookies.service";
 
 const CLIENT_HEADER_NOTE =
   "Requires the header `X-LS-Client: web` (403 FORBIDDEN without it). Sets the `ls_at` and `ls_rt` httpOnly cookies; no token is ever in the response body.";
-
-function refreshCookieOf(req: Request): string | undefined {
-  const value: unknown = (req.cookies as Record<string, unknown> | undefined)?.[REFRESH_COOKIE];
-  return typeof value === "string" && value !== "" ? value : undefined;
-}
 
 @ApiTags(API_TAGS.AUTH)
 @Controller("auth")

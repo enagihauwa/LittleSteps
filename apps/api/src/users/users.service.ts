@@ -17,6 +17,7 @@ const PARENT_PUBLIC_FIELDS = {
   id: true,
   email: true,
   displayName: true,
+  breakReminderMinutes: true,
   createdAt: true,
 } as const;
 
@@ -63,5 +64,29 @@ export class UsersService {
   /** Replaces the stored hash (used to upgrade an old hash to today's settings after a login). */
   async updatePasswordHash(parentId: string, passwordHash: string): Promise<void> {
     await this.prisma.parent.update({ where: { id: parentId }, data: { passwordHash } });
+  }
+
+  findById(id: string): Promise<ParentDto | null> {
+    return this.prisma.parent.findUnique({ where: { id }, select: PARENT_PUBLIC_FIELDS });
+  }
+
+  /** With the stored hash: only for re-checking a password; never returned to a client. */
+  findByIdWithHash(id: string): Promise<ParentWithHash | null> {
+    return this.prisma.parent.findUnique({
+      where: { id },
+      select: { ...PARENT_PUBLIC_FIELDS, passwordHash: true },
+    });
+  }
+
+  updateProfile(
+    id: string,
+    data: { displayName?: string; breakReminderMinutes?: number | null },
+  ): Promise<ParentDto> {
+    return this.prisma.parent.update({ where: { id }, data, select: PARENT_PUBLIC_FIELDS });
+  }
+
+  /** One statement: the database cascades to children, progress, rewards, sessions and consents. */
+  async deleteParent(id: string): Promise<void> {
+    await this.prisma.parent.delete({ where: { id } });
   }
 }

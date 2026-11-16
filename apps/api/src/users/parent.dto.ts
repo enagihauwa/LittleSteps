@@ -11,6 +11,15 @@ export class ParentDto {
   @ApiProperty({ example: "Ada", maxLength: 60 })
   displayName!: string;
 
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    minimum: 5,
+    maximum: 120,
+    description: "Minutes of continuous play before a calm break reminder; null = off.",
+  })
+  breakReminderMinutes!: number | null;
+
   @ApiProperty({ format: "date-time" })
   createdAt!: Date;
 }

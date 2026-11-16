@@ -43,6 +43,7 @@ describe("POST /api/v1/auth/register (real PostgreSQL)", () => {
       const res = await register(body());
       expect(res.status).toBe(201);
       expect(Object.keys(res.body as object).sort()).toEqual([
+        "breakReminderMinutes",
         "createdAt",
         "displayName",
         "email",

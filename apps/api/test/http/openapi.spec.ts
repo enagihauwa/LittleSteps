@@ -67,6 +67,7 @@ describe("OpenAPI documentation", () => {
 
       const parent = doc.components.schemas.ParentDto;
       expect(Object.keys(parent.properties).sort()).toEqual([
+        "breakReminderMinutes",
         "createdAt",
         "displayName",
         "email",

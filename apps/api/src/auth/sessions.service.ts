@@ -7,13 +7,15 @@ import { REFRESH_TTL_MS } from "./auth.constants";
 import { TokensService } from "./tokens.service";
 
 export interface IssuedRefreshToken {
+  /** The session family this token belongs to (also carried in the access token). */
+  familyId: string;
   /** The value for the cookie. Not stored anywhere on the server. */
   token: string;
   expiresAt: Date;
 }
 
 export type RotationResult =
-  | { status: "ok"; parentId: string; refresh: IssuedRefreshToken }
+  | { status: "ok"; parentId: string; familyId: string; refresh: IssuedRefreshToken }
   /** Unknown token, or expired. */
   | { status: "invalid" }
   /** An already-used (or logged-out) token came back: the whole family was revoked. */
@@ -42,7 +44,7 @@ export class SessionsService {
     await this.prisma.refreshSession.create({
       data: { parentId, familyId, tokenHash: this.tokens.hashToken(token), expiresAt },
     });
-    return { token, expiresAt };
+    return { token, expiresAt, familyId };
   }
 
   /**
@@ -72,7 +74,7 @@ export class SessionsService {
     }
 
     const refresh = await this.issue(session.parentId, session.familyId); // sliding expiry
-    return { status: "ok", parentId: session.parentId, refresh };
+    return { status: "ok", parentId: session.parentId, familyId: session.familyId, refresh };
   }
 
   /** Logout: ends the session this token belongs to. Unknown tokens are ignored. */
@@ -88,6 +90,14 @@ export class SessionsService {
   async revokeAllForParent(parentId: string): Promise<void> {
     await this.prisma.refreshSession.updateMany({
       where: { parentId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
+  }
+
+  /** Ends every session of a parent except one family (password change keeps the current login). */
+  async revokeOthers(parentId: string, keepFamilyId: string): Promise<void> {
+    await this.prisma.refreshSession.updateMany({
+      where: { parentId, revokedAt: null, familyId: { not: keepFamilyId } },
       data: { revokedAt: new Date() },
     });
   }

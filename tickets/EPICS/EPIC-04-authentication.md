@@ -47,7 +47,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **TICKET ID:** TKT-025
 **TICKET TITLE:** Parent profile endpoints (get, update, change password, delete account)
-**EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-024
+**EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-024
 
 **DESCRIPTION / OBJECTIVE:** Parent-controlled account management and erasure.
 **SCOPE:** `GET/PATCH /me`, `POST /me/change-password` (requires current password; revokes other sessions), `DELETE /me` (password required; cascades all data; clears cookies); `breakReminderMinutes` setting (5–120 or null) validated.

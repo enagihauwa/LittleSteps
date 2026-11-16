@@ -4,6 +4,8 @@ import type { Request } from "express";
 /** Who is making the request. Set by JwtAuthGuard from the verified access token. */
 export interface AuthenticatedParent {
   id: string;
+  /** The login session of this request (lets "change password" keep it and end the others). */
+  sessionId: string;
 }
 
 export type RequestWithParent = Request & { parent?: AuthenticatedParent };

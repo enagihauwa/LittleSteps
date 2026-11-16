@@ -26,6 +26,7 @@ const parent: ParentDto = {
   id: "0b6c8c6e-6a43-4b7e-9d52-1c1f0d2f6a11",
   email: "ada@example.com",
   displayName: "Ada",
+  breakReminderMinutes: 20,
   createdAt: new Date("2026-11-16T10:00:00Z"),
 };
 
@@ -50,7 +51,11 @@ function setup() {
     updatePasswordHash: jest.fn(async (_id: string, _hash: string) => undefined),
   };
   const sessions = {
-    start: jest.fn(async (_parentId: string) => ({ token: "refresh-1", expiresAt: new Date() })),
+    start: jest.fn(async (_parentId: string) => ({
+      token: "refresh-1",
+      expiresAt: new Date(),
+      familyId: "family-1",
+    })),
     rotate: jest.fn(),
     revokeByToken: jest.fn(async (_token: string) => undefined),
   };
@@ -99,7 +104,7 @@ describe("AuthService.register", () => {
     const { service, sessions, tokens } = setup();
     const result = await service.register(dto);
     expect(sessions.start).toHaveBeenCalledWith(parent.id);
-    expect(tokens.signAccessToken).toHaveBeenCalledWith(parent.id);
+    expect(tokens.signAccessToken).toHaveBeenCalledWith(parent.id, "family-1");
     expect(result.session).toEqual({ accessToken: "access-1", refreshToken: "refresh-1" });
   });
 
@@ -264,14 +269,15 @@ describe("AuthService.refresh", () => {
     sessions.rotate.mockResolvedValueOnce({
       status: "ok",
       parentId: parent.id,
-      refresh: { token: "refresh-2", expiresAt: new Date() },
+      familyId: "family-1",
+      refresh: { token: "refresh-2", expiresAt: new Date(), familyId: "family-1" },
     });
     await expect(service.refresh("refresh-1")).resolves.toEqual({
       accessToken: "access-1",
       refreshToken: "refresh-2",
     });
     expect(sessions.rotate).toHaveBeenCalledWith("refresh-1");
-    expect(tokens.signAccessToken).toHaveBeenCalledWith(parent.id);
+    expect(tokens.signAccessToken).toHaveBeenCalledWith(parent.id, "family-1");
   });
 
   it.each([["invalid"], ["reused"]] as const)(

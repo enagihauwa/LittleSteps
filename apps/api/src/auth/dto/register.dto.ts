@@ -1,6 +1,6 @@
-import { LIMITS, passwordWeakness } from "@littlesteps/shared";
+import { LIMITS } from "@littlesteps/shared";
 import { ApiProperty } from "@nestjs/swagger";
-import { Transform, Type } from "class-transformer";
+import { Type } from "class-transformer";
 import {
   Equals,
   IsDefined,
@@ -8,66 +8,23 @@ import {
   IsString,
   Length,
   MaxLength,
-  registerDecorator,
   ValidateNested,
-  type ValidationArguments,
 } from "class-validator";
 
-/** Lower-cases and trims text input; anything that is not text is left for the validators to reject. */
-const trimmed = () =>
-  Transform(({ value }: { value: unknown }) => (typeof value === "string" ? value.trim() : value));
-const normalisedEmail = () =>
-  Transform(({ value }: { value: unknown }) =>
-    typeof value === "string" ? value.trim().toLowerCase() : value,
-  );
-
-/**
- * Rejects common passwords, predictable patterns and passwords built from the parent's own
- * email or name. The rules live in @littlesteps/shared so the web form gives the same feedback.
- */
-function IsNotWeakPassword() {
-  return (target: object, propertyName: string) => {
-    registerDecorator({
-      name: "isNotWeakPassword",
-      target: target.constructor,
-      propertyName,
-      validator: {
-        validate(value: unknown, args: ValidationArguments) {
-          if (typeof value !== "string") return false;
-          const { email, displayName } = args.object as { email?: unknown; displayName?: unknown };
-          return (
-            passwordWeakness(value, {
-              ...(typeof email === "string" ? { email } : {}),
-              ...(typeof displayName === "string" ? { displayName } : {}),
-            }) === null
-          );
-        },
-        defaultMessage(args: ValidationArguments) {
-          const { email, displayName } = args.object as { email?: unknown; displayName?: unknown };
-          return (
-            passwordWeakness(String(args.value), {
-              ...(typeof email === "string" ? { email } : {}),
-              ...(typeof displayName === "string" ? { displayName } : {}),
-            }) ?? "Choose a password that is harder to guess."
-          );
-        },
-      },
-    });
-  };
-}
+import { IsNotWeakPassword, NormalisedEmail, Trimmed } from "../../common/validation/decorators";
 
 export class ConsentDto {
   @ApiProperty({
     example: "2026-11-01",
     description: "Version of the privacy notice the parent saw.",
   })
-  @trimmed()
+  @Trimmed()
   @Length(1, 20, { message: "Privacy notice version is required" })
   @IsString({ message: "Privacy notice version is required" })
   privacyNoticeVersion!: string;
 
   @ApiProperty({ example: "2026-11-01", description: "Version of the terms the parent accepted." })
-  @trimmed()
+  @Trimmed()
   @Length(1, 20, { message: "Terms version is required" })
   @IsString({ message: "Terms version is required" })
   termsVersion!: string;
@@ -87,7 +44,7 @@ export class RegisterDto {
     maxLength: LIMITS.EMAIL_MAX,
     description: "Trimmed and lower-cased before it is stored.",
   })
-  @normalisedEmail()
+  @NormalisedEmail()
   // class-validator runs decorators bottom-up and stops at the first failure (stopAtFirstError),
   // so the most basic check (is it an email at all?) goes last and gives the message for a
   // missing or wrong-type value.
@@ -114,7 +71,7 @@ export class RegisterDto {
     minLength: LIMITS.DISPLAY_NAME_MIN,
     maxLength: LIMITS.DISPLAY_NAME_MAX,
   })
-  @trimmed()
+  @Trimmed()
   @Length(LIMITS.DISPLAY_NAME_MIN, LIMITS.DISPLAY_NAME_MAX, {
     message: `Enter your name (up to ${LIMITS.DISPLAY_NAME_MAX} characters)`,
   })

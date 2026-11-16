@@ -7,6 +7,7 @@ import { TokensService } from "./tokens.service";
 
 const SECRET = "test-only-secret-value-that-is-long-enough-1234";
 const PARENT_ID = "0b6c8c6e-6a43-4b7e-9d52-1c1f0d2f6a11";
+const SESSION_ID = "5f1d2c3b-aaaa-4bbb-8ccc-0123456789ab";
 
 function makeJwt(secret = SECRET): JwtService {
   return new JwtService({
@@ -33,6 +34,7 @@ function craft(header: object, payload: object, secret = SECRET, signWith = "sha
 const now = () => Math.floor(Date.now() / 1000);
 const goodPayload = () => ({
   sub: PARENT_ID,
+  sid: SESSION_ID,
   typ: "access",
   iss: JWT_ISSUER,
   aud: JWT_AUDIENCE,
@@ -42,12 +44,15 @@ const goodPayload = () => ({
 
 describe("TokensService: access tokens", () => {
   it("round-trips the parent id", async () => {
-    const token = await tokens.signAccessToken(PARENT_ID);
-    await expect(tokens.verifyAccessToken(token)).resolves.toEqual({ parentId: PARENT_ID });
+    const token = await tokens.signAccessToken(PARENT_ID, SESSION_ID);
+    await expect(tokens.verifyAccessToken(token)).resolves.toEqual({
+      parentId: PARENT_ID,
+      sessionId: SESSION_ID,
+    });
   });
 
   it("expires after 15 minutes and carries issuer, audience and type", async () => {
-    const claims = makeJwt().decode(await tokens.signAccessToken(PARENT_ID)) as Record<
+    const claims = makeJwt().decode(await tokens.signAccessToken(PARENT_ID, SESSION_ID)) as Record<
       string,
       unknown
     >;
@@ -62,16 +67,19 @@ describe("TokensService: access tokens", () => {
   });
 
   it("carries nothing but the parent id (no email, name or password data)", async () => {
-    const claims = makeJwt().decode(await tokens.signAccessToken(PARENT_ID)) as Record<
+    const claims = makeJwt().decode(await tokens.signAccessToken(PARENT_ID, SESSION_ID)) as Record<
       string,
       unknown
     >;
-    expect(Object.keys(claims).sort()).toEqual(["aud", "exp", "iat", "iss", "sub", "typ"]);
+    expect(Object.keys(claims).sort()).toEqual(["aud", "exp", "iat", "iss", "sid", "sub", "typ"]);
   });
 
   it("accepts a hand-built token with the same shape (so the checks below are meaningful)", async () => {
     const token = craft({ alg: "HS256", typ: "JWT" }, goodPayload());
-    await expect(tokens.verifyAccessToken(token)).resolves.toEqual({ parentId: PARENT_ID });
+    await expect(tokens.verifyAccessToken(token)).resolves.toEqual({
+      parentId: PARENT_ID,
+      sessionId: SESSION_ID,
+    });
   });
 
   it("rejects an expired token", async () => {
@@ -102,7 +110,7 @@ describe("TokensService: access tokens", () => {
   });
 
   it("rejects a tampered payload", async () => {
-    const [header, , signature] = (await tokens.signAccessToken(PARENT_ID)).split(".");
+    const [header, , signature] = (await tokens.signAccessToken(PARENT_ID, SESSION_ID)).split(".");
     const forged = `${header}.${b64({ ...goodPayload(), sub: "11111111-1111-1111-1111-111111111111" })}.${signature}`;
     await expect(tokens.verifyAccessToken(forged)).resolves.toBeNull();
   });
@@ -113,6 +121,8 @@ describe("TokensService: access tokens", () => {
     ["not an access token", { typ: "refresh" }],
     ["no type", { typ: undefined }],
     ["no subject", { sub: undefined }],
+    ["no session id", { sid: undefined }],
+    ["empty session id", { sid: "" }],
     ["empty subject", { sub: "" }],
     ["numeric subject", { sub: 12345 }],
   ])("rejects a token with %s", async (_name, override) => {

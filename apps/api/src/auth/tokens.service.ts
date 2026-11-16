@@ -7,6 +7,8 @@ import { JWT_AUDIENCE, JWT_ISSUER } from "./auth.constants";
 
 interface AccessClaims {
   sub: string;
+  /** The login session (refresh family) this token belongs to. */
+  sid: string;
   typ: "access";
 }
 
@@ -19,8 +21,8 @@ export class TokensService {
   constructor(private readonly jwt: JwtService) {}
 
   /** A signed access token for the parent (15 minutes, see JwtModule options in AuthModule). */
-  signAccessToken(parentId: string): Promise<string> {
-    const claims: AccessClaims = { sub: parentId, typ: "access" };
+  signAccessToken(parentId: string, sessionId: string): Promise<string> {
+    const claims: AccessClaims = { sub: parentId, sid: sessionId, typ: "access" };
     return this.jwt.signAsync(claims);
   }
 
@@ -29,17 +31,23 @@ export class TokensService {
    * signed with another key, wrong algorithm (including "none"), wrong issuer or audience, or not
    * an access token. Never throws.
    */
-  async verifyAccessToken(token: string): Promise<{ parentId: string } | null> {
+  async verifyAccessToken(token: string): Promise<{ parentId: string; sessionId: string } | null> {
     try {
       const claims = await this.jwt.verifyAsync<Partial<AccessClaims>>(token, {
         algorithms: ["HS256"],
         issuer: JWT_ISSUER,
         audience: JWT_AUDIENCE,
       });
-      if (claims.typ !== "access" || typeof claims.sub !== "string" || claims.sub === "") {
+      if (
+        claims.typ !== "access" ||
+        typeof claims.sub !== "string" ||
+        claims.sub === "" ||
+        typeof claims.sid !== "string" ||
+        claims.sid === ""
+      ) {
         return null;
       }
-      return { parentId: claims.sub };
+      return { parentId: claims.sub, sessionId: claims.sid };
     } catch {
       return null;
     }
