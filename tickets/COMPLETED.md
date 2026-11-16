@@ -330,3 +330,11 @@
 - **Real browser (headless Edge, my API + the running web server):** log in, empty prompt, add with errors then success, duplicate nickname message, second child, edit dialog with the picker, mobile width without sideways scrolling, wrong then right password on delete; screenshots checked (found the owl and panda eye details hidden behind the face; fixed); avatar colours live in tokens.css as the no-raw-colours test requires. Test account deleted, my API stopped.
 - **Not done / notes:** the child area behind "Start playing" is built in TKT-034+; no keyboard-only walkthrough beyond the axe and radio-group tests.
 - **Next:** TKT-034 (child mode entry, active-child context and parent gate).
+
+## TKT-034 — Child mode entry, active-child context and parent gate (2026-11-16)
+
+- **Implemented:** `/play/[childId]` with `ActiveChildProvider` (GET /children/:id; 404 shows the child-mode not-found page) and a "Hi, name!" home placeholder (page title "Child home"); `/grown-ups` gate: adult multiplication question (`lib/parent-gate.ts`), new question after a wrong answer, then `GateButton` (hold about 1.5 s by pointer or Space/Enter; a screen-reader activation works and is described) leading to `/settings` (where the calm-mode toggle is). SECURITY.md describes the gate and its limit. No new dependencies.
+- **Tests:** 12 new (challenge generation over 300 seeds, gate right/wrong/hold/early release/keyboard/screen reader/quick tap, active child greeting and 404, axe).
+- **Real browser (headless Edge, my API + the running web server):** child home greets the child with no account details; another parent's child id shows "Oops! Nothing here"; Grown-ups opens the gate; a wrong answer gives a new question; a short hold stays put; a full hold reaches /settings. Test accounts deleted, my API stopped.
+- **Not done / notes:** `/play` (no child) is still the old placeholder, the child picker is not in the ticket; the gate is a barrier against accidental exits, not security.
+- **Next:** TKT-035 (content API).

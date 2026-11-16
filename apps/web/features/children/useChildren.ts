@@ -7,7 +7,7 @@ import { z } from "zod";
 import { queryKeys } from "@/lib/query/query-keys";
 import { apiClient } from "@/services/apiClient";
 
-const childSchema = z.object({
+export const childSchema = z.object({
   id: z.string(),
   nickname: z.string(),
   ageGroup: z.enum(AGE_GROUPS),

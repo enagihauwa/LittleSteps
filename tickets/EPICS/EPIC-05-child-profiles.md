@@ -32,7 +32,7 @@ Standard DoD: see [../README.md](../README.md).
 
 **TICKET ID:** TKT-034
 **TICKET TITLE:** Child mode entry, active-child context and parent gate
-**EPIC:** 05 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-033, TKT-017, TKT-018
+**EPIC:** 05 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-033, TKT-017, TKT-018
 
 **DESCRIPTION / OBJECTIVE:** Safe hand-off from parent to child and back (ADR-003).
 **SCOPE:** `/play/[childId]` route group entry; `ActiveChildProvider` verifying the child via API (404 → redirect); child layout shows no account info; "grown-ups" icon → `ParentGate` (arithmetic challenge + press-and-hold `GateButton`, accessible alternative described) → parent area; calm-mode toggle reachable behind the gate; documented limitation in SECURITY.md.

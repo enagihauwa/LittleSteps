@@ -43,6 +43,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Parent settings page: name, break reminder, change password, calm mode, sign out, delete account with password, and a farewell page (TKT-031).
 - Child profile API: list, add, read, change and delete with strict parent ownership, a limit of 6 and unique nicknames (TKT-032).
 - Children page: profile cards, add/edit dialog with a keyboard-friendly avatar picker (10 original avatars), delete with password, first-child prompt, limit message; registration now leads here (TKT-033).
+- Child mode entry: /play/[childId] verified with the API (another parent's child shows not-found), active-child context, and the grown-ups gate (adult question plus press-and-hold) leading to settings (TKT-034).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

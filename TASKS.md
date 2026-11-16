@@ -2,7 +2,7 @@
 
 Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-14.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–033 DONE (Epics 01–04 complete); next: TKT-034.**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–034 DONE (Epics 01–04 complete); next: TKT-035.**
 
 | Milestone     | Epic                                   | Tickets      | Done   | Status   |
 | ------------- | -------------------------------------- | ------------ | ------ | -------- |
@@ -21,7 +21,7 @@ Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`
 | M8            | 13 Testing & Quality                   | 073–081 (9)  | 0      | Backlog  |
 | M9            | 14 Deployment                          | 082–088 (7)  | 0      | Backlog  |
 | M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11) | 0      | Proposed |
-|               | **Total**                              | **100**      | **33** |          |
+|               | **Total**                              | **100**      | **34** |          |
 
 ## Planning deliverables
 

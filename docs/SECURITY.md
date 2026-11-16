@@ -51,7 +51,7 @@ Parent-managed accounts · data minimisation · default-deny authorisation · no
 
 ## 5. Child-mode limitations (honest disclosure)
 
-Child mode runs inside the parent's authenticated browser session. The parent gate is a **UX barrier** against accidental exits, not a security boundary against a determined older child using the same device. Mitigations: sensitive actions (change password, delete child/account, export) always require re-entering the password; child routes expose no account data. Documented in the privacy notice.
+Child mode runs inside the parent's authenticated browser session. The parent gate is a **UX barrier** against accidental exits, not a security boundary against a determined older child using the same device. The gate (`/grown-ups`) asks an adult multiplication question (6�9 times 6�9, four choices, a new question after a wrong answer) and then needs a press-and-hold of about 1.5 seconds (pointer, or Space/Enter held); screen-reader users can activate the button normally, so the question is the barrier for them. Nothing about the gate is stored. Mitigations: sensitive actions (change password, delete child/account, export) always require re-entering the password; child routes expose no account data. Documented in the privacy notice.
 
 ## 6. Privacy and NDPA alignment (Nigeria Data Protection Act 2023)
 

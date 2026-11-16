@@ -2,7 +2,7 @@
  * Every in-app path in one place, so links cannot drift from the routes.
  * Some destinations are built by later tickets (the shells link to them early; until then the
  * friendly not-found page shows): register/login TKT-028/029, privacy TKT-069, children TKT-033,
- * settings TKT-064+, grown-ups gate TKT-034.
+ * settings TKT-064+.
  */
 export const ROUTES = {
   home: "/",
