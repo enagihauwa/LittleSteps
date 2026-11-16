@@ -61,6 +61,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-075
 
 **DESCRIPTION / OBJECTIVE:** Verify NFR-3.
+**NOTE (delight and adaptive learning, added 2026-11-16):** Include the new motion, animation and 3D screens: calm mode, keyboard control of 3D scenes, text alternatives, and the photosensitivity checklist (TKT-099).
 **SCOPE:** axe-playwright scan of every route/state; manual keyboard pass and screen-reader spot checks (NVDA on Windows if available); reduced-motion verification; contrast verification; fix findings; `docs/ACCESSIBILITY.md` with results and known gaps.
 **IMPLEMENTATION NOTES:** Record limits of automated checks honestly.
 **ACCEPTANCE CRITERIA:** Zero axe violations (serious/critical) across scanned routes; keyboard-only completion of core journeys; findings and remaining gaps documented.
@@ -87,6 +88,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-075
 
 **DESCRIPTION / OBJECTIVE:** Validate NFR-4.
+**NOTE (delight and adaptive learning, added 2026-11-16):** Performance checks must include the animation and 3D budgets; the detailed work is TKT-099.
 **SCOPE:** Lighthouse CI (mobile profile) for landing, child home, lesson; bundle size report per route; API read-endpoint timing under light load (autocannon/k6 locally); DB query review (`EXPLAIN` on dashboard queries); lazy-load heavy game code; report in `docs/PERFORMANCE.md`.
 **ACCEPTANCE CRITERIA:** Targets in NFR-4 met or deviations documented with follow-up tickets.
 **IMPLEMENTATION NOTES:** Measure, don't guess.

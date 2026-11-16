@@ -28,3 +28,16 @@ The three sample sound effects are **original to this project**: plain sine tone
 ## Illustrations
 
 None yet (PRD Q2). Record each file here when added.
+
+## Animation and 3D assets (policy, EPIC 15)
+
+Nothing in this category is bundled yet. Before any Lottie file, 3D model, texture or animation source is added:
+
+1. Prefer **original work** made for this project (the licence then is the project's own, like the generated audio clips). Record the tool and date.
+2. Otherwise use only sources whose licence allows bundling in a product and redistribution of the file (CC0, MIT, or a platform licence that has been read and judged to allow this use). **Check the platform's current licence text**: free animation sites differ, and some forbid use in products aimed at children or require attribution.
+3. Add a row here first: file, source URL, author, licence, date checked, where it is used. Attribution requirements are met in the product, not just here.
+4. Keep files small (size limit per file in the manifest tests), and review each for flashing (no more than 3 flashes a second) before it ships.
+
+| File       | Source | Author | Licence | Checked | Used for |
+| ---------- | ------ | ------ | ------- | ------- | -------- |
+| (none yet) |        |        |         |         |          |

@@ -2,19 +2,20 @@
 
 Effort scale: **S** ≤ 2 h · **M** ~half day · **L** ~1 day (one focused engineering session each). Totals are planning estimates, not commitments.
 
-| Milestone                            | Epics  | Tickets     | Goal / exit criteria                                                                                                          |
-| ------------------------------------ | ------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **M1 Product Foundation**            | 01, 02 | TKT-001–012 | Monorepo, tooling, local env, API skeleton with Swagger, DB schema + migrations, test harness all working; `pnpm test` green  |
-| **M2 Design System & UI Foundation** | 03     | TKT-013–021 | Web app scaffolded, tokens, child/parent components, layouts, audio service, API client, component gallery with a11y checks   |
-| **M3 Auth & Child Profiles**         | 04, 05 | TKT-022–034 | A parent can register, log in/out, reset password, manage child profiles, and enter child mode                                |
-| **M4 Learning Platform**             | 06, 07 | TKT-035–049 | Content API + seeded content for all 5 categories, child dashboard, lesson player, flashcard-style learning for each category |
-| **M5 Interactive Experiences**       | 08     | TKT-050–056 | Feedback system, multiple-choice, matching, memory, puzzles, sorting, content wiring; audio and animations integrated         |
-| **M6 Progress & Rewards**            | 09, 10 | TKT-057–063 | Attempts recorded server-side, lesson progress, stars, badges, celebrations, break reminder                                   |
-| **M7 Parent Dashboard**              | 11     | TKT-064–068 | Summary, report, history, practice suggestions                                                                                |
-| **M8 Testing & Security**            | 12, 13 | TKT-069–081 | Privacy pages/export, CSP, E2E journeys, isolation suite, a11y, responsive, perf, security + privacy reviews                  |
-| **M9 Deployment**                    | 14     | TKT-082–088 | Production environment live and verified; MVP sign-off                                                                        |
+| Milestone                                                              | Epics  | Tickets     | Goal / exit criteria                                                                                                                                                            |
+| ---------------------------------------------------------------------- | ------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **M1 Product Foundation**                                              | 01, 02 | TKT-001–012 | Monorepo, tooling, local env, API skeleton with Swagger, DB schema + migrations, test harness all working; `pnpm test` green                                                    |
+| **M2 Design System & UI Foundation**                                   | 03     | TKT-013–021 | Web app scaffolded, tokens, child/parent components, layouts, audio service, API client, component gallery with a11y checks                                                     |
+| **M3 Auth & Child Profiles**                                           | 04, 05 | TKT-022–034 | A parent can register, log in/out, reset password, manage child profiles, and enter child mode                                                                                  |
+| **M4 Learning Platform**                                               | 06, 07 | TKT-035–049 | Content API + seeded content for all 5 categories, child dashboard, lesson player, flashcard-style learning for each category                                                   |
+| **M5 Interactive Experiences**                                         | 08     | TKT-050–056 | Feedback system, multiple-choice, matching, memory, puzzles, sorting, content wiring; audio and animations integrated                                                           |
+| **M6 Progress & Rewards**                                              | 09, 10 | TKT-057–063 | Attempts recorded server-side, lesson progress, stars, badges, celebrations, break reminder                                                                                     |
+| **M7 Parent Dashboard**                                                | 11     | TKT-064–068 | Summary, report, history, practice suggestions                                                                                                                                  |
+| **M8 Testing & Security**                                              | 12, 13 | TKT-069–081 | Privacy pages/export, CSP, E2E journeys, isolation suite, a11y, responsive, perf, security + privacy reviews                                                                    |
+| **M9 Deployment**                                                      | 14     | TKT-082–088 | Production environment live and verified; MVP sign-off                                                                                                                          |
+| **EPIC 15 Delight and Adaptive Learning** (added 2026-11-16, proposed) | 15     | TKT-089–099 | Richer colour and motion (Lottie, Framer Motion, Three.js) and the adaptive learning engine; scheduled inside M4 to M8 where each ticket is needed, not as a separate milestone |
 
-Total: 89 tickets (9 S, 62 M, 18 L — about 89 focused sessions, roughly 400 engineering hours). Priorities: 52 P0, 31 P1, 6 P2 (P0 is high because most work is foundational or on the critical path to the MVP journeys).
+Total: 100 tickets (9 S, 69 M, 22 L — about 100 focused sessions, roughly 450 engineering hours). Priorities: 52 P0, 42 P1, 6 P2 (P0 is high because most work is foundational or on the critical path to the MVP journeys).
 
 ## Implementation order (critical path)
 
@@ -29,6 +30,8 @@ Total: 89 tickets (9 S, 62 M, 18 L — about 89 focused sessions, roughly 400 en
 036+024 → 057 → 058 → 059 → 060
 058 → 061 → 062 → 063
 058+062 → 064 → 065 → 066 → 067 → 068
+034 → 089; 041 → 090/091 → 092 → 042 (child dashboard uses the delight kit)
+043 → 093 (engine core, pure and testable early) ; 059 → 094 (needs owner approval) → 095 → 096 → 097 ; 068 → 098 ; 079 → 099
 (from M3 onward) 069–072 can run in parallel with feature work
 M8 test tickets 073–081 start once M7 is done, but 076 (isolation) grows with each endpoint ticket
 082–088 after M8

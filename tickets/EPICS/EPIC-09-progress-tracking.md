@@ -35,6 +35,7 @@ Standard DoD: see [../README.md](../README.md).
 **EPIC:** 09 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-058, TKT-043, TKT-051
 
 **DESCRIPTION / OBJECTIVE:** Real persistence from the UI.
+**NOTE (delight and adaptive learning, added 2026-11-16):** When the adaptive session plan exists (TKT-095), the lesson player is wrapped by the adaptive play session (TKT-097); keep this player usable on its own as the fallback.
 **SCOPE:** Player starts an attempt per activity and submits results on completion; completion screen shows server-confirmed stars; failures show a friendly retry (child) without losing local state; dashboard tiles refresh via query invalidation; stale/abandoned attempt handling.
 **IMPLEMENTATION NOTES:** Never show raw errors to the child; offer "Try again" or "Keep playing" paths.
 **ACCEPTANCE CRITERIA:** Completing an activity creates a DB attempt (verified in integration/e2e); stars shown match server; dashboard progress updates; network failure recoverable.

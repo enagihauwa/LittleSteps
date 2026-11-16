@@ -9,6 +9,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 **EPIC:** 08 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-043, TKT-018
 
 **DESCRIPTION / OBJECTIVE:** One shared feedback behaviour for all activities.
+**NOTE (delight and adaptive learning, added 2026-11-16):** Build the gentle feedback states on the delight kit (TKT-092: celebration levels and mascot reactions) instead of making new animations.
 **SCOPE:** `useActivityFeedback` hook + `FeedbackOverlay`: success (sparkle + cheer phrase + sound), wrong (soft wiggle + "Try again!"), hint after 2 misses (highlight correct option), reveal after 3 misses then continue; random positive phrases bank in content constants; audio + visual equivalents via `aria-live`.
 **IMPLEMENTATION NOTES:** Never shows red crosses, scores lost, or negative language (lint-style test scanning phrase bank for banned words).
 **ACCEPTANCE CRITERIA:** Behaviour as above; counts retries/hints; reduced-motion variant; phrases pass banned-word test.

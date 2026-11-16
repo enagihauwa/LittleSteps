@@ -30,6 +30,8 @@ Many toddlers lack access to engaging, age-appropriate digital learning. Parents
 - G4 Parent dashboard with summaries, history and gentle practice suggestions.
 - G5 Privacy- and safety-first: no ads, no tracking, no child accounts, no social features.
 - G6 Accessible: keyboard operable, reduced-motion, readable contrast, non-audio alternatives.
+- G7 Colourful and lively for children: rich colour, animation (Lottie, Framer Motion) and a few interactive 3D moments, always with a calm mode and never required to learn (EPIC 15).
+- G8 Varied, adaptive practice: a rule-based learning engine mixes new and returning items so children do not meet the same questions in the same order every time (EPIC 15).
 
 **Non-goals (MVP)**
 
@@ -39,6 +41,7 @@ Many toddlers lack access to engaging, age-appropriate digital learning. Parents
 - Teacher/classroom management, content-authoring CMS (content is seeded via the repo).
 - Multiple languages (architecture leaves room; English only in MVP).
 - Offline mode, AI-generated content, speech recognition.
+- Machine-learning or third-party "AI" personalisation. The adaptive learning engine (G8) is rule-based, runs in our own code and uses only the practice data we already keep.
 - Diagnostic or developmental assessment claims.
 
 ## 5. Scope by functional area
@@ -85,6 +88,9 @@ IDs are referenced by tickets and user stories.
 - FR-L4 Every instruction and label can be played as audio and also has a visible equivalent (caption/icon); audio is never the only channel.
 - FR-L5 Each category has a dedicated learning experience as defined in section 5.
 - FR-L6 Activities never present failure states: wrong answers produce a gentle retry; a correct answer is shown after repeated misses.
+- FR-L7 (EPIC 15) Practice is adaptive: a session mixes items due for review, a few new items and easy wins; the same item or activity type is not repeated back to back; questions come from pools of variants and option order is shuffled. Parents can switch adaptation off and start a child's learning history afresh.
+- FR-L8 (EPIC 15) Adaptation never shows scores, rankings, streaks or timers to the child, never claims to assess development, and stores only counts and times of practice per skill.
+- FR-M1 (EPIC 15) Motion and animation: celebrations, mascot reactions, animated backgrounds and a few interactive 3D scenes; each has a calm-mode form (still or fade), none flashes more than 3 times a second, and none is required to complete an activity.
 
 ### Games
 
@@ -121,18 +127,19 @@ IDs are referenced by tickets and user stories.
 
 ## 7. Non-functional requirements
 
-| ID     | Category                       | Requirement                                                                                                                                                                             |
-| ------ | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NFR-1  | Security                       | Argon2id password hashing; strict per-parent authorisation; rate limiting on auth and sensitive endpoints; secrets only via environment; OWASP ASVS L1 as the baseline                  |
-| NFR-2  | Privacy                        | Data minimisation; nickname only; no IP/device fingerprint stored with child data; NDPA 2023 alignment; account deletion erases all data                                                |
-| NFR-3  | Accessibility                  | WCAG 2.2 AA for parent area; child area meets AA contrast, 48 px+ (target 64 px+) touch targets, keyboard operable, `prefers-reduced-motion` respected, audio alternatives              |
-| NFR-4  | Performance                    | Child screens: LCP ≤ 2.5 s on mid-range mobile over 4G; interaction response ≤ 100 ms; API p95 ≤ 300 ms for reads under expected load; JS budget per child route ≤ 200 KB gzip (target) |
-| NFR-5  | Reliability                    | API health endpoint; graceful error states; DB migrations are forward-only and tested; nightly backups in production                                                                    |
-| NFR-6  | Compatibility                  | Latest two versions of Chrome, Safari (iOS/iPadOS), Edge, Firefox; viewport 360 px to 1440 px; touch and mouse and keyboard                                                             |
-| NFR-7  | Maintainability                | TypeScript strict; ESLint/Prettier; modular NestJS; ≥ 80 % backend service coverage target, critical flows covered by tests                                                             |
-| NFR-8  | Observability                  | Structured logs without PII; request IDs; error tracking in production                                                                                                                  |
-| NFR-9  | Scalability                    | Stateless API; content and progress schema supports new categories, activity types and locales without redesign                                                                         |
-| NFR-10 | Internationalisation readiness | UI strings and content labels keyed so a second locale can be added later                                                                                                               |
+| ID     | Category                       | Requirement                                                                                                                                                                                                                                                                                                                                                                        |
+| ------ | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NFR-1  | Security                       | Argon2id password hashing; strict per-parent authorisation; rate limiting on auth and sensitive endpoints; secrets only via environment; OWASP ASVS L1 as the baseline                                                                                                                                                                                                             |
+| NFR-2  | Privacy                        | Data minimisation; nickname only; no IP/device fingerprint stored with child data; NDPA 2023 alignment; account deletion erases all data                                                                                                                                                                                                                                           |
+| NFR-3  | Accessibility                  | WCAG 2.2 AA for parent area; child area meets AA contrast, 48 px+ (target 64 px+) touch targets, keyboard operable, `prefers-reduced-motion` respected, audio alternatives                                                                                                                                                                                                         |
+| NFR-4  | Performance                    | Child screens: LCP ≤ 2.5 s on mid-range mobile over 4G; interaction response ≤ 100 ms; API p95 ≤ 300 ms for reads under expected load; JS budget per child route ≤ 200 KB gzip (target)                                                                                                                                                                                            |
+| NFR-5  | Reliability                    | API health endpoint; graceful error states; DB migrations are forward-only and tested; nightly backups in production                                                                                                                                                                                                                                                               |
+| NFR-6  | Compatibility                  | Latest two versions of Chrome, Safari (iOS/iPadOS), Edge, Firefox; viewport 360 px to 1440 px; touch and mouse and keyboard                                                                                                                                                                                                                                                        |
+| NFR-7  | Maintainability                | TypeScript strict; ESLint/Prettier; modular NestJS; ≥ 80 % backend service coverage target, critical flows covered by tests                                                                                                                                                                                                                                                        |
+| NFR-8  | Observability                  | Structured logs without PII; request IDs; error tracking in production                                                                                                                                                                                                                                                                                                             |
+| NFR-9  | Scalability                    | Stateless API; content and progress schema supports new categories, activity types and locales without redesign                                                                                                                                                                                                                                                                    |
+| NFR-10 | Internationalisation readiness | UI strings and content labels keyed so a second locale can be added later                                                                                                                                                                                                                                                                                                          |
+| NFR-11 | Motion, animation and 3D       | Heavy libraries (3D, animation players) load only on screens that use them; budgets for initial and lazy JavaScript, frame time and memory are written down and checked after the build (TKT-099); every animated or 3D element has a still or 2D fallback; WCAG 2.3.1 (no flashing more than 3 times a second); calm mode and `prefers-reduced-motion` remove movement everywhere |
 
 ## 8. Success measures (MVP exit)
 
@@ -145,18 +152,21 @@ Product analytics are intentionally excluded in the child experience. Measures a
 
 ## 9. Assumptions, risks and open questions
 
-| #   | Item                                                                                                            | Proposed handling                                                                                                                              |
-| --- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1  | **Audio source.** Letter/number pronunciation can use the browser Web Speech API; animal sounds need recordings | MVP: speech synthesis for words, CC0/licensed clips for animal sounds in `apps/web/public/audio`; user to confirm acceptable licensing sources |
-| Q2  | **Illustrations.** Need friendly characters and object art                                                      | MVP: original SVG illustrations created in-repo plus emoji fallbacks; user may supply art later                                                |
-| Q3  | **Email delivery for password reset**                                                                           | Dev: Mailpit. Prod: a transactional email provider with a free tier — **needs approval** before adoption                                       |
-| Q4  | **Hosting**                                                                                                     | Proposed: Vercel (web), Render or Fly.io (API), Neon or managed Postgres (DB). Confirm region and budget in EPIC 14                            |
-| Q5  | **Legal review** of NDPA obligations (controller registration, DPIA, consent wording)                           | Planning docs are engineering guidance, not legal advice; request legal review before public launch                                            |
-| Q6  | **Parent gate mechanism**                                                                                       | Proposed: arithmetic challenge plus press-and-hold; password re-entry for sensitive actions. Confirm                                           |
-| Q7  | **Product name**                                                                                                | "LittleSteps" is a working name; trademark check outstanding                                                                                   |
-| R1  | Toddler usability can't be fully validated without real children                                                | Keep design simple; plan informal parent/child testing before launch                                                                           |
-| R2  | Content volume (A–Z, 1–20, etc.) is substantial                                                                 | Content is data-driven and seeded incrementally per ticket                                                                                     |
-| R3  | Drag-and-drop accessibility                                                                                     | Provide tap-to-select and keyboard alternatives (TKT-052)                                                                                      |
+| #   | Item                                                                                                            | Proposed handling                                                                                                                                        |
+| --- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1  | **Audio source.** Letter/number pronunciation can use the browser Web Speech API; animal sounds need recordings | MVP: speech synthesis for words, CC0/licensed clips for animal sounds in `apps/web/public/audio`; user to confirm acceptable licensing sources           |
+| Q2  | **Illustrations.** Need friendly characters and object art                                                      | MVP: original SVG illustrations created in-repo plus emoji fallbacks; user may supply art later                                                          |
+| Q3  | **Email delivery for password reset**                                                                           | Dev: Mailpit. Prod: a transactional email provider with a free tier — **needs approval** before adoption                                                 |
+| Q4  | **Hosting**                                                                                                     | Proposed: Vercel (web), Render or Fly.io (API), Neon or managed Postgres (DB). Confirm region and budget in EPIC 14                                      |
+| Q5  | **Legal review** of NDPA obligations (controller registration, DPIA, consent wording)                           | Planning docs are engineering guidance, not legal advice; request legal review before public launch                                                      |
+| Q6  | **Parent gate mechanism**                                                                                       | Proposed: arithmetic challenge plus press-and-hold; password re-entry for sensitive actions. Confirm                                                     |
+| Q7  | **Product name**                                                                                                | "LittleSteps" is a working name; trademark check outstanding                                                                                             |
+| Q8  | **Animation and 3D assets.** Lottie files and any 3D models need a source and a licence that allows bundling    | Prefer original in-house work and CC0 or permissive sources; record each file in docs/ASSET_LICENSES.md; owner to supply or approve any commissioned art |
+| Q9  | **Target devices for 3D and animation.** Toddlers often use older, low-end tablets                              | Budgets and fallbacks in EPIC 15; owner to name the oldest device that should still run the child screens well, and to try the build on it               |
+| Q10 | **Adaptive learning data.** The engine stores per-skill practice counts and times for each child                | Same sensitivity as progress data (consent, export, deletion); parent switch and reset (TKT-098); owner approval required before TKT-094                 |
+| R1  | Toddler usability can't be fully validated without real children                                                | Keep design simple; plan informal parent/child testing before launch                                                                                     |
+| R2  | Content volume (A–Z, 1–20, etc.) is substantial                                                                 | Content is data-driven and seeded incrementally per ticket                                                                                               |
+| R3  | Drag-and-drop accessibility                                                                                     | Provide tap-to-select and keyboard alternatives (TKT-052)                                                                                                |
 
 ## 9a. Content inventory (MVP seed)
 

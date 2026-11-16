@@ -310,3 +310,38 @@ Audio supports a child who cannot read yet; it never replaces text. **Every soun
 7. Update this document (component table) and the changelog.
 
 **Verified in a real browser** (axe-core 4.14.0 injected into headless Edge, including real colour contrast): no violations on any page at 360 and 1280 px, or in the interactive states (form errors, dialog, sound off, calm mode, phone menu, account menu). Items axe marked "needs review" were examined and are listed in `tickets/COMPLETED.md`.
+
+## 17. Child motion and colour direction (planned, TKT-089; used by EPIC 15)
+
+The child area should be bright, lively and varied. This section is the direction; TKT-089 turns it into tokens, tests and gallery samples, and every later animation ticket follows it.
+
+**Colour**
+
+- A richer child palette: more saturated category colours, a rainbow accent set, sticker colours and soft decorative gradients for backgrounds. All of it comes from tokens (no raw colours in components) and is added to the contrast tests.
+- Gradients and patterns are decoration only: **text always sits on a solid, contrast-checked surface** (AA, 4.5:1), and meaning never depends on colour alone.
+- The parent area stays calm and unchanged.
+
+**Motion language** (consistent everywhere)
+
+- Idle life: gentle bobbing, blinking, drifting clouds; small and slow.
+- Feedback: squash and stretch on press, bounce on success, a soft wiggle (never a buzzer) when an answer needs another try.
+- Celebration in three levels: 1 a small sparkle (correct answer), 2 a burst (activity finished), 3 a full celebration (badge earned).
+- Transitions: slide and fade between activities, parallax drift on category backgrounds.
+- Timing: feedback 150 to 400 ms, celebrations at most 2 s; motion never blocks interaction.
+
+**Which tool for what**
+
+| Tool          | Use it for                                                                            | Do not use it for                                                                 |
+| ------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Framer Motion | Interface motion: presses, transitions, layout, simple celebrations                   | Complex character animation                                                       |
+| Lottie        | Designed vector animation: mascot moments, confetti, sparkles, ambient scenery        | Anything that must be interactive in 3D                                           |
+| Three.js      | A few interactive 3D accents: a collectible star or badge to spin, a shape to explore | Anything required to finish an activity; whole-screen scenes on low-power devices |
+
+**Guardrails**
+
+1. `MotionLevel` (full, calm, off) decides what plays. Calm mode and `prefers-reduced-motion` give a still frame or a fade, never nothing at all for meaning (the caption and the text stay).
+2. No flashing more than 3 times a second, no large high-contrast flicker, no looping motion that cannot be paused beyond 5 seconds. Each animation gets a written photosensitivity review.
+3. Wrong answers get encouragement, never a sad animation or a harsh sound (ADR-010).
+4. Heavy motion code loads lazily, only where used, with a still or 2D fallback (ARCHITECTURE, Motion, animation and 3D).
+5. Every animation or model file has a source and licence in docs/ASSET_LICENSES.md.
+6. Everything is checked at 360 px and tablet width, in calm mode, with the keyboard, and with axe.

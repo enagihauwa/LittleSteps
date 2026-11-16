@@ -97,11 +97,12 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 
 **TICKET ID:** TKT-042
 **TICKET TITLE:** Child dashboard (home) UI
-**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-035, TKT-034, TKT-015, TKT-019
+**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-035, TKT-034, TKT-015, TKT-019, TKT-092
 
 **DESCRIPTION / OBJECTIVE:** The child's home screen.
 **NOTE (from TKT-017):** TKT-017 added a placeholder `/play` page (app/(child)/play/page.tsx); replace it.
 **NOTE (from TKT-019):** mount `SoundToggle` in the child UI and use `AudioButton` for spoken labels; ask the user to check the audio buttons on a real iPhone/iPad (not verified in TKT-019).
+**NOTE (delight and adaptive learning, added 2026-11-16):** Use the delight kit (TKT-092): animated category backgrounds, a reactive idle mascot and lively tile transitions, all with calm-mode forms. Child dashboard depends on TKT-092.
 **SCOPE:** `/play/[childId]` home: welcome with nickname/avatar and spoken greeting button, category tiles (icon, colour, progress stars), category screen listing lesson tiles with status/stars, rewards shelf preview (data from TKT-062 when available; hidden until then), loading/empty/error states in a child-friendly style, calm entrance animations.
 **IMPLEMENTATION NOTES:** Minimal text; large tiles; works portrait/landscape.
 **ACCEPTANCE CRITERIA:** Dashboard lists real API content; navigation tile → category → lesson works by touch, mouse and keyboard; progress indicators reflect API data; no external links.

@@ -32,9 +32,10 @@ Standard DoD: see [../README.md](../README.md). Constraints: no streaks, no loss
 
 **TICKET ID:** TKT-063
 **TICKET TITLE:** Celebration animations and rewards shelf UI
-**EPIC:** 10 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-062, TKT-059, TKT-015
+**EPIC:** 10 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-062, TKT-059, TKT-015, TKT-092
 
 **DESCRIPTION / OBJECTIVE:** Make rewards joyful and calm.
+**NOTE (delight and adaptive learning, added 2026-11-16):** Celebrations and the rewards shelf reuse the delight kit (TKT-092): celebration level 3, Lottie sparkles and an optional 3D collectible badge (TKT-091). Rewards shelf depends on TKT-092.
 **SCOPE:** `CelebrationOverlay` (stars burst on completion, badge reveal modal with badge art and spoken congratulation); rewards shelf page `/play/[childId]/rewards` and home preview; original badge SVG art (~10 badges); reduced-motion version (static glow); star counter animation.
 **IMPLEMENTATION NOTES:** Celebrations ≤ 2 s, dismissable by tap, no flashing > 3 Hz.
 **ACCEPTANCE CRITERIA:** Finishing an activity shows stars; newly earned badge shows once with art; shelf lists earned and locked badges; reduced-motion respected.

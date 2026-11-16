@@ -65,3 +65,10 @@ Dependency audit and secret scanning in CI; Dependabot or equivalent; code revie
 ## 9. Incident response (outline)
 
 Detect → contain (revoke sessions, rotate secrets) → assess scope → notify affected parents and regulator as required → remediate → post-incident review. Full runbook in TKT-088.
+
+## Adaptive learning data and animation (planned, EPIC 15)
+
+- **New child data (needs owner approval before TKT-094).** Per child and per skill: a confidence level, an exposure count, last practised, next due and a few recent question variant ids. No free text, no device data, no timings finer than needed, no comparison between children. It is learning data of the same sensitivity as progress: covered by consent, included in export, deleted with the child, readable by the owning parent only (404 across parents).
+- **Purpose limitation.** Used only to plan the child's next practice. Not analytics, not profiling, not shared, no third-party or machine-learning service, no claim of assessment or diagnosis.
+- **Parent control.** A per-child switch to turn adaptation off and a "start fresh" reset (TKT-098), with a plain-language explanation in the privacy notice.
+- **Animation and 3D.** The strict CSP must stay strict (no `unsafe-eval`); nothing is read from or fingerprinted through the canvas or WebGL; animation and model files are same-origin and allow-listed like other media; no third-party animation CDNs.
