@@ -85,6 +85,31 @@ describe("OpenAPI documentation", () => {
       });
     });
 
+    it("documents login, refresh and logout, and the cookie contract", async () => {
+      app = await createApp(TEST_ENV);
+      const doc = (await request(app.getHttpServer()).get("/api/docs-json").expect(200)).body;
+
+      const login = doc.paths["/api/v1/auth/login"].post;
+      for (const status of ["200", "400", "401", "403", "429"])
+        expect(login.responses[status]).toBeDefined();
+      expect(login.responses["401"].description).toMatch(/INVALID_CREDENTIALS/);
+
+      const refresh = doc.paths["/api/v1/auth/refresh"].post;
+      expect(refresh.responses["204"]).toBeDefined();
+      expect(refresh.responses["401"]).toBeDefined();
+      expect(refresh.description).toMatch(/already used|reuse|stolen/i);
+
+      const logout = doc.paths["/api/v1/auth/logout"].post;
+      expect(logout.responses["204"]).toBeDefined();
+
+      // Nothing in the login response schema is a token or a hash.
+      const parent = doc.components.schemas.ParentDto;
+      expect(JSON.stringify(parent)).not.toMatch(/token|hash|password/i);
+      expect(doc.components.schemas.LoginDto.properties.password).toMatchObject({
+        format: "password",
+      });
+    });
+
     it("passes strict OpenAPI schema validation (checked on every API change)", async () => {
       app = await createApp(TEST_ENV);
       const { body } = await request(app.getHttpServer()).get("/api/docs-json").expect(200);

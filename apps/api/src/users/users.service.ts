@@ -20,6 +20,11 @@ const PARENT_PUBLIC_FIELDS = {
   createdAt: true,
 } as const;
 
+/** A parent plus the stored password hash. Only login uses this; it never leaves the server. */
+export interface ParentWithHash extends ParentDto {
+  passwordHash: string;
+}
+
 @Injectable()
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
@@ -45,5 +50,18 @@ export class UsersService {
       }
       throw error;
     }
+  }
+
+  /** For login only: the parent with the stored hash, or null. `email` must already be normalised. */
+  findForLogin(email: string): Promise<ParentWithHash | null> {
+    return this.prisma.parent.findUnique({
+      where: { email },
+      select: { ...PARENT_PUBLIC_FIELDS, passwordHash: true },
+    });
+  }
+
+  /** Replaces the stored hash (used to upgrade an old hash to today's settings after a login). */
+  async updatePasswordHash(parentId: string, passwordHash: string): Promise<void> {
+    await this.prisma.parent.update({ where: { id: parentId }, data: { passwordHash } });
   }
 }

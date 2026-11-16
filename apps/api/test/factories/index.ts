@@ -1,3 +1,5 @@
+import * as argon2 from "argon2";
+
 import type { Prisma, PrismaClient } from "../../src/generated/prisma/client";
 
 /**
@@ -5,9 +7,24 @@ import type { Prisma, PrismaClient } from "../../src/generated/prisma/client";
  * accepts overrides. Related rows the caller does not pass (for example a child's parent) are
  * created automatically, so a test only spells out what it cares about.
  *
- * Passwords: the API's password hasher arrives with TKT-022; until then `passwordHash` is a
- * fixed placeholder. Auth tests will extend `parent()` to hash a known password.
+ * Passwords: every factory parent has the same known password, `TEST_PASSWORD`, so a test can
+ * log in as them (`createTestApp().loginAs(parent)`). The hash uses deliberately cheap Argon2id
+ * settings and is computed once: TEST-ONLY, so hundreds of parents do not slow the suite down.
+ * (A login with it upgrades the stored hash to the real settings, which tests may rely on.)
  */
+export const TEST_PASSWORD = "test-only-correct-horse-battery";
+
+let cheapHash: Promise<string> | undefined;
+function testPasswordHash(): Promise<string> {
+  cheapHash ??= argon2.hash(TEST_PASSWORD, {
+    type: argon2.argon2id,
+    memoryCost: 8,
+    timeCost: 1,
+    parallelism: 1,
+  });
+  return cheapHash;
+}
+
 let counter = 0;
 const next = (): number => ++counter;
 
@@ -26,7 +43,7 @@ export function createFactories(prisma: PrismaClient) {
       return prisma.parent.create({
         data: {
           email: `parent-${n}@example.test`,
-          passwordHash: "test-only-placeholder-hash",
+          passwordHash: await testPasswordHash(),
           displayName: `Parent ${n}`,
           ...overrides,
         },

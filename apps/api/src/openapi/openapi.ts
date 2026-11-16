@@ -2,10 +2,12 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from "@nestjs/swagger";
 import helmet from "helmet";
 
+import { ACCESS_COOKIE } from "../auth/auth.constants";
+
 export const DOCS_PATH = "api/docs";
 
-/** Cookie names are the contract with the web app (docs/ARCHITECTURE.md §5). */
-export const ACCESS_COOKIE = "ls_at";
+/** Cookie names are the contract with the web app (docs/ARCHITECTURE.md section 5). */
+export { ACCESS_COOKIE };
 
 /**
  * One tag per API module, used with `@ApiTags(API_TAGS.X)` on controllers.

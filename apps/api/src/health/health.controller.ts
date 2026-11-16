@@ -3,6 +3,7 @@ import { ApiOkResponse, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagg
 import { SkipThrottle } from "@nestjs/throttler";
 import type { Response } from "express";
 
+import { Public } from "../auth/public.decorator";
 import { API_TAGS } from "../openapi/openapi";
 import { LivenessDto, ReadinessDto } from "./health.dto";
 import { ReadinessService } from "./readiness.service";
@@ -11,6 +12,7 @@ import { ReadinessService } from "./readiness.service";
  * Liveness and readiness probes for uptime monitors and the hosting platform.
  * They must stay unauthenticated; the auth guard (TKT-024) marks them @Public().
  */
+@Public()
 @ApiTags(API_TAGS.HEALTH)
 @SkipThrottle()
 @Controller("health")

@@ -27,7 +27,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 20    | TKT-020 | Typed API client + TanStack Query                  | 03   | P0  | M      | 013, 006                | DONE    |
 | 21    | TKT-021 | Dev component gallery + a11y checks                | 03   | P2  | M      | 015, 016, 019           | DONE    |
 | 22    | TKT-022 | Parent registration endpoint                       | 04   | P0  | M      | 008, 010, 012           | DONE    |
-| 23    | TKT-023 | Login, logout, refresh sessions                    | 04   | P0  | L      | 022                     | BACKLOG |
+| 23    | TKT-023 | Login, logout, refresh sessions                    | 04   | P0  | L      | 022                     | DONE    |
 | 24    | TKT-024 | AuthGuard, CurrentParent, throttling               | 04   | P0  | M      | 023                     | BACKLOG |
 | 25    | TKT-027 | Consent records and policy versioning              | 04   | P1  | S      | 022                     | BACKLOG |
 | 26    | TKT-025 | Parent profile endpoints                           | 04   | P1  | M      | 024                     | BACKLOG |

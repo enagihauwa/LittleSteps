@@ -97,6 +97,7 @@ Deviation from the brief's sample: `e2e/` is a top-level workspace for Playwrigh
 - Access token: JWT, 15 min, httpOnly `Secure` `SameSite=Lax` cookie `ls_at`.
 - Refresh token: opaque random 256-bit value, stored **hashed** in `RefreshSession`, 30-day sliding expiry, rotated on every use with reuse detection (token family revoked on reuse), cookie `ls_rt` scoped to `/api/v1/auth`.
 - CSRF: SameSite=Lax cookies + required `X-Requested-With`-style custom header (`X-LS-Client: web`) on state-changing requests + strict CORS (same-origin proxy in production).
+- **Implemented (TKT-023):** see "Sessions and cookies" in docs/API_DOCUMENTATION.md. Global guards run in this order: rate limit, then the client header, then login; routes are protected unless marked `@Public()`. `ls_at` has path `/` (so the web app's route protection can see that a session exists); `ls_rt` is scoped to `/api/v1/auth`.
 - Re-authentication for sensitive actions: endpoint requires `currentPassword` in the body (no long-lived "elevated" state).
 - Password reset: random token hashed at rest, 30-minute expiry, single use, revokes all sessions.
 

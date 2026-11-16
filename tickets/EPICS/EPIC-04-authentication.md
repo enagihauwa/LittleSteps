@@ -19,7 +19,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **TICKET ID:** TKT-023
 **TICKET TITLE:** Login, logout and refresh with cookie sessions
-**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-022
+**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-022
 
 **DESCRIPTION / OBJECTIVE:** Session lifecycle per ARCHITECTURE §5.
 **NOTE (from TKT-020):** the web API client already calls `POST /api/v1/auth/refresh` (cookies only, header `X-LS-Client: web`) once on a 401 and treats any non-2xx as failure; match that contract.
@@ -36,6 +36,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-023
 
 **DESCRIPTION / OBJECTIVE:** Default-deny authentication and rate limits.
+**NOTE (from TKT-023):** the global `JwtAuthGuard`, `@Public()`, the `CurrentParent` decorator and the `ClientHeaderGuard` already exist (built in TKT-023 with tests). This ticket's remaining work is the stricter throttling (per route and per account) and a review of those pieces.
 **SCOPE:** Global guard with `@Public()` opt-out; `@CurrentParent()` decorator; per-route throttle overrides (login/register/reset 5–10 per minute per IP, plus per-email failed-login backoff); health and public routes explicitly marked; guard-coverage test that fails if any new route lacks a decision.
 **IMPLEMENTATION NOTES:** A test enumerates registered routes and asserts each is either `@Public()` or protected.
 **ACCEPTANCE CRITERIA:** Unauthenticated access to protected routes returns 401; throttled requests return 429 with `Retry-After`; route-coverage test passes.

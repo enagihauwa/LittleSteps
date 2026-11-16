@@ -109,9 +109,17 @@ describe("POST /api/v1/auth/register (real PostgreSQL)", () => {
       ).toBe(201);
     });
 
-    it("does not sign the parent in (no cookies are set)", async () => {
+    it("signs the parent in: httpOnly session cookies are set, and no token is in the body", async () => {
       const res = await register(body());
-      expect(res.headers["set-cookie"]).toBeUndefined();
+      const cookies = (res.headers["set-cookie"] as unknown as string[])
+        .map((c) => c.split("=")[0])
+        .sort();
+      expect(cookies).toEqual(["ls_at", "ls_rt"]);
+      for (const cookie of res.headers["set-cookie"] as unknown as string[]) {
+        expect(cookie).toMatch(/HttpOnly/i);
+        expect(cookie).toMatch(/SameSite=Lax/i);
+      }
+      expect(JSON.stringify(res.body)).not.toMatch(/token/i);
     });
   });
 
@@ -128,6 +136,7 @@ describe("POST /api/v1/auth/register (real PostgreSQL)", () => {
         message: "We could not create an account with those details",
       });
       expect(JSON.stringify(res.body)).not.toContain("ada@example.com");
+      expect(res.headers["set-cookie"]).toBeUndefined(); // no session for a duplicate
       expect(await parentCount()).toBe(1);
     });
 

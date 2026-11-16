@@ -6,6 +6,7 @@ import request from "supertest";
 import { AppModule } from "../../src/app.module";
 import { configureApp } from "../../src/app.setup";
 import { PrismaService } from "../../src/prisma/prisma.service";
+import { TEST_PASSWORD } from "../factories";
 import { workerDatabaseUrl } from "./test-database";
 import { TEST_ENV } from "./test-env";
 
@@ -24,6 +25,14 @@ export interface TestApp {
   request: () => ReturnType<typeof request>;
   /** A supertest agent that keeps cookies between calls and sends the required client header. */
   agent: () => ReturnType<typeof request.agent>;
+  /**
+   * An agent already logged in as this parent (it holds the session cookies). Factory parents
+   * all use `TEST_PASSWORD`; pass `password` for a parent created another way.
+   */
+  loginAs: (
+    parent: { email: string },
+    password?: string,
+  ) => Promise<ReturnType<typeof request.agent>>;
   close: () => Promise<void>;
 }
 
@@ -50,6 +59,14 @@ export async function createTestApp(options: TestAppOptions = {}): Promise<TestA
       prisma: app.get(PrismaService),
       request: () => request(app.getHttpServer()),
       agent: () => request.agent(app.getHttpServer()).set("X-LS-Client", "web"),
+      loginAs: async (parent, password = TEST_PASSWORD) => {
+        const agent = request.agent(app.getHttpServer()).set("X-LS-Client", "web");
+        const res = await agent.post("/api/v1/auth/login").send({ email: parent.email, password });
+        if (res.status !== 200) {
+          throw new Error(`loginAs failed for ${parent.email}: HTTP ${res.status}`);
+        }
+        return agent;
+      },
       close: async () => {
         await app.close();
         process.env = originalEnv;

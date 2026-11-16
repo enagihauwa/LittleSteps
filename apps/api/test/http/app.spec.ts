@@ -7,6 +7,7 @@ import request from "supertest";
 
 import { AppModule } from "../../src/app.module";
 import { configureApp } from "../../src/app.setup";
+import { Public } from "../../src/auth/public.decorator";
 import { ReadinessService } from "../../src/health/readiness.service";
 import { PrismaService } from "../../src/prisma/prisma.service";
 import { fakePrisma } from "../helpers/fake-prisma";
@@ -19,6 +20,7 @@ class EchoDto {
 }
 
 /** Test-only routes exercising the global pipe, filter and rate limiter. */
+@Public()
 @Controller("test")
 class TestController {
   @Post("echo")
@@ -155,6 +157,7 @@ describe("API common infrastructure", () => {
       app = await createApp();
       const res = await request(app.getHttpServer())
         .post("/api/v1/test/echo")
+        .set("X-LS-Client", "web")
         .send({ name: "Ada" })
         .expect(201);
       expect(res.body).toEqual({ name: "Ada" });
@@ -164,6 +167,7 @@ describe("API common infrastructure", () => {
       app = await createApp();
       const res = await request(app.getHttpServer())
         .post("/api/v1/test/echo")
+        .set("X-LS-Client", "web")
         .send({ name: "way-too-long-name" })
         .expect(400);
 
@@ -177,6 +181,7 @@ describe("API common infrastructure", () => {
       app = await createApp();
       const res = await request(app.getHttpServer())
         .post("/api/v1/test/echo")
+        .set("X-LS-Client", "web")
         .send({ name: "Ada", isAdmin: true })
         .expect(400);
       expect(res.body.details[0].field).toBe("isAdmin");
@@ -184,14 +189,23 @@ describe("API common infrastructure", () => {
 
     it("rejects wrong types and missing bodies", async () => {
       app = await createApp();
-      await request(app.getHttpServer()).post("/api/v1/test/echo").send({ name: 42 }).expect(400);
-      await request(app.getHttpServer()).post("/api/v1/test/echo").send({}).expect(400);
+      await request(app.getHttpServer())
+        .post("/api/v1/test/echo")
+        .set("X-LS-Client", "web")
+        .send({ name: 42 })
+        .expect(400);
+      await request(app.getHttpServer())
+        .post("/api/v1/test/echo")
+        .set("X-LS-Client", "web")
+        .send({})
+        .expect(400);
     });
 
     it("rejects malformed JSON with a 400 in the uniform format", async () => {
       app = await createApp();
       const res = await request(app.getHttpServer())
         .post("/api/v1/test/echo")
+        .set("X-LS-Client", "web")
         .set("Content-Type", "application/json")
         .send('{"name": ')
         .expect(400);
@@ -202,6 +216,7 @@ describe("API common infrastructure", () => {
       app = await createApp();
       const res = await request(app.getHttpServer())
         .post("/api/v1/test/echo")
+        .set("X-LS-Client", "web")
         .send({ name: "x".repeat(200_000) })
         .expect(413);
       expect(res.body).toMatchObject({ statusCode: 413 });
