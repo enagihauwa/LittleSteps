@@ -185,3 +185,10 @@ A limit is checked before anything else about the request (before the password i
 - **Ownership.** Every route loads the child with `ChildrenService.findOwned(parentId, childId)`; a child of another parent, a missing id and a malformed id are all the same `404`. Other modules must load a child this way.
 - **Limits.** At most 6 children per parent (`409 CONFLICT`, checked under a lock on the parent row so simultaneous requests cannot exceed it). A nickname must be unique among one parent's children (`409 CONFLICT`); two parents may use the same one.
 - **Delete.** `DELETE /children/:childId` with `{ password }`; ownership is checked first (404), then the password (`403 INVALID_CREDENTIALS`, shares the login attempt limit). The database cascades to progress, attempts and rewards.
+
+### Content read API (implemented, TKT-035)
+
+- **`GET /children/:childId/categories`** returns published categories in order with `lessonCount` (published lessons suited to the child's age group) and `completedCount` (those the child has completed). **`GET /children/:childId/categories/:slug/lessons`** returns that category's published, age-suited lessons in order with `status` (`NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`) and `bestStars`. Both are `404` for a child that is not yours and for an unknown or unpublished category.
+- **Age rule.** A lesson is shown when its `minAgeGroup` is the child's age group or younger (`isAgeAppropriate` in `@littlesteps/shared`).
+- **`GET /lessons/:lessonId`** returns one published lesson (in a published category) with its published activities (`id`, `type`, `title`) in order. It has no child, so no age filter or progress; unpublished or malformed ids are `404`. Full activity content is TKT-036.
+- **Caching.** The child routes send `Cache-Control: private, no-cache` (they include progress); the lesson route sends `private, max-age=300` (content only).

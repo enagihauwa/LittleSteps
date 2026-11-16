@@ -6,7 +6,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 
 **TICKET ID:** TKT-035
 **TICKET TITLE:** Content read API (categories and lessons)
-**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-032, TKT-011
+**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-032, TKT-011
 
 **DESCRIPTION / OBJECTIVE:** Serve published categories and lessons filtered for a child with progress overlay.
 **SCOPE:** `categories` and `lessons` modules; `GET /children/:childId/categories`, `/categories/:slug/lessons`, `GET /lessons/:lessonId`; filter `isPublished` and `minAgeGroup ≤ child.ageGroup`; response includes lesson status/best stars and category completion counts (progress rows may be empty until TKT-057); caching headers for content shape (private).

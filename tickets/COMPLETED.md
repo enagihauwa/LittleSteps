@@ -338,3 +338,10 @@
 - **Real browser (headless Edge, my API + the running web server):** child home greets the child with no account details; another parent's child id shows "Oops! Nothing here"; Grown-ups opens the gate; a wrong answer gives a new question; a short hold stays put; a full hold reaches /settings. Test accounts deleted, my API stopped.
 - **Not done / notes:** `/play` (no child) is still the old placeholder, the child picker is not in the ticket; the gate is a barrier against accidental exits, not security.
 - **Next:** TKT-035 (content API).
+
+## TKT-035 — Content read API (categories and lessons) (2026-11-16)
+
+- **Implemented:** `GET /children/:childId/categories`, `/categories/:slug/lessons` and `GET /lessons/:lessonId` (new `ContentModule`): published and age-suited only, in sort order, with lesson status, best stars and category completion counts; ownership through `ChildrenService.findOwned`; private cache headers; Swagger DTOs; API_DOCUMENTATION.md updated. No new dependencies.
+- **Tests:** 12 new real-PostgreSQL tests: login needed, order and counts, other child's progress not counted, age filter (including a 2-year-old), unpublished lessons and categories hidden, unknown category 404, another parent's child 404, lesson with ordered published activities, unpublished/hidden/malformed lesson ids 404, cache headers.
+- **Not done / notes:** `GET /lessons/:lessonId` has no child so it applies no age filter or progress (as the route has no child id); no live-server run (integration tests use the real app and database).
+- **Next:** TKT-089 (backlog order; TKT-035 was taken early because it does not depend on it), then TKT-036.

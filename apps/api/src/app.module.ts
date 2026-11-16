@@ -7,6 +7,7 @@ import { LoggerModule } from "nestjs-pino";
 import { AuthModule } from "./auth/auth.module";
 import { ClientHeaderGuard } from "./auth/client-header.guard";
 import { JwtAuthGuard } from "./auth/jwt-auth.guard";
+import { ContentModule } from "./categories/categories.module";
 import { ChildrenModule } from "./children/children.module";
 import { CommonModule } from "./common/common.module";
 import { buildPinoHttpOptions } from "./common/logging/logger.config";
@@ -53,6 +54,7 @@ export class AppModule {
         UsersModule,
         AuthModule,
         ChildrenModule,
+        ContentModule,
         ConsentModule,
         MailModule,
       ],
