@@ -452,6 +452,11 @@ describe("sessions: login, refresh, logout (real PostgreSQL)", () => {
     });
 
     it("two simultaneous refreshes with the same token: exactly one wins, and the family is revoked", async () => {
+      // Repeated: the old two-step version only failed when the timing was unlucky.
+      for (let attempt = 0; attempt < 8; attempt++) await raceOnce();
+    });
+
+    async function raceOnce() {
       const parent = await db.make.parent();
       const token = cookiesOf(await login(parent.email))[REFRESH_COOKIE]?.value ?? "";
       const results = await Promise.all([
@@ -465,7 +470,7 @@ describe("sessions: login, refresh, logout (real PostgreSQL)", () => {
       expect((await bare("/api/v1/auth/refresh", { [REFRESH_COOKIE]: winnerToken })).status).toBe(
         401,
       );
-    });
+    }
 
     it.each([
       ["no cookie", {}],

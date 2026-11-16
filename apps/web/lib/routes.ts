@@ -9,6 +9,7 @@ export const ROUTES = {
   login: "/login",
   register: "/register",
   privacy: "/privacy",
+  terms: "/terms",
   dashboard: "/dashboard",
   children: "/children",
   settings: "/settings",
@@ -20,6 +21,9 @@ export const ROUTES = {
 export function childHome(childId: string | undefined): string {
   return childId ? `${ROUTES.play}/${encodeURIComponent(childId)}` : ROUTES.play;
 }
+
+/** Where a parent goes after registering. TKT-033 changes this to the child-profile onboarding. */
+export const AFTER_REGISTER_ROUTE = ROUTES.dashboard;
 
 export const PARENT_NAV = [
   { href: ROUTES.dashboard, label: "Dashboard" },

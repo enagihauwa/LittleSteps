@@ -13,6 +13,7 @@ import MarketingPage from "@/app/(marketing)/page";
 import DashboardPage from "@/app/(parent)/dashboard/page";
 import ErrorPage from "@/app/error";
 import NotFound from "@/app/not-found";
+import { AnnouncerProvider } from "@/components/shared/Announcer";
 import { AudioButton } from "@/components/shared/AudioButton";
 import { AudioProvider } from "@/components/shared/AudioProvider";
 import { ErrorState } from "@/components/shared/ErrorState";
@@ -28,6 +29,15 @@ import { AUDIO_MANIFEST } from "@/lib/audio/manifest";
 import { ApiError } from "@/services/api-error";
 import { expectNoA11yViolations } from "@/test-utils/axe";
 
+vi.mock("@/services/apiClient", () => ({
+  apiClient: {
+    get: vi
+      .fn()
+      .mockResolvedValue({ privacyNoticeVersion: "2026-11-16", termsVersion: "2026-11-16" }),
+    post: vi.fn(),
+  },
+}));
+
 vi.mock("next/navigation", () => ({
   usePathname: () => "/dashboard",
   useParams: () => ({}),
@@ -38,7 +48,9 @@ function withProviders(ui: ReactElement) {
   const audio = new AudioService({ manifest: AUDIO_MANIFEST, storage: null });
   return (
     <QueryProvider client={new QueryClient()}>
-      <AudioProvider service={audio}>{ui}</AudioProvider>
+      <AnnouncerProvider>
+        <AudioProvider service={audio}>{ui}</AudioProvider>
+      </AnnouncerProvider>
     </QueryProvider>
   );
 }
@@ -109,7 +121,7 @@ describe("pages: automated accessibility checks (axe)", () => {
   it.each([
     ["landing", <MarketingPage key="m" />],
     ["log in", <AuthLoginPage key="l" />],
-    ["register", <AuthRegisterPage key="r" />],
+    ["register", withProviders(<AuthRegisterPage key="r" />)],
     ["dashboard", <DashboardPage key="d" />],
     ["play", <PlayPage key="p" />],
     ["not found", <NotFound key="n" />],

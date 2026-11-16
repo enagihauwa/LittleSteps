@@ -38,10 +38,14 @@ export class SessionsService {
     return this.issue(parentId, randomUUID());
   }
 
-  private async issue(parentId: string, familyId: string): Promise<IssuedRefreshToken> {
+  private async issue(
+    parentId: string,
+    familyId: string,
+    db: Pick<PrismaService, "refreshSession"> = this.prisma,
+  ): Promise<IssuedRefreshToken> {
     const token = this.tokens.generateRefreshToken();
     const expiresAt = new Date(Date.now() + REFRESH_TTL_MS);
-    await this.prisma.refreshSession.create({
+    await db.refreshSession.create({
       data: { parentId, familyId, tokenHash: this.tokens.hashToken(token), expiresAt },
     });
     return { token, expiresAt, familyId };
@@ -64,16 +68,22 @@ export class SessionsService {
     }
     if (session.expiresAt.getTime() <= Date.now()) return { status: "invalid" };
 
-    const retired = await this.prisma.refreshSession.updateMany({
-      where: { id: session.id, revokedAt: null },
-      data: { revokedAt: new Date() },
+    // Retiring the old token and issuing the next one is ONE transaction. A second request with the
+    // same token waits on the row until the first commits, then finds it retired and revokes the
+    // whole family, which by then includes the new token. (Done in two steps, the loser's revoke
+    // could run before the winner stored its token and leave the winner a live session.)
+    const refresh = await this.prisma.$transaction(async (tx) => {
+      const retired = await tx.refreshSession.updateMany({
+        where: { id: session.id, revokedAt: null },
+        data: { revokedAt: new Date() },
+      });
+      if (retired.count !== 1) return null;
+      return this.issue(session.parentId, session.familyId, tx); // sliding expiry
     });
-    if (retired.count !== 1) {
+    if (!refresh) {
       await this.revokeFamily(session.familyId);
       return { status: "reused" };
     }
-
-    const refresh = await this.issue(session.parentId, session.familyId); // sliding expiry
     return { status: "ok", parentId: session.parentId, familyId: session.familyId, refresh };
   }
 

@@ -86,7 +86,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **TICKET ID:** TKT-028
 **TICKET TITLE:** Registration page with consent
-**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-016, TKT-017, TKT-020, TKT-027
+**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-016, TKT-017, TKT-020, TKT-027
 
 **DESCRIPTION / OBJECTIVE:** Parents can register in the web app.
 **NOTE (from TKT-017):** TKT-017 added a placeholder `/register` page (app/(auth)/register/page.tsx); replace it.

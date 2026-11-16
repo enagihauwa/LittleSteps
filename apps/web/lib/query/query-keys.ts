@@ -12,6 +12,9 @@
  */
 export const queryKeys = {
   me: () => ["me"] as const,
+  consent: {
+    current: () => ["consent", "current"] as const,
+  },
   children: {
     all: () => ["children"] as const,
     detail: (childId: string) => ["children", childId] as const,

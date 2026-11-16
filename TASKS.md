@@ -2,14 +2,14 @@
 
 Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-14.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–027 DONE (Epics 01, 02 and 03 complete; Epic 04 in progress); next: TKT-028.**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–028 DONE (Epics 01, 02 and 03 complete; Epic 04 in progress); next: TKT-029.**
 
 | Milestone     | Epic                                   | Tickets      | Done   | Status      |
 | ------------- | -------------------------------------- | ------------ | ------ | ----------- |
 | M1 Foundation | 01 Project Foundation                  | 001–006 (6)  | 6      | Done        |
 | M1/M3         | 02 API Foundation & Database           | 007–012 (6)  | 6      | Done        |
 | M2            | 03 Design System & UI Foundation       | 013–021 (9)  | 9      | Done        |
-| M3            | 04 Authentication                      | 022–031 (10) | 6      | In progress |
+| M3            | 04 Authentication                      | 022–031 (10) | 7      | In progress |
 | M3            | 05 Child Profiles                      | 032–034 (3)  | 0      | Backlog     |
 | M4            | 06 Learning Content & Dashboard        | 035–043 (9)  | 0      | Backlog     |
 | M4/M5         | 07 Interactive Learning                | 044–049 (6)  | 0      | Backlog     |
@@ -21,7 +21,7 @@ Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`
 | M8            | 13 Testing & Quality                   | 073–081 (9)  | 0      | Backlog     |
 | M9            | 14 Deployment                          | 082–088 (7)  | 0      | Backlog     |
 | M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11) | 0      | Proposed    |
-|               | **Total**                              | **100**      | **27** |             |
+|               | **Total**                              | **100**      | **28** |             |
 
 ## Planning deliverables
 
