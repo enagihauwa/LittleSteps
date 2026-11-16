@@ -1,3 +1,4 @@
+import { POLICY_VERSIONS } from "@littlesteps/shared";
 import * as argon2 from "argon2";
 
 import { createTestApp, type TestApp } from "../helpers/create-test-app";
@@ -5,8 +6,8 @@ import { useTestDatabase } from "../helpers/use-test-database";
 
 const PASSWORD = "purple-giraffe-eats-pancakes";
 const CONSENT = {
-  privacyNoticeVersion: "2026-11-01",
-  termsVersion: "2026-11-01",
+  privacyNoticeVersion: POLICY_VERSIONS.privacyNotice,
+  termsVersion: POLICY_VERSIONS.terms,
   parentalConsent: true,
 };
 

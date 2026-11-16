@@ -1,3 +1,4 @@
+import { POLICY_VERSIONS } from "@littlesteps/shared";
 import { ConflictException, UnauthorizedException } from "@nestjs/common";
 
 import { RateLimitedException } from "../common/filters/all-exceptions.filter";
@@ -16,8 +17,8 @@ const dto: RegisterDto = {
   password: "purple-giraffe-eats-pancakes",
   displayName: "Ada",
   consent: {
-    privacyNoticeVersion: "2026-11-01",
-    termsVersion: "2026-11-01",
+    privacyNoticeVersion: POLICY_VERSIONS.privacyNotice,
+    termsVersion: POLICY_VERSIONS.privacyNotice,
     parentalConsent: true,
   },
 };
@@ -91,6 +92,7 @@ describe("AuthService.register", () => {
     const result = await service.register(dto);
 
     expect(users.createParent).toHaveBeenCalledWith({
+      consents: expect.any(Array),
       email: "ada@example.com",
       passwordHash: `hashed(${dto.password.length})`,
       displayName: "Ada",
@@ -108,10 +110,25 @@ describe("AuthService.register", () => {
     expect(result.session).toEqual({ accessToken: "access-1", refreshToken: "refresh-1" });
   });
 
-  it("does not pass consent details on (they are stored by TKT-027)", async () => {
+  it("stores the three consent records with the registration, and nothing else about consent", async () => {
     const { service, users } = setup();
     await service.register(dto);
-    expect(JSON.stringify(users.createParent.mock.calls[0])).not.toContain("privacyNoticeVersion");
+    const input = users.createParent.mock.calls[0]?.[0] as { consents: unknown };
+    expect(input.consents).toEqual([
+      { type: "PRIVACY_NOTICE", version: POLICY_VERSIONS.privacyNotice },
+      { type: "TERMS", version: POLICY_VERSIONS.terms },
+      { type: "PARENTAL_CONSENT", version: POLICY_VERSIONS.terms },
+    ]);
+  });
+
+  it("refuses a registration for an out-of-date policy before doing any work", async () => {
+    const { service, users, hasher } = setup();
+    const stale = { ...dto, consent: { ...dto.consent, termsVersion: "2020-01-01" } };
+    await expect(service.register(stale)).rejects.toMatchObject({
+      details: [{ field: "consent.termsVersion" }],
+    });
+    expect(hasher.hash).not.toHaveBeenCalled();
+    expect(users.createParent).not.toHaveBeenCalled();
   });
 
   it("hashes BEFORE touching the database, so timing does not reveal whether the email exists", async () => {

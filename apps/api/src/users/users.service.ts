@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 
-import { Prisma } from "../generated/prisma/client";
+import { type ConsentType, Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import type { ParentDto } from "./parent.dto";
 
@@ -39,10 +39,17 @@ export class UsersService {
     email: string;
     passwordHash: string;
     displayName: string;
+    /** Stored in the same statement as the parent, so both exist or neither does. */
+    consents: { type: ConsentType; version: string }[];
   }): Promise<ParentDto> {
     try {
       return await this.prisma.parent.create({
-        data: input,
+        data: {
+          email: input.email,
+          passwordHash: input.passwordHash,
+          displayName: input.displayName,
+          consents: { create: input.consents },
+        },
         select: PARENT_PUBLIC_FIELDS,
       });
     } catch (error) {

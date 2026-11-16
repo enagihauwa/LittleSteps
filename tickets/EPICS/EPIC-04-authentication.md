@@ -73,7 +73,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **TICKET ID:** TKT-027
 **TICKET TITLE:** Consent records and policy versioning
-**EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-022
+**EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-022
 
 **DESCRIPTION / OBJECTIVE:** Record parental consent and accepted policy versions.
 **SCOPE:** `GET /consent/current` returning current versions (config constants in shared package); registration persists `ConsentRecord` rows for privacy notice, terms and parental consent atomically with the parent; registration rejected when `parentalConsent !== true` or versions are stale.

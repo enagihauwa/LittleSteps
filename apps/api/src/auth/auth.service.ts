@@ -1,5 +1,7 @@
 import { ConflictException, Injectable, UnauthorizedException } from "@nestjs/common";
 
+import { ValidationFailedException } from "../common/filters/all-exceptions.filter";
+import { consentRecordsFor, staleConsentFields } from "../consent/consent";
 import type { ParentDto } from "../users/parent.dto";
 import { EmailAlreadyRegisteredError, UsersService } from "../users/users.service";
 import type { LoginDto } from "./dto/login.dto";
@@ -52,6 +54,15 @@ export class AuthService {
    * it is TKT-027.
    */
   async register(dto: RegisterDto): Promise<SignedIn> {
+    const stale = staleConsentFields(dto.consent);
+    if (stale.length > 0) {
+      throw new ValidationFailedException(
+        stale.map((field) => ({
+          field,
+          message: "This policy has been updated. Please read the latest version and try again.",
+        })),
+      );
+    }
     const passwordHash = await this.hasher.hash(dto.password);
     let parent: ParentDto;
     try {
@@ -59,6 +70,7 @@ export class AuthService {
         email: dto.email,
         passwordHash,
         displayName: dto.displayName,
+        consents: consentRecordsFor(dto.consent),
       });
     } catch (error) {
       if (error instanceof EmailAlreadyRegisteredError) {

@@ -261,3 +261,12 @@
 - **Not verified / notes:** other devices' access tokens keep working until they expire (up to 15 minutes); the web settings screens are TKT-030 so the web side is untested against these routes; deletion is immediate (no grace period or confirmation email); consent records and any later tables must keep cascading (the delete test counts today's tables).
 - **Commit:** see `git log` on `feature/TKT-025-parent-profile`, merged to `main`.
 - **Next:** TKT-026 (password reset request and confirm).
+
+## TKT-027 — Consent records and policy versioning (2026-11-16)
+
+- **Order note:** the backlog order puts this ticket before TKT-025; I had followed ticket numbers and skipped it, so it was done after TKT-025 (it only depended on TKT-022). Nothing else was affected.
+- **Implemented:** `POLICY_VERSIONS` in the shared package; `GET /consent/current` (public, `consent` module); registration refuses stale versions (400 naming the field) before any work, and stores the three `ConsentRecord` rows with the parent in one nested create (atomic); no address or device data.
+- **Tests (real runs):** see the ticket report. New `consent.int-spec.ts` on real PostgreSQL (public endpoint, three records with types, versions and timestamps, no extra columns, old/future privacy and terms versions refused with nothing stored, missing or false parental consent, duplicate email adds nothing, all-or-nothing when a record cannot be stored, deletion removes the records), plus unit tests. Five negative checks.
+- **Not verified / notes:** the policy texts do not exist yet (TKT-069), so the versions are dated placeholders; asking existing parents to accept a changed policy (re-consent) is not built; legal review of the wording and evidence is still open (PRD Q5). The registration page (TKT-028) must read `/consent/current` and send those versions.
+- **Commit:** see `git log` on `feature/TKT-027-consent-records`, merged to `main`.
+- **Next:** TKT-026 (password reset API and mail abstraction), then TKT-028 (registration page with consent).

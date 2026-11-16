@@ -12,6 +12,7 @@ import { buildPinoHttpOptions } from "./common/logging/logger.config";
 import { MINUTE_MS, scaledLimit } from "./common/rate-limit";
 import type { Env } from "./config/env.schema";
 import { parseEnv } from "./config/env.schema";
+import { ConsentModule } from "./consent/consent.module";
 import { HealthModule } from "./health/health.module";
 import { PrismaModule } from "./prisma/prisma.module";
 import { UsersModule } from "./users/users.module";
@@ -49,6 +50,7 @@ export class AppModule {
         PrismaModule,
         UsersModule,
         AuthModule,
+        ConsentModule,
       ],
       // Guards run in this order: rate limit, then the client header (CSRF), then login.
       providers: [

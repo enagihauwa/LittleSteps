@@ -54,3 +54,14 @@ export const AGE_GROUP_ORDER: Record<AgeGroup, number> = {
 export function isAgeAppropriate(minAge: AgeGroup, childAge: AgeGroup): boolean {
   return AGE_GROUP_ORDER[minAge] <= AGE_GROUP_ORDER[childAge];
 }
+
+/**
+ * The current versions of the policies a parent agrees to when registering (date strings). Bump a
+ * version when the matching text changes; registrations that send an older one are refused so
+ * nobody consents to text they were not shown. The texts themselves arrive with TKT-069.
+ * The parental-consent statement is versioned together with the terms.
+ */
+export const POLICY_VERSIONS = {
+  privacyNotice: "2026-11-16",
+  terms: "2026-11-16",
+} as const;

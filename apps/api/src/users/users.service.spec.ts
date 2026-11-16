@@ -6,7 +6,12 @@ function serviceWith(create: jest.Mock) {
   return new UsersService({ parent: { create } } as unknown as PrismaService);
 }
 
-const input = { email: "ada@example.com", passwordHash: "$argon2id$x", displayName: "Ada" };
+const input = {
+  email: "ada@example.com",
+  passwordHash: "$argon2id$x",
+  displayName: "Ada",
+  consents: [{ type: "TERMS" as const, version: "2026-11-16" }],
+};
 
 describe("UsersService.createParent", () => {
   it("selects only public fields, so the password hash can never be returned", async () => {
@@ -21,7 +26,12 @@ describe("UsersService.createParent", () => {
       createdAt: true,
     });
     expect(args.select).not.toHaveProperty("passwordHash");
-    expect(args.data).toEqual(input);
+    expect(args.data).toEqual({
+      email: input.email,
+      passwordHash: input.passwordHash,
+      displayName: input.displayName,
+      consents: { create: input.consents },
+    });
   });
 
   it("maps the unique-email violation (P2002) to EmailAlreadyRegisteredError", async () => {

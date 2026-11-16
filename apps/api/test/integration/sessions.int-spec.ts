@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 
+import { POLICY_VERSIONS } from "@littlesteps/shared";
 import { Controller, Get, Post, Req } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import * as argon2 from "argon2";
@@ -585,8 +586,8 @@ describe("sessions: login, refresh, logout (real PostgreSQL)", () => {
           password: "purple-giraffe-eats-pancakes",
           displayName: "New Parent",
           consent: {
-            privacyNoticeVersion: "2026-11-01",
-            termsVersion: "2026-11-01",
+            privacyNoticeVersion: POLICY_VERSIONS.privacyNotice,
+            termsVersion: POLICY_VERSIONS.terms,
             parentalConsent: true,
           },
         });

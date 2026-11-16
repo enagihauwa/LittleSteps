@@ -18,6 +18,7 @@ import { TEST_ENV } from "../helpers/test-env";
  * decision: this list must be changed on purpose, in review.
  */
 const EXPECTED_PUBLIC_ROUTES = [
+  "GET /api/v1/consent/current",
   "GET /api/v1/health",
   "GET /api/v1/health/ready",
   "POST /api/v1/auth/login",
