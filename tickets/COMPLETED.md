@@ -307,3 +307,11 @@
 - **Real check:** with my API and Mailpit: register, request, read the emailed link, confirm (204), reuse of the link refused (400), old password refused, new password logs in; the page really sends the no-referrer header. Test account and email deleted, my API stopped.
 - **Not done / notes:** the ticket text says `?token=` but the API's link (ADR-046) uses `#token=`, so the page reads the fragment; the pages were not driven in a real browser this time (unit tests only).
 - **Next:** TKT-031 (parent settings page).
+
+## TKT-031 — Parent settings page (2026-11-16)
+
+- **Implemented:** `/settings` (name and break reminder, change password, calm mode, sign out, delete account in a password dialog) and `/goodbye` farewell page. No new dependencies.
+- **Tests:** 10 new RTL tests for each form and the dialog, plus axe.
+- **Real check (my API + the running web server):** page loads; name/reminder saved; wrong current password refused (403), change password (204); delete with wrong password refused, delete (204); login afterwards fails; farewell page loads. The test account deleted itself; my API stopped.
+- **Not done / notes:** not driven in a real browser (API and unit tests only); no settings page axe test in the page-level suite (the component test has one); the break reminder is only stored here, TKT-060 uses it.
+- **Next:** TKT-032 (child profile API).

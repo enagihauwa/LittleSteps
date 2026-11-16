@@ -127,7 +127,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **TICKET ID:** TKT-031
 **TICKET TITLE:** Parent settings page
-**EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-025, TKT-029
+**EPIC:** 04 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-025, TKT-029
 
 **DESCRIPTION / OBJECTIVE:** Parent-controlled account area.
 **SCOPE:** `/settings`: edit display name, change password, break-reminder minutes (UI for TKT-060 setting), calm-mode toggle, delete account (confirmation dialog + password), sign out.

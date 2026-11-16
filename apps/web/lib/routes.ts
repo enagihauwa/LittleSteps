@@ -17,6 +17,7 @@ export const ROUTES = {
   settings: "/settings",
   play: "/play",
   grownUps: "/grown-ups",
+  goodbye: "/goodbye",
 } as const;
 
 /** The child home inside child mode; falls back to the picker when no child is selected. */

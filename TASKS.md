@@ -2,26 +2,26 @@
 
 Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-14.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–030 DONE (Epics 01, 02 and 03 complete; Epic 04 in progress); next: TKT-031.**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–031 DONE (Epics 01–04 complete); next: TKT-032.**
 
-| Milestone     | Epic                                   | Tickets      | Done   | Status      |
-| ------------- | -------------------------------------- | ------------ | ------ | ----------- |
-| M1 Foundation | 01 Project Foundation                  | 001–006 (6)  | 6      | Done        |
-| M1/M3         | 02 API Foundation & Database           | 007–012 (6)  | 6      | Done        |
-| M2            | 03 Design System & UI Foundation       | 013–021 (9)  | 9      | Done        |
-| M3            | 04 Authentication                      | 022–031 (10) | 9      | In progress |
-| M3            | 05 Child Profiles                      | 032–034 (3)  | 0      | Backlog     |
-| M4            | 06 Learning Content & Dashboard        | 035–043 (9)  | 0      | Backlog     |
-| M4/M5         | 07 Interactive Learning                | 044–049 (6)  | 0      | Backlog     |
-| M5            | 08 Games and Quizzes                   | 050–056 (7)  | 0      | Backlog     |
-| M6            | 09 Progress Tracking                   | 057–060 (4)  | 0      | Backlog     |
-| M6            | 10 Rewards                             | 061–063 (3)  | 0      | Backlog     |
-| M7            | 11 Parent Dashboard                    | 064–068 (5)  | 0      | Backlog     |
-| M8            | 12 Privacy & Child Safety              | 069–072 (4)  | 0      | Backlog     |
-| M8            | 13 Testing & Quality                   | 073–081 (9)  | 0      | Backlog     |
-| M9            | 14 Deployment                          | 082–088 (7)  | 0      | Backlog     |
-| M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11) | 0      | Proposed    |
-|               | **Total**                              | **100**      | **30** |             |
+| Milestone     | Epic                                   | Tickets      | Done   | Status   |
+| ------------- | -------------------------------------- | ------------ | ------ | -------- |
+| M1 Foundation | 01 Project Foundation                  | 001–006 (6)  | 6      | Done     |
+| M1/M3         | 02 API Foundation & Database           | 007–012 (6)  | 6      | Done     |
+| M2            | 03 Design System & UI Foundation       | 013–021 (9)  | 9      | Done     |
+| M3            | 04 Authentication                      | 022–031 (10) | 10     | Done     |
+| M3            | 05 Child Profiles                      | 032–034 (3)  | 0      | Backlog  |
+| M4            | 06 Learning Content & Dashboard        | 035–043 (9)  | 0      | Backlog  |
+| M4/M5         | 07 Interactive Learning                | 044–049 (6)  | 0      | Backlog  |
+| M5            | 08 Games and Quizzes                   | 050–056 (7)  | 0      | Backlog  |
+| M6            | 09 Progress Tracking                   | 057–060 (4)  | 0      | Backlog  |
+| M6            | 10 Rewards                             | 061–063 (3)  | 0      | Backlog  |
+| M7            | 11 Parent Dashboard                    | 064–068 (5)  | 0      | Backlog  |
+| M8            | 12 Privacy & Child Safety              | 069–072 (4)  | 0      | Backlog  |
+| M8            | 13 Testing & Quality                   | 073–081 (9)  | 0      | Backlog  |
+| M9            | 14 Deployment                          | 082–088 (7)  | 0      | Backlog  |
+| M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11) | 0      | Proposed |
+|               | **Total**                              | **100**      | **31** |          |
 
 ## Planning deliverables
 
