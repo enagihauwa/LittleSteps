@@ -18,6 +18,16 @@ export class ValidationFailedException extends HttpException {
   }
 }
 
+/** A 429 raised by our own code (not the throttler); the filter adds the Retry-After header. */
+export class RateLimitedException extends HttpException {
+  constructor(
+    public readonly retryAfterSeconds: number,
+    message: string,
+  ) {
+    super({ message, code: "RATE_LIMITED" }, HttpStatus.TOO_MANY_REQUESTS);
+  }
+}
+
 /** Nest's built-in message for unmatched routes, e.g. "Cannot GET /api/v1/x?y=z". */
 const ROUTE_NOT_FOUND = /^Cannot (GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD) /;
 
@@ -71,6 +81,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
     if (res.headersSent) return;
     res.setHeader(REQUEST_ID_HEADER, requestId);
+    if (exception instanceof RateLimitedException) {
+      res.setHeader("Retry-After", String(Math.max(1, exception.retryAfterSeconds)));
+    }
     res.status(body.statusCode).json(body);
   }
 

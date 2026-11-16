@@ -9,6 +9,7 @@ import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import { ClientHeaderGuard } from "./client-header.guard";
 import { JwtAuthGuard } from "./jwt-auth.guard";
+import { LoginBackoff } from "./login-backoff.service";
 import { PasswordHasher } from "./password-hasher.service";
 import { SessionCleanup } from "./session-cleanup.service";
 import { SessionCookies } from "./session-cookies.service";
@@ -37,6 +38,7 @@ import { TokensService } from "./tokens.service";
     PasswordHasher,
     TokensService,
     SessionsService,
+    LoginBackoff,
     SessionCookies,
     SessionCleanup,
     JwtAuthGuard,

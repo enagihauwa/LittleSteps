@@ -99,3 +99,32 @@ describe("parseEnv", () => {
     expect(message).toContain("SEED_DEMO_PASSWORD");
   });
 });
+
+describe("rate limiting and proxy settings", () => {
+  it("default to the real limits and no trusted proxy", () => {
+    const env = parseEnv(validDev);
+    expect(env.RATE_LIMIT_SCALE).toBe(1);
+    expect(env.TRUST_PROXY).toBe(0);
+  });
+
+  it("accept a raised scale (tests) and a proxy count", () => {
+    const env = parseEnv({ ...validDev, RATE_LIMIT_SCALE: "1000", TRUST_PROXY: "1" });
+    expect(env.RATE_LIMIT_SCALE).toBe(1000);
+    expect(env.TRUST_PROXY).toBe(1);
+  });
+
+  it.each(["0", "0.5", "-1", "abc", "100000"])("reject a RATE_LIMIT_SCALE of %p", (value) => {
+    expect(messageFor({ ...validDev, RATE_LIMIT_SCALE: value })).toMatch(/RATE_LIMIT_SCALE/);
+  });
+
+  it.each(["-1", "6", "1.5", "yes"])("reject a TRUST_PROXY of %p", (value) => {
+    expect(messageFor({ ...validDev, TRUST_PROXY: value })).toMatch(/TRUST_PROXY/);
+  });
+
+  it("production must use the real limits (a raised scale would switch protection off)", () => {
+    expect(messageFor({ ...validProd, RATE_LIMIT_SCALE: "1000" })).toMatch(
+      /RATE_LIMIT_SCALE: must be 1 in production/,
+    );
+    expect(parseEnv({ ...validProd, RATE_LIMIT_SCALE: "1", TRUST_PROXY: "1" }).TRUST_PROXY).toBe(1);
+  });
+});

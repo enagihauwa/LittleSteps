@@ -1,10 +1,12 @@
 import { ConflictException, UnauthorizedException } from "@nestjs/common";
 
+import { RateLimitedException } from "../common/filters/all-exceptions.filter";
 import type { ParentDto } from "../users/parent.dto";
 import { EmailAlreadyRegisteredError, type UsersService } from "../users/users.service";
 import { AuthService, DUPLICATE_EMAIL_MESSAGE, INVALID_CREDENTIALS_MESSAGE } from "./auth.service";
 import type { LoginDto } from "./dto/login.dto";
 import type { RegisterDto } from "./dto/register.dto";
+import type { LoginBackoff } from "./login-backoff.service";
 import type { PasswordHasher } from "./password-hasher.service";
 import type { SessionsService } from "./sessions.service";
 import type { TokensService } from "./tokens.service";
@@ -53,13 +55,22 @@ function setup() {
     revokeByToken: jest.fn(async (_token: string) => undefined),
   };
   const tokens = { signAccessToken: jest.fn(async (_id: string) => "access-1") };
+  const backoff = {
+    begin: jest.fn((_email: string) => {
+      calls.push("begin");
+    }),
+    succeeded: jest.fn((_email: string) => {
+      calls.push("succeeded");
+    }),
+  };
   const service = new AuthService(
     users as unknown as UsersService,
     hasher as unknown as PasswordHasher,
     sessions as unknown as SessionsService,
     tokens as unknown as TokensService,
+    backoff as unknown as LoginBackoff,
   );
-  return { service, hasher, users, sessions, tokens, calls };
+  return { service, hasher, users, sessions, tokens, backoff, calls };
 }
 
 async function errorOf(promise: Promise<unknown>): Promise<unknown> {
@@ -206,6 +217,44 @@ describe("AuthService.login", () => {
     hasher.needsRehash.mockReturnValueOnce(true);
     users.updatePasswordHash.mockRejectedValueOnce(new Error("db hiccup"));
     await expect(service.login(login)).resolves.toMatchObject({ parent });
+  });
+});
+
+describe("AuthService.login: per-email backoff", () => {
+  it("counts the attempt before doing any password work", async () => {
+    const { service, calls, hasher } = setup();
+    await service.login(login);
+    expect(calls[0]).toBe("begin");
+    expect(hasher.verify).toHaveBeenCalledTimes(1);
+  });
+
+  it("when the email is paused, answers the 429 without touching the database or hashing", async () => {
+    const { service, backoff, users, hasher, sessions } = setup();
+    const paused = new RateLimitedException(30, "Too many sign-in attempts");
+    backoff.begin.mockImplementationOnce(() => {
+      throw paused;
+    });
+    await expect(service.login(login)).rejects.toBe(paused);
+    expect(users.findForLogin).not.toHaveBeenCalled();
+    expect(hasher.verify).not.toHaveBeenCalled();
+    expect(hasher.hash).not.toHaveBeenCalled();
+    expect(sessions.start).not.toHaveBeenCalled();
+  });
+
+  it("clears the count after a correct password, and only then", async () => {
+    const ok = setup();
+    await ok.service.login(login);
+    expect(ok.backoff.succeeded).toHaveBeenCalledWith(login.email);
+
+    const wrong = setup();
+    wrong.hasher.verify.mockResolvedValueOnce(false);
+    await errorOf(wrong.service.login(login));
+    expect(wrong.backoff.succeeded).not.toHaveBeenCalled();
+
+    const unknown = setup();
+    unknown.users.findForLogin.mockResolvedValueOnce(null as never);
+    await errorOf(unknown.service.login(login));
+    expect(unknown.backoff.succeeded).not.toHaveBeenCalled();
   });
 });
 

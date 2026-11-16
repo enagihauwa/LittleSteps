@@ -45,6 +45,11 @@ export function configureApp(app: NestExpressApplication): void {
     maxAge: 600,
   });
 
+  // Behind a reverse proxy the connection address is the proxy's; with TRUST_PROXY=n Express reads
+  // the client's address from X-Forwarded-For, trusting exactly n proxies (so it cannot be faked).
+  const trustProxy = config.get("TRUST_PROXY", { infer: true });
+  if (trustProxy > 0) app.set("trust proxy", trustProxy);
+
   app.setGlobalPrefix(API_PREFIX);
   setupOpenApi(app, config.get("NODE_ENV", { infer: true }));
   app.enableShutdownHooks();

@@ -9,6 +9,7 @@ import { ClientHeaderGuard } from "./auth/client-header.guard";
 import { JwtAuthGuard } from "./auth/jwt-auth.guard";
 import { CommonModule } from "./common/common.module";
 import { buildPinoHttpOptions } from "./common/logging/logger.config";
+import { MINUTE_MS, scaledLimit } from "./common/rate-limit";
 import type { Env } from "./config/env.schema";
 import { parseEnv } from "./config/env.schema";
 import { HealthModule } from "./health/health.module";
@@ -41,8 +42,8 @@ export class AppModule {
             }),
           }),
         }),
-        // Default limit for every route; sensitive routes get stricter limits (TKT-024).
-        ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
+        // Default limit for every route; the auth routes have stricter ones (AuthThrottle).
+        ThrottlerModule.forRoot([{ ttl: MINUTE_MS, limit: scaledLimit(120) }]),
         CommonModule,
         HealthModule,
         PrismaModule,

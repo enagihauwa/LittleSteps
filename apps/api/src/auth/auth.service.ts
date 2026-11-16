@@ -4,6 +4,7 @@ import type { ParentDto } from "../users/parent.dto";
 import { EmailAlreadyRegisteredError, UsersService } from "../users/users.service";
 import type { LoginDto } from "./dto/login.dto";
 import type { RegisterDto } from "./dto/register.dto";
+import { LoginBackoff } from "./login-backoff.service";
 import { PasswordHasher } from "./password-hasher.service";
 import { SessionsService } from "./sessions.service";
 import { TokensService } from "./tokens.service";
@@ -41,6 +42,7 @@ export class AuthService {
     private readonly hasher: PasswordHasher,
     private readonly sessions: SessionsService,
     private readonly tokens: TokensService,
+    private readonly backoff: LoginBackoff,
   ) {}
 
   /**
@@ -73,6 +75,9 @@ export class AuthService {
    * both fail with the same message.
    */
   async login(dto: LoginDto): Promise<SignedIn> {
+    // Counts this attempt for the email, or answers 429 while the email is paused.
+    this.backoff.begin(dto.email);
+
     const found = await this.users.findForLogin(dto.email);
     const matches = await this.hasher.verify(
       found?.passwordHash ?? (await this.getDummyHash()),
@@ -85,6 +90,7 @@ export class AuthService {
       });
     }
 
+    this.backoff.succeeded(dto.email);
     await this.upgradeHashIfWeak(found.id, found.passwordHash, dto.password);
 
     const { passwordHash: _hash, ...parent } = found;

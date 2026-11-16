@@ -14,7 +14,7 @@ Effort scale: **S** ≤ 2 h · **M** ~half day · **L** ~1 day (one focused engi
 | **M8 Testing & Security**            | 12, 13 | TKT-069–081 | Privacy pages/export, CSP, E2E journeys, isolation suite, a11y, responsive, perf, security + privacy reviews                  |
 | **M9 Deployment**                    | 14     | TKT-082–088 | Production environment live and verified; MVP sign-off                                                                        |
 
-Total: 88 tickets (9 S, 61 M, 18 L — about 88 focused sessions, roughly 400 engineering hours). Priorities: 51 P0, 31 P1, 6 P2 (P0 is high because most work is foundational or on the critical path to the MVP journeys).
+Total: 89 tickets (9 S, 62 M, 18 L — about 89 focused sessions, roughly 400 engineering hours). Priorities: 52 P0, 31 P1, 6 P2 (P0 is high because most work is foundational or on the critical path to the MVP journeys).
 
 ## Implementation order (critical path)
 

@@ -22,6 +22,7 @@ import {
 } from "@nestjs/swagger";
 import type { Request, Response } from "express";
 
+import { AuthThrottle } from "../common/rate-limit";
 import { API_TAGS } from "../openapi/openapi";
 import { ParentDto } from "../users/parent.dto";
 import { REFRESH_COOKIE } from "./auth.constants";
@@ -48,6 +49,7 @@ export class AuthController {
   ) {}
 
   @Public()
+  @AuthThrottle("register")
   @Post("register")
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({
@@ -75,6 +77,7 @@ export class AuthController {
   }
 
   @Public()
+  @AuthThrottle("login")
   @Post("login")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
@@ -99,6 +102,7 @@ export class AuthController {
   }
 
   @Public()
+  @AuthThrottle("refresh")
   @Post("refresh")
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({
@@ -122,6 +126,7 @@ export class AuthController {
   }
 
   @Public()
+  @AuthThrottle("logout")
   @Post("logout")
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({

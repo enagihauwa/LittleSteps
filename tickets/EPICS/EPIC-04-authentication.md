@@ -33,7 +33,7 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 
 **TICKET ID:** TKT-024
 **TICKET TITLE:** Global AuthGuard, CurrentParent decorator and sensitive-endpoint throttling
-**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-023
+**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-023
 
 **DESCRIPTION / OBJECTIVE:** Default-deny authentication and rate limits.
 **NOTE (from TKT-023):** the global `JwtAuthGuard`, `@Public()`, the `CurrentParent` decorator and the `ClientHeaderGuard` already exist (built in TKT-023 with tests). This ticket's remaining work is the stricter throttling (per route and per account) and a review of those pieces.
@@ -134,4 +134,17 @@ Goal: secure parent accounts and sessions. Standard DoD: see [../README.md](../R
 **IMPLEMENTATION NOTES:** Sensitive actions require typing the password in a dialog. The calm-mode toggle calls `useMotionPreference().setCalmMode` (TKT-018) and its label states what it does ("Calm mode: reduce movement").
 **ACCEPTANCE CRITERIA:** Each action works end-to-end and shows success/error states; deleting the account signs out and redirects to a farewell page.
 **TESTING REQUIREMENTS:** RTL tests for each form/dialog; axe check.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+
+**TICKET ID:** TKT-100
+**TICKET TITLE:** Trusted client-address forwarding from the web proxy to the API
+**EPIC:** 04 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-024, TKT-082
+
+**DESCRIPTION / OBJECTIVE:** Per-IP rate limits (and any audit that needs a client address) must see the real visitor, not the Next.js server. Found in TKT-024: the Next rewrite does not add the client address and passes a client's own `X-Forwarded-For` through, so trusting that header lets anyone fake their address, while ignoring it makes every visitor share one bucket.
+**SCOPE:** Decide with the hosting choice (TKT-082) how the API learns the real address, then build and test it. Options to evaluate: (a) replace the `/api/*` rewrite with a Next route handler or proxy step that computes the client address from the hosting platform's trusted header, strips any inbound copy and sends it to the API in a header protected by a shared secret (`PROXY_SHARED_SECRET`) that the API checks; (b) keep the rewrite and make the platform proxy the only way to reach the API, with `TRUST_PROXY` set to the exact number of proxies that append the address. Add the chosen setting to the environment check and `.env.example`; the API's throttler tracker uses the verified address.
+**IMPLEMENTATION NOTES:** Never trust a header a client could have set. The per-email login backoff already works without a client address and must keep doing so. Verify with real servers (spoofed headers, direct access to the API port if reachable) as in TKT-024.
+**ACCEPTANCE CRITERIA:** Two different visitors get separate rate-limit buckets; a visitor cannot choose their own bucket by sending headers; the API refuses (or ignores) the forwarding header when the secret is missing or wrong; documented in SECURITY.md and the runbook.
+**TESTING REQUIREMENTS:** Integration tests for the tracker (valid, missing, wrong secret, spoofed header); a real-server check through the proxy; a negative check for each protection.
 **DEFINITION OF DONE:** Standard DoD.

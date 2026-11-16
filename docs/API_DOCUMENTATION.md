@@ -13,7 +13,7 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 - Pagination: `?page=1&pageSize=20` → `{ items, page, pageSize, total }`
 - IDs: UUID. Dates: ISO 8601 UTC.
 - Cross-parent access to a child returns **404**.
-- Rate limits: default 120 req/min per IP for all routes (implemented, TKT-008; health endpoints exempt), `429` with `Retry-After`. Stricter limits for auth endpoints (5–10 req/min/IP + per-email backoff) arrive in TKT-024. Behind a reverse proxy the real client IP needs `trust proxy` configuration (deployment ticket TKT-085).
+- Rate limits (implemented, TKT-008 and TKT-024): default 120 req/min per IP for all routes (health endpoints exempt); stricter per-route limits on the auth endpoints (see "Rate limiting" below). A throttled request gets `429` with `code: "RATE_LIMITED"` and a `Retry-After` header (seconds).
 
 ## Health
 
@@ -137,3 +137,21 @@ No `Domain` is set, so cookies belong to the exact host. Tokens are never in a r
 **Cleanup.** Expired sessions are deleted hourly (first run a minute after start). Revoked sessions that have not expired are kept on purpose: they are how a reused token is recognised.
 
 Example: after a refresh failure the response is `401 { "code": "UNAUTHENTICATED" }` and both cookies are cleared, which is what the web client's single refresh-and-retry expects.
+
+### Rate limiting (implemented, TKT-024)
+
+| Route                 | Limit per IP per minute   | Own counter |
+| --------------------- | ------------------------- | ----------- |
+| `POST /auth/register` | 5                         | yes         |
+| `POST /auth/login`    | 10                        | yes         |
+| `POST /auth/refresh`  | 30                        | yes         |
+| `POST /auth/logout`   | 30                        | yes         |
+| everything else       | 120 (health checks: none) | per route   |
+
+A limit is checked before anything else about the request (before the password is looked at). `429` bodies use the uniform error format and carry `Retry-After`; no cookies are set.
+
+**Per-email login backoff.** Separately from the IP limits, each email address gets 5 login attempts; after that, attempts for that email are refused with `429` (code `RATE_LIMITED`, `Retry-After` in seconds) for 30 seconds, then 1, 2, 4 and 8 minutes, up to 15. A successful login clears the count; the count is forgotten after 30 minutes without attempts. Properties: unknown and known emails behave identically (it cannot be used to find accounts); capitalisation and spaces do not matter; the correct password is also refused while paused (otherwise a guesser could tell when they hit it); refused attempts do not make the pause longer; an attempt counts when it starts, so parallel guesses cannot slip past. A person can be paused by someone else guessing their email (at most 15 minutes); that is the price of stopping password guessing from many addresses at once.
+
+**Which address is "the client"?** By default (`TRUST_PROXY=0`) the connection's address, and `X-Forwarded-For` is ignored so it cannot be faked. **Behind the Next.js proxy every visitor currently shares the web server's address, so the per-IP limits act as one limit for the whole site, and the per-email backoff is what protects accounts.** Setting `TRUST_PROXY=1` with only Next in front is **not safe**: the Next rewrite passes a client's own `X-Forwarded-For` through (verified in TKT-024), so a client could fake its address and dodge the per-IP limits. Passing the real client address to the API safely is TKT-100.
+
+**Protected routes.** Every route needs a login unless it is marked `@Public()`. A test lists every registered route and fails if the set of public routes changes without the expected list being updated, if a protected route answers anything but 401 when called without a login, or if a public route that changes something lacks its own stricter limit.

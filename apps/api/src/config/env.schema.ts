@@ -25,6 +25,19 @@ const baseSchema = z.object({
     .min(MIN_SECRET_LENGTH, `must be at least ${MIN_SECRET_LENGTH} characters`),
   COOKIE_SECURE: z.stringbool().default(false),
 
+  /** Multiplies every rate limit. 1 in real use; test suites raise it. Must be 1 in production. */
+  RATE_LIMIT_SCALE: z.coerce.number().min(1).max(10_000).default(1),
+  /**
+   * How many reverse proxies that ADD the client's address to X-Forwarded-For sit in front of the
+   * API (0 = none: use the connection's address, and ignore the header).
+   * The Next.js rewrite does NOT add it (checked in TKT-024: it passes the client's own header
+   * through), so with only Next in front this must stay 0; a larger number would let any client
+   * dodge the per-IP limits by faking the header. Use 1 only when a platform proxy that appends
+   * the real address (and a deployment that does not let clients reach the API directly) is
+   * in front of the API. See docs/SECURITY.md.
+   */
+  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
+
   MAIL_HOST: z.string().min(1),
   MAIL_PORT: z.coerce.number().int().min(1).max(65535),
   MAIL_FROM: z.string().min(3),
@@ -43,6 +56,9 @@ export const envSchema = baseSchema.superRefine((env, ctx) => {
   }
   if (PLACEHOLDER_PATTERN.test(env.DATABASE_URL)) {
     issue("DATABASE_URL", "development credentials are not allowed in production");
+  }
+  if (env.RATE_LIMIT_SCALE !== 1) {
+    issue("RATE_LIMIT_SCALE", "must be 1 in production");
   }
   if (!env.COOKIE_SECURE) {
     issue("COOKIE_SECURE", "must be true in production");
