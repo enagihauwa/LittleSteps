@@ -17,7 +17,7 @@ Goal: make the child experience colourful, lively and varied: richer colour and 
 
 **TICKET ID:** TKT-089
 **TICKET TITLE:** Child motion and colour direction
-**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-014, TKT-015, TKT-018
+**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-014, TKT-015, TKT-018
 
 **DESCRIPTION / OBJECTIVE:** Decide, document and put into the tokens how the child area looks and moves when it is made brighter and livelier, so every later animation ticket follows one direction instead of improvising.
 **SCOPE:** Extend DESIGN_SYSTEM section 17 into a full spec: an extended child palette (more saturated category colours, rainbow accent set, sticker colours, soft decorative gradients for backgrounds), a motion language (idle life, squash and stretch, bounce, wiggle, parallax drift, celebration levels 1 to 3), timing and easing tokens, and the rules for when to use Lottie, Framer Motion or Three.js. Add the new colour roles to `styles/tokens.css` and every foreground/background pair to `styles/contrast-pairs.ts`; add motion tokens and a `MotionLevel` concept (full, calm, off) used by all later tickets; show the palette and motion samples in the dev gallery.

@@ -85,6 +85,43 @@
   --color-red-100: #fde8e8;
   --color-red-600: #b42318;
 
+  /* Child decoration palette (TKT-089, docs/DESIGN_SYSTEM.md section 17). Decoration only: text
+     never sits on a rainbow or bright colour; stickers carry dark text and are contrast-checked. */
+  --color-rainbow-coral: #ff6b57;
+  --color-rainbow-orange: #ff9f1c;
+  --color-rainbow-yellow: #ffd23f;
+  --color-rainbow-green: #2ec27e;
+  --color-rainbow-blue: #1fa2ff;
+  --color-rainbow-violet: #8e5bff;
+  --color-cat-bright-alphabet: #e83e9a;
+  --color-cat-bright-numbers: #3d8bff;
+  --color-cat-bright-colours-shapes: #ff8a1f;
+  --color-cat-bright-animals: #26c46b;
+  --color-cat-bright-objects: #ffc800;
+  --color-sticker-pink: #ff9ec7;
+  --color-sticker-lime: #b8e45a;
+  --color-sticker-aqua: #5fd9d1;
+  --color-sticker-lilac: #c3a6ff;
+  --color-sticker-peach: #ffb48a;
+  --color-sticker-lemon: #ffe066;
+
+  /* Soft background gradients (decoration behind content, never behind text). */
+  --background-image-gradient-sky: linear-gradient(
+    180deg,
+    var(--color-sky-100),
+    var(--color-primary-100)
+  );
+  --background-image-gradient-meadow: linear-gradient(
+    180deg,
+    var(--color-sky-100),
+    var(--color-leaf-100)
+  );
+  --background-image-gradient-sunrise: linear-gradient(
+    180deg,
+    var(--color-sun-100),
+    var(--color-secondary-100)
+  );
+
   /* Keyboard focus ring colour. Drawn with a gap, so it is measured against the page. */
   --color-focus: #1d4ed8;
 
@@ -141,11 +178,19 @@
   --breakpoint-xs: 22.5rem;
   --breakpoint-2xl: 90rem;
 
-  /* Motion (durations are CSS-only; the reduced-motion hook arrives in TKT-018) */
+  /* Motion (docs/DESIGN_SYSTEM.md section 17; mirrored for JavaScript in lib/motion-tokens.ts) */
   --duration-press: 150ms;
   --duration-feedback: 250ms;
+  --duration-feedback-slow: 400ms;
+  --duration-transition: 300ms;
+  --duration-celebrate-1: 600ms;
+  --duration-celebrate-2: 1200ms;
   --duration-celebrate: 1800ms;
+  --duration-idle-bob: 3200ms;
+  --duration-idle-drift: 24000ms;
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-soft: cubic-bezier(0, 0, 0.2, 1);
 }
 
 /* ------------------------------------------------------------------ 2. Role mapping */

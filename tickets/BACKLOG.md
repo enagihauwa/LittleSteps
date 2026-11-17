@@ -39,7 +39,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 32    | TKT-032 | Child profile API                                                            | 05   | P0  | M      | 024, 011                | DONE    |
 | 33    | TKT-033 | Child profile management UI                                                  | 05   | P0  | M      | 032, 016, 029           | DONE    |
 | 34    | TKT-034 | Child mode entry + parent gate                                               | 05   | P0  | M      | 033, 017, 018           | DONE    |
-| 35    | TKT-089 | Child motion and colour direction                                            | 15   | P1  | M      | 014, 015, 018           | BACKLOG |
+| 35    | TKT-089 | Child motion and colour direction                                            | 15   | P1  | M      | 014, 015, 018           | DONE    |
 | 36    | TKT-035 | Content read API (categories, lessons)                                       | 06   | P0  | M      | 032, 011                | DONE    |
 | 37    | TKT-036 | Activity content API + authoring conventions                                 | 06   | P0  | L      | 035                     | BACKLOG |
 | 38    | TKT-037 | Seed content — Alphabet                                                      | 06   | P0  | L      | 036                     | BACKLOG |

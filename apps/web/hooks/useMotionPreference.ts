@@ -2,6 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
+import { type MotionLevel, motionLevel } from "@/lib/motion-level";
 import {
   getCalmMode,
   getSystemReducedMotion,
@@ -15,6 +16,8 @@ export interface MotionPreference {
   reduced: boolean;
   /** The device/browser "reduce motion" setting. */
   systemReduced: boolean;
+  /** full, calm or off: how much movement to play (lib/motion-level.ts). */
+  level: MotionLevel;
   /** The in-app calm mode a parent can switch on. */
   calmMode: boolean;
   setCalmMode: (value: boolean) => void;
@@ -33,5 +36,11 @@ export function useMotionPreference(): MotionPreference {
   const calmMode = useSyncExternalStore(subscribeCalmMode, getCalmMode, () => false);
   const setCalmMode = useCallback((value: boolean) => storeCalmMode(value), []);
 
-  return { reduced: systemReduced || calmMode, systemReduced, calmMode, setCalmMode };
+  return {
+    reduced: systemReduced || calmMode,
+    level: motionLevel({ systemReduced, calmMode }),
+    systemReduced,
+    calmMode,
+    setCalmMode,
+  };
 }

@@ -2,7 +2,7 @@
 
 Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-14.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–035 DONE (Epics 01–04 complete); next: TKT-089 (backlog order).**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–035 and TKT-089 DONE (Epics 01–04 complete); next: TKT-036.**
 
 | Milestone     | Epic                                   | Tickets      | Done   | Status      |
 | ------------- | -------------------------------------- | ------------ | ------ | ----------- |

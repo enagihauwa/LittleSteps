@@ -311,15 +311,39 @@ Audio supports a child who cannot read yet; it never replaces text. **Every soun
 
 **Verified in a real browser** (axe-core 4.14.0 injected into headless Edge, including real colour contrast): no violations on any page at 360 and 1280 px, or in the interactive states (form errors, dialog, sound off, calm mode, phone menu, account menu). Items axe marked "needs review" were examined and are listed in `tickets/COMPLETED.md`.
 
-## 17. Child motion and colour direction (planned, TKT-089; used by EPIC 15)
+## 17. Child motion and colour direction (implemented in TKT-089; used by EPIC 15)
 
-The child area should be bright, lively and varied. This section is the direction; TKT-089 turns it into tokens, tests and gallery samples, and every later animation ticket follows it.
+The child area is bright, lively and varied. This section is the direction; every later animation ticket follows it. Tokens live in `styles/tokens.css`, the JavaScript mirror of the motion tokens in `lib/motion-tokens.ts` (a test fails if they drift), the level logic in `lib/motion-level.ts`, and samples in the dev gallery ("Colour and motion direction"). The parent area is unchanged.
 
-**Colour**
+**Colour rules**
 
-- A richer child palette: more saturated category colours, a rainbow accent set, sticker colours and soft decorative gradients for backgrounds. All of it comes from tokens (no raw colours in components) and is added to the contrast tests.
-- Gradients and patterns are decoration only: **text always sits on a solid, contrast-checked surface** (AA, 4.5:1), and meaning never depends on colour alone.
-- The parent area stays calm and unchanged.
+- Colour is for decoration and meaning, never the only cue. **Text always sits on a solid, contrast-checked surface** (AA, 4.5:1); gradients and the rainbow and bright colours are decoration only.
+- No raw colour outside `tokens.css` (a test enforces it). The child theme keeps its soft-orange replacement for the red danger roles.
+
+| Token                                 | Value         | Purpose                                                                                                |
+| ------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------ |
+| `--color-rainbow-coral`               | #FF6B57       | Rainbow accent: confetti, borders, shapes (decoration)                                                 |
+| `--color-rainbow-orange`              | #FF9F1C       | Rainbow accent (decoration)                                                                            |
+| `--color-rainbow-yellow`              | #FFD23F       | Rainbow accent (decoration)                                                                            |
+| `--color-rainbow-green`               | #2EC27E       | Rainbow accent (decoration)                                                                            |
+| `--color-rainbow-blue`                | #1FA2FF       | Rainbow accent (decoration)                                                                            |
+| `--color-rainbow-violet`              | #8E5BFF       | Rainbow accent (decoration)                                                                            |
+| `--color-cat-bright-alphabet`         | #E83E9A       | Saturated backdrop for the alphabet category (decoration; labels use the existing `cat-alphabet` role) |
+| `--color-cat-bright-numbers`          | #3D8BFF       | Same for numbers                                                                                       |
+| `--color-cat-bright-colours-shapes`   | #FF8A1F       | Same for colours and shapes                                                                            |
+| `--color-cat-bright-animals`          | #26C46B       | Same for animals                                                                                       |
+| `--color-cat-bright-objects`          | #FFC800       | Same for everyday objects                                                                              |
+| `--color-sticker-pink`                | #FF9EC7       | Sticker and reward label fill; dark text (`text-fg`) on it passes 4.5:1                                |
+| `--color-sticker-lime`                | #B8E45A       | Sticker fill, dark text                                                                                |
+| `--color-sticker-aqua`                | #5FD9D1       | Sticker fill, dark text                                                                                |
+| `--color-sticker-lilac`               | #C3A6FF       | Sticker fill, dark text                                                                                |
+| `--color-sticker-peach`               | #FFB48A       | Sticker fill, dark text                                                                                |
+| `--color-sticker-lemon`               | #FFE066       | Sticker fill, dark text                                                                                |
+| `--background-image-gradient-sky`     | sky to blue   | Page background behind decoration (`bg-gradient-sky`)                                                  |
+| `--background-image-gradient-meadow`  | sky to green  | Background for animals and nature scenes (`bg-gradient-meadow`)                                        |
+| `--background-image-gradient-sunrise` | sun to orange | Background for rewards and celebrations (`bg-gradient-sunrise`)                                        |
+
+Each sticker pair (dark ink on the sticker fill) is in `styles/contrast-pairs.ts` and checked in both themes.
 
 **Motion language** (consistent everywhere)
 
@@ -327,7 +351,32 @@ The child area should be bright, lively and varied. This section is the directio
 - Feedback: squash and stretch on press, bounce on success, a soft wiggle (never a buzzer) when an answer needs another try.
 - Celebration in three levels: 1 a small sparkle (correct answer), 2 a burst (activity finished), 3 a full celebration (badge earned).
 - Transitions: slide and fade between activities, parallax drift on category backgrounds.
-- Timing: feedback 150 to 400 ms, celebrations at most 2 s; motion never blocks interaction.
+- Motion never blocks interaction.
+
+| Token                      | Value                             | Purpose                                                     |
+| -------------------------- | --------------------------------- | ----------------------------------------------------------- |
+| `--duration-press`         | 150 ms                            | Press squash                                                |
+| `--duration-feedback`      | 250 ms                            | Correct or try-again feedback                               |
+| `--duration-feedback-slow` | 400 ms                            | Slowest feedback (the upper limit)                          |
+| `--duration-transition`    | 300 ms                            | Slide and fade between screens or activities                |
+| `--duration-celebrate-1`   | 600 ms                            | Celebration level 1: sparkle                                |
+| `--duration-celebrate-2`   | 1200 ms                           | Celebration level 2: burst                                  |
+| `--duration-celebrate`     | 1800 ms                           | Celebration level 3: full celebration (never more than 2 s) |
+| `--duration-idle-bob`      | 3200 ms                           | One idle bob cycle                                          |
+| `--duration-idle-drift`    | 24000 ms                          | One parallax or cloud drift cycle                           |
+| `--ease-bounce`            | cubic-bezier(0.34, 1.56, 0.64, 1) | Playful overshoot: hops, pops, squash                       |
+| `--ease-soft`              | cubic-bezier(0.4, 0, 0.2, 1)      | Calm, even movement: idle, drift                            |
+| `--ease-out-soft`          | cubic-bezier(0, 0, 0.2, 1)        | Things arriving: enter and fade in                          |
+
+**MotionLevel** (`lib/motion-level.ts`, also `useMotionPreference().level`) decides what plays:
+
+| Level  | When                               | Plays                                                                                   |
+| ------ | ---------------------------------- | --------------------------------------------------------------------------------------- |
+| `full` | Neither setting is on              | Every motion above; idle loops; celebrations up to level 3                              |
+| `calm` | A parent turned on calm mode       | Soft fades only, no movement through space, nothing loops, celebrations stay at level 1 |
+| `off`  | The device asks for reduced motion | Nothing moves: the still frame, the caption and the text                                |
+
+Helpers: `allowsMovement`, `allowsFades`, `allowsLooping`, `maxCelebrationLevel`. A calm or off child still gets the same meaning (a still star and the words "Well done"), never a missing reward.
 
 **Which tool for what**
 
@@ -339,8 +388,8 @@ The child area should be bright, lively and varied. This section is the directio
 
 **Guardrails**
 
-1. `MotionLevel` (full, calm, off) decides what plays. Calm mode and `prefers-reduced-motion` give a still frame or a fade, never nothing at all for meaning (the caption and the text stay).
-2. No flashing more than 3 times a second, no large high-contrast flicker, no looping motion that cannot be paused beyond 5 seconds. Each animation gets a written photosensitivity review.
+1. `MotionLevel` decides what plays; calm and off give a still frame or a fade, never a loss of meaning.
+2. No flashing more than 3 times a second, no large high-contrast flicker, no looping motion that cannot be paused beyond 5 seconds (the gallery samples play at most twice). Each animation gets a written photosensitivity review.
 3. Wrong answers get encouragement, never a sad animation or a harsh sound (ADR-010).
 4. Heavy motion code loads lazily, only where used, with a still or 2D fallback (ARCHITECTURE, Motion, animation and 3D).
 5. Every animation or model file has a source and licence in docs/ASSET_LICENSES.md.

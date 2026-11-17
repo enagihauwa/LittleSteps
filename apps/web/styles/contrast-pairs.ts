@@ -20,6 +20,8 @@ export interface ContrastPair {
 
 const both: ThemeName[] = ["parent", "child"];
 
+const STICKERS = ["pink", "lime", "aqua", "lilac", "peach", "lemon"] as const;
+
 const CATEGORIES = ["alphabet", "numbers", "colours-shapes", "animals", "objects"] as const;
 
 export const CONTRAST_PAIRS: ContrastPair[] = [
@@ -91,6 +93,16 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
     min: 3,
     themes: both,
   },
+
+  // Sticker colours carry dark text (TKT-089). Rainbow, bright-category and gradient colours are
+  // decoration only: no text is ever placed on them, so they need no text pair.
+  ...STICKERS.map((name): ContrastPair => ({
+    name: `text on ${name} sticker`,
+    fg: "--color-ink-900",
+    bg: `--color-sticker-${name}`,
+    min: 4.5,
+    themes: both,
+  })),
 
   // Category tiles: the label colour on each category fill
   ...CATEGORIES.map((slug): ContrastPair => ({

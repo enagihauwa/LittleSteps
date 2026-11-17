@@ -345,3 +345,11 @@
 - **Tests:** 12 new real-PostgreSQL tests: login needed, order and counts, other child's progress not counted, age filter (including a 2-year-old), unpublished lessons and categories hidden, unknown category 404, another parent's child 404, lesson with ordered published activities, unpublished/hidden/malformed lesson ids 404, cache headers.
 - **Not done / notes:** `GET /lessons/:lessonId` has no child so it applies no age filter or progress (as the route has no child id); no live-server run (integration tests use the real app and database).
 - **Next:** TKT-089 (backlog order; TKT-035 was taken early because it does not depend on it), then TKT-036.
+
+## TKT-089 — Child motion and colour direction (2026-11-17)
+
+- **Implemented:** DESIGN_SYSTEM section 17 is now the full spec (every new token with its purpose, motion language, MotionLevel table, tool rules, guardrails); new tokens in `styles/tokens.css` (6 rainbow accents, 5 bright category colours, 6 sticker colours, 3 gradients, motion durations and easings); `lib/motion-tokens.ts` (numbers for Framer Motion); `lib/motion-level.ts` and `useMotionPreference().level` (full, calm, off); gallery section "Colour and motion direction" with the palette and one sample per level. No new dependencies; the parent theme is unchanged.
+- **Tests:** 6 sticker contrast pairs (both themes), token-to-JavaScript drift test, token-to-spec test (every new token is explained in the doc), gradients use palette tokens only, MotionLevel mapping and helper tests; the gallery axe test and the no-raw-colour test still pass.
+- **Real browser (headless Edge, the running web server):** gallery palette at phone (360 px) and tablet (820 px) widths: all swatches, stickers with dark text and gradients readable, no sideways scrolling; the "full" sample really moves (squash and bounce) while calm and off do not. The first run found a hydration mismatch from a "your current level" label in the samples; the label was removed and a re-run showed no console errors.
+- **Not done / notes:** the new colours and levels are not used by any screen yet (later EPIC 15 tickets use them); decorative colours have no text pairs by design.
+- **Next:** TKT-036 (activity content API and authoring conventions), then TKT-090 per the backlog.

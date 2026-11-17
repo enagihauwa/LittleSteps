@@ -15,6 +15,8 @@ import {
 } from "@/components/ui-child";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
 
+import { ChildPalette } from "./ChildPalette";
+
 const VARIANTS: BigButtonVariant[] = ["primary", "accent", "positive", "quiet"];
 const EXPRESSIONS: MascotExpression[] = ["happy", "cheer", "thinking", "sleepy"];
 
@@ -167,6 +169,10 @@ export function ChildGallery() {
           <AudioButton caption="Apple" variant="primary" />
           <AudioButton caption="A is for apple" audioKey="not-in-the-manifest" variant="positive" />
         </div>
+      </Section>
+
+      <Section title="Colour and motion direction (TKT-089)">
+        <ChildPalette />
       </Section>
 
       <Section title="Mascot (Pip)">

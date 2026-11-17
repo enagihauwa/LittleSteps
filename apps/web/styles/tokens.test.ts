@@ -181,3 +181,29 @@ describe("self-hosted fonts", () => {
     expect(globals + css).not.toMatch(/fonts\.googleapis|fonts\.gstatic/);
   });
 });
+
+describe("child palette and motion tokens (TKT-089)", () => {
+  const docs = readFileSync(
+    fileURLToPath(new URL("../../../docs/DESIGN_SYSTEM.md", import.meta.url)),
+    "utf8",
+  );
+  const names = [
+    ...css.matchAll(
+      /^\s*(--(?:color-(?:rainbow|sticker|cat-bright)-[\w-]+|background-image-gradient-[\w-]+|duration-[\w-]+|ease-[\w-]+)):/gm,
+    ),
+  ].map((m) => m[1] as string);
+
+  it("defines the whole set", () => {
+    expect(names.length).toBeGreaterThanOrEqual(30);
+  });
+
+  it.each(names)("%s is listed in the design system spec", (name) => {
+    expect(docs, `${name} must be explained in docs/DESIGN_SYSTEM.md section 17`).toContain(name);
+  });
+
+  it("gradients are built from palette tokens only (no raw colours)", () => {
+    for (const match of css.matchAll(/--background-image-gradient-[\w-]+:\s*([^;]+);/g)) {
+      expect(match[1]).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|hsl\(/i);
+    }
+  });
+});
