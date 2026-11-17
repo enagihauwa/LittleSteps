@@ -46,6 +46,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Child mode entry: /play/[childId] verified with the API (another parent's child shows not-found), active-child context, and the grown-ups gate (adult question plus press-and-hold) leading to settings (TKT-034).
 - Content read API: categories and lessons for a child (age-filtered, with progress) and a lesson with its activities (TKT-035).
 - Child colour and motion direction: rainbow, bright-category and sticker colours, soft gradients, motion timing and easing tokens, `MotionLevel` (full, calm, off) and gallery samples (TKT-089).
+- Activity content API (questions, options, config) and content authoring conventions: per-type config schemas, content validator, asset manifest and docs/CONTENT_GUIDE.md (TKT-036).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

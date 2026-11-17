@@ -19,7 +19,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 
 **TICKET ID:** TKT-036
 **TICKET TITLE:** Activity content API and content authoring conventions
-**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-035
+**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-035
 
 **DESCRIPTION / OBJECTIVE:** Deliver full activity payloads and define how content is authored and validated.
 **SCOPE:** `activities` module; `GET /activities/:activityId` (ordered questions/options, `config`); seed-data format (typed TS in `prisma/seed-data/`) with a zod schema per `ActivityType` config; asset manifest listing allowed media keys; seed validation fails on unknown keys or missing alt text/caption; `docs/CONTENT_GUIDE.md` for authors; ADR-007 behaviour (payload includes correctness for instant feedback).

@@ -353,3 +353,10 @@
 - **Real browser (headless Edge, the running web server):** gallery palette at phone (360 px) and tablet (820 px) widths: all swatches, stickers with dark text and gradients readable, no sideways scrolling; the "full" sample really moves (squash and bounce) while calm and off do not. The first run found a hydration mismatch from a "your current level" label in the samples; the label was removed and a re-run showed no console errors.
 - **Not done / notes:** the new colours and levels are not used by any screen yet (later EPIC 15 tickets use them); decorative colours have no text pairs by design.
 - **Next:** TKT-036 (activity content API and authoring conventions), then TKT-090 per the backlog.
+
+## TKT-036 — Activity content API and authoring conventions (2026-11-17)
+
+- **Implemented:** `GET /activities/:activityId` (published only; ordered questions and options with `isCorrect`; config checked per type with defaults; private cache); `packages/shared/src/content.ts`: a strict config schema for each of the 8 activity types, the seed-data schema, the asset manifest (`DEFAULT_ASSET_MANIFEST`: known sounds; picture keys arrive with the artwork) and `validateContent` (unknown keys, unknown media or audio keys, pictures without words, addresses, repeated sort orders or slugs, per-type option rules); `prisma/seed-data/index.ts` (empty `SEED_CONTENT`, validated by a test); `docs/CONTENT_GUIDE.md`; API_DOCUMENTATION.md. No new dependencies.
+- **Tests:** 12 shared tests (validator and each config schema, content passes) and 5 real-PostgreSQL tests (login, ordered payload with correctness, config defaults, unpublished activity/lesson/category and bad ids 404, bad stored config gives a plain 500).
+- **Not done / notes:** the alt-text rule is "a picture needs a prompt or label" because the database has no separate alt field; the seeder that writes content to the database is TKT-037; no live-server run.
+- **Next:** TKT-037 (seed content: alphabet).

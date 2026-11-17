@@ -192,3 +192,11 @@ A limit is checked before anything else about the request (before the password i
 - **Age rule.** A lesson is shown when its `minAgeGroup` is the child's age group or younger (`isAgeAppropriate` in `@littlesteps/shared`).
 - **`GET /lessons/:lessonId`** returns one published lesson (in a published category) with its published activities (`id`, `type`, `title`) in order. It has no child, so no age filter or progress; unpublished or malformed ids are `404`. Full activity content is TKT-036.
 - **Caching.** The child routes send `Cache-Control: private, no-cache` (they include progress); the lesson route sends `private, max-age=300` (content only).
+
+### Activity content API (implemented, TKT-036)
+
+- **`GET /activities/:activityId`** returns a published activity (in a published lesson and category): `id`, `lessonId`, `type`, `title`, `instruction`, `audioKey`, `config` (checked for its type, defaults filled in), and `questions` in order, each with `prompt`, `audioKey`, `mediaKey` and `options` in order (`id`, `label`, `mediaKey`, `audioKey`, `isCorrect`, `matchGroup`).
+- **Correctness is included** so games answer instantly (ADR-007); the server still works out stars from the answers submitted at the end.
+- **Errors.** Unpublished, missing or malformed ids are `404`. A stored config that does not match its type is a plain `500` (logged, never described to the client); seed validation prevents it.
+- **Caching.** `Cache-Control: private, max-age=300`.
+- **Authoring.** Content rules, per-type `config` and the asset manifest are in `docs/CONTENT_GUIDE.md`.

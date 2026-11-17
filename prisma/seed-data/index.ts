@@ -1,0 +1,8 @@
+import type { SeedContent } from "../../packages/shared/src/content";
+
+/**
+ * The learning content that is put into the database (docs/CONTENT_GUIDE.md). Each content
+ * ticket (alphabet, numbers, ...) adds its category here. The shared package's tests validate
+ * this file against the schemas and the asset manifest, so malformed content cannot be merged.
+ */
+export const SEED_CONTENT: SeedContent = { categories: [] };

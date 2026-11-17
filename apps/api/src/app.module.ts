@@ -4,6 +4,7 @@ import { APP_GUARD } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { LoggerModule } from "nestjs-pino";
 
+import { ActivitiesModule } from "./activities/activities.module";
 import { AuthModule } from "./auth/auth.module";
 import { ClientHeaderGuard } from "./auth/client-header.guard";
 import { JwtAuthGuard } from "./auth/jwt-auth.guard";
@@ -55,6 +56,7 @@ export class AppModule {
         AuthModule,
         ChildrenModule,
         ContentModule,
+        ActivitiesModule,
         ConsentModule,
         MailModule,
       ],
