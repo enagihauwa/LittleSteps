@@ -10,9 +10,9 @@
     "emitDecoratorMetadata": true,
     "isolatedModules": true,
     "outDir": "dist",
-    "rootDir": ".",
+    "rootDir": "../..",
     "incremental": false,
     "noEmit": false
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "scripts", "../../prisma/seed-data"]
 }

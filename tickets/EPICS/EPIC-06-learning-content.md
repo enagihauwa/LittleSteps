@@ -32,7 +32,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 
 **TICKET ID:** TKT-037
 **TICKET TITLE:** Seed content — Alphabet
-**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-036
+**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-036
 
 **DESCRIPTION / OBJECTIVE:** Complete A–Z content and illustrations.
 **SCOPE:** Category + ~9 lessons (3 letters each; Y–Z last): per letter a flashcard (upper/lower, word, e.g. "A is for Apple", audio key/spoken text), picture-recognition and matching activities; original SVG illustrations (or emoji fallbacks documented); idempotent seed (upsert by slug).

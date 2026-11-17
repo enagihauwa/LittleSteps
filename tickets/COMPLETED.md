@@ -360,3 +360,11 @@
 - **Tests:** 12 shared tests (validator and each config schema, content passes) and 5 real-PostgreSQL tests (login, ordered payload with correctness, config defaults, unpublished activity/lesson/category and bad ids 404, bad stored config gives a plain 500).
 - **Not done / notes:** the alt-text rule is "a picture needs a prompt or label" because the database has no separate alt field; the seeder that writes content to the database is TKT-037; no live-server run.
 - **Next:** TKT-037 (seed content: alphabet).
+
+## TKT-037 — Seed content: Alphabet (2026-11-17)
+
+- **Implemented:** `prisma/seed-data/alphabet.ts` (category `alphabet`, nine lessons: eight of three letters, then Y and Z; per lesson a flashcard, a picture-recognition and a matching activity; every letter has a familiar object, for example goat, hen, mango and yam alongside apple and ball, and "X is for X-ray"); picture keys in `packages/shared/src/media.ts` as **emoji fallbacks** (documented in ASSET_LICENSES.md and CONTENT_GUIDE.md); the idempotent seeder `apps/api/src/seed/seed-content.ts` (validates first, upserts by slug or position, removes dropped questions and options) with the `pnpm db:seed` command; root workspace link to the shared package so `prisma/seed-data` imports it normally. No new external dependencies.
+- **Tests:** 5 content-lint tests (nine lessons in order, a word and picture for each letter A to Z, every letter on a flashcard, each picture question has exactly one picture starting with its letter, every letter matched) and 5 real-PostgreSQL seed tests (all 26 letters written with exact counts, running again changes nothing, edits applied and removed rows deleted, invalid content refused with nothing written, served correctly by the content API).
+- **Real database:** ran `pnpm db:seed` twice against the dev database: both runs reported 1 category, 9 lessons, 27 activities, 61 questions, 130 options and the database held exactly that. The content stays in the dev database (there are still no parents or children).
+- **Not done / notes:** pictures are emoji, not drawn artwork (looks differ by device; replace by changing the manifest); no audio clips for letters (the spoken text path in the audio service is used instead); a renderer that shows the lessons is later tickets.
+- **Next:** TKT-038 (seed content: numbers and counting).

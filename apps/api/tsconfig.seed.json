@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "rootDir": "../..", "outDir": "dist/seed-build", "types": ["node"] },
+  "include": ["scripts", "src/seed", "../../prisma/seed-data"],
+  "exclude": ["**/*.spec.ts"]
+}

@@ -19,7 +19,7 @@ category  (slug, title, iconKey, colorToken, sortOrder, lessons[])
 
 ## 2. Pictures and sounds are keys, never addresses
 
-- `mediaKey` and `audioKey` are lower-case keys (letters, digits, `.`, `_`, `-`). They must be listed in the asset manifest (`DEFAULT_ASSET_MANIFEST` in `packages/shared/src/content.ts`): `mediaKeys` for pictures, `audioKeys` for sounds. Add a key to the manifest in the same change that adds the file, and record its source and licence in `docs/ASSET_LICENSES.md`.
+- `mediaKey` and `audioKey` are lower-case keys (letters, digits, `.`, `_`, `-`). They must be listed in the asset manifest (`DEFAULT_ASSET_MANIFEST` in `packages/shared/src/content.ts`): `mediaKeys` are the pictures in `packages/shared/src/media.ts` (an emoji and its words per key until artwork exists), `audioKeys` are the sounds. Add a key to the manifest in the same change that adds the file, and record its source and licence in `docs/ASSET_LICENSES.md`.
 - No addresses anywhere: no `http://`, no leading `/`, no `data:`. Files are served from the app's own origin by the web asset manifest.
 
 ## 3. Every picture has words (text equivalent)
@@ -59,3 +59,11 @@ The words are shown as the caption and read by screen readers.
 ## 7. Checking your content
 
 `pnpm --filter @littlesteps/shared test` runs the validator on `SEED_CONTENT`. It reports every problem with where it is, for example: `category "alphabet" lesson "a-to-c" activity "Find the apple" (PICTURE_RECOGNITION) question 1: a picture needs a prompt (its text equivalent)`.
+
+## 8. Putting content into the database
+
+`pnpm db:seed` (with `DATABASE_URL` set) validates `SEED_CONTENT` and writes it. It is safe to repeat: rows are matched on slug or position, so nothing is duplicated and edits are applied; questions and options removed from the content are deleted, but categories, lessons and activities are never deleted (progress refers to them), so retire one with `isPublished: false`. Content that fails validation is refused before anything is written.
+
+## 9. The alphabet pattern (TKT-037)
+
+Nine lessons (A to C ... V to X, then Y and Z), each with a flashcard activity ("A is for apple": the prompt starts with the letter), a picture-recognition activity (one picture starts with the letter, two do not) and a matching activity (letter to picture). Other categories follow the same shape.

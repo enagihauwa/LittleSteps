@@ -27,7 +27,8 @@
     "db:migrate": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:reset": "prisma migrate reset",
-    "db:status": "prisma migrate status"
+    "db:status": "prisma migrate status",
+    "db:seed": "pnpm --filter @littlesteps/api seed"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -39,6 +40,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prettier": "^3.10.1",
+    "@littlesteps/shared": "workspace:*",
     "prisma": "7.10.1",
     "typescript": "6.0.3",
     "typescript-eslint": "^8.72.2"

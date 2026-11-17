@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { ACTIVITY_TYPES, type ActivityType, AGE_GROUPS } from "./enums";
+import { MEDIA_ASSETS } from "./media";
 
 /**
  * How learning content is written and checked (docs/CONTENT_GUIDE.md). The seed data in
@@ -14,9 +15,9 @@ export interface AssetManifest {
   audioKeys: ReadonlySet<string>;
 }
 
-/** Sounds that exist today (apps/web/public/audio). Media keys are added with the artwork. */
+/** Sounds that exist today (apps/web/public/audio) and the pictures in media.ts. */
 export const DEFAULT_ASSET_MANIFEST: AssetManifest = {
-  mediaKeys: new Set<string>(),
+  mediaKeys: new Set(Object.keys(MEDIA_ASSETS)),
   audioKeys: new Set(["chime", "pop", "sparkle"]),
 };
 

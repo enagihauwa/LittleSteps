@@ -27,7 +27,9 @@ The three sample sound effects are **original to this project**: plain sine tone
 
 ## Illustrations
 
-None yet (PRD Q2). Record each file here when added.
+No illustration files yet (PRD Q2). The child avatars (TKT-033) are original SVG drawn in code (`features/children/Avatar.tsx`).
+
+**Alphabet pictures (TKT-037) use emoji as a documented fallback.** Each picture key in `packages/shared/src/media.ts` is an emoji that the device draws with its own system font, so no image file is bundled and there is no file licence to track. Looks differ a little by device. Approximations: `alphabet.yam` is the roasted sweet potato emoji; `alphabet.x-ray` and `alphabet.goat` need a recent operating system (Unicode 14 and 5). They are replaced by original SVG artwork by changing the manifest, without touching the content.
 
 ## Animation and 3D assets (policy, EPIC 15)
 
