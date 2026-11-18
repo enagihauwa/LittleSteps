@@ -49,6 +49,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Activity content API (questions, options, config) and content authoring conventions: per-type config schemas, content validator, asset manifest and docs/CONTENT_GUIDE.md (TKT-036).
 - Alphabet content (A to Z in nine lessons: flashcards, picture recognition, matching) and an idempotent seeder, `pnpm db:seed` (TKT-037).
 - Numbers content, 1 to 20 in four lessons: flashcards, counting, number-to-amount matching and multiple choice (TKT-038).
+- Colours and shapes content: six colours, six shapes, matching and sorting, with the colour always written as a word too (TKT-039).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

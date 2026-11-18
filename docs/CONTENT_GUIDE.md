@@ -71,3 +71,7 @@ Nine lessons (A to C ... V to X, then Y and Z), each with a flashcard activity (
 ## 10. The numbers pattern (TKT-038)
 
 Four lessons (1 to 5, 6 to 10, 11 to 15, 16 to 20; older age groups for bigger numbers), each with: a flashcard per number ("7 is seven"), a counting activity (how many apples, stars, ducks ...; choices are the right number and two near misses between 1 and the lesson's biggest), a matching activity (digit to an amount written in words with the counted object, so the digit is never given away) and a multiple-choice activity (which number is "seven"). Counting pictures are emoji for now (`numbers.*` in `packages/shared/src/media.ts`); renderers must space them so they do not overlap.
+
+## 11. The colours and shapes pattern (TKT-039)
+
+Four lessons: primary colours (red, blue, yellow), more colours (green, orange, purple), basic shapes (circle, square, triangle, rectangle, star, heart) and sorting (3-year-olds and up). **Colour is never the only cue:** every colour picture comes with the colour's word as its label or prompt, and each colour is also shown with a familiar object ("a banana is yellow"). Shapes are plain dark glyphs (no colour needed). Sorting activities give each box a name (`config.bins`) and every thing a word label; each thing's `matchGroup` is the key of its box. The pictures are emoji and glyphs for now (`colours.*`, `shapes.*` in `packages/shared/src/media.ts`).

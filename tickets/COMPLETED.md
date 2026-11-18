@@ -376,3 +376,12 @@
 - **Real database:** `pnpm db:seed` run twice on the dev database; the database holds exactly 2 categories, 13 lessons, 43 activities, 125 questions, 290 options.
 - **Not done / notes:** pictures are emoji; the overlap-free arrangement of up to 20 counted objects is the renderer's job (noted in the guide); no audio clips.
 - **Next:** TKT-039 (seed content: colours and shapes).
+
+## TKT-039 — Seed content: Colours and shapes (2026-11-18)
+
+- **Implemented:** `prisma/seed-data/colours-shapes.ts` (category `colours-shapes`, four lessons: primary colours red/blue/yellow, more colours green/orange/purple, basic shapes circle/square/triangle/rectangle/star/heart, and sorting for ages 3 and up). Colour lessons have a flashcard, find-the-colour, colour-to-object matching and what-colour multiple choice; shapes have flashcards, find-the-shape and shape-to-name matching; sorting has two SORTING activities (by colour into red/blue/yellow boxes, by shape into circle/square/triangle boxes). Colour swatches, objects, shape glyphs and sort items are keys in `packages/shared/src/media.ts` (emoji and plain dark glyphs; colour values are never stored, so they stay in the design tokens). No new dependencies.
+- **Colour-blind-safe cues:** every colour picture carries the colour's word (label or prompt) and a familiar object; a test checks it for every colour option and question. Shapes are dark glyphs that do not use colour.
+- **Tests:** 9 content-lint tests (lesson order, all six colours and shapes on flashcards, the word cue on every colour picture, exactly one right answer, what-colour answers right, proper English such as "an apple" and "blueberries are", matching partners, sorting boxes) and the real-PostgreSQL seed test updated (3 categories, 17 lessons, 56 activities, 160 questions, 380 options; repeat run unchanged; a 2-year-old sees 3 of the 4 lessons). The grammar test caught a real mistake ("a apple") before it was seeded.
+- **Real database:** `pnpm db:seed` twice on the dev database; it holds exactly those counts.
+- **Not done / notes:** pictures are emoji and glyphs, no audio clips; the sorting renderer (drag and tap) is a later ticket.
+- **Next:** TKT-040 (seed content: animals and sounds).

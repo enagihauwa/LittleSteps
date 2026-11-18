@@ -73,7 +73,96 @@ export const COUNTING_OBJECTS = [
   { key: "numbers.car", emoji: "🚗", singular: "car", plural: "cars" },
 ] as const;
 
+/**
+ * Colours (TKT-039): a coloured swatch and one familiar object of that colour. The colour is
+ * always written as a word as well, so it is never the only cue.
+ */
+export const COLOURS = [
+  {
+    name: "red",
+    key: "colours.red",
+    emoji: "🔴",
+    object: { key: "alphabet.apple", emoji: "🍎", word: "apple" },
+  },
+  {
+    name: "blue",
+    key: "colours.blue",
+    emoji: "🔵",
+    object: { key: "colours.blueberries", emoji: "🫐", word: "blueberries" },
+  },
+  {
+    name: "yellow",
+    key: "colours.yellow",
+    emoji: "🟡",
+    object: { key: "colours.banana", emoji: "🍌", word: "banana" },
+  },
+  {
+    name: "green",
+    key: "colours.green",
+    emoji: "🟢",
+    object: { key: "colours.frog", emoji: "🐸", word: "frog" },
+  },
+  {
+    name: "orange",
+    key: "colours.orange",
+    emoji: "🟠",
+    object: { key: "colours.carrot", emoji: "🥕", word: "carrot" },
+  },
+  {
+    name: "purple",
+    key: "colours.purple",
+    emoji: "🟣",
+    object: { key: "colours.grapes", emoji: "🍇", word: "grapes" },
+  },
+] as const;
+
+/** Shapes are plain dark glyphs, so they never depend on colour. */
+export const SHAPES = [
+  { name: "circle", key: "shapes.circle", glyph: "●" },
+  { name: "square", key: "shapes.square", glyph: "■" },
+  { name: "triangle", key: "shapes.triangle", glyph: "▲" },
+  { name: "rectangle", key: "shapes.rectangle", glyph: "▬" },
+  { name: "star", key: "shapes.star", glyph: "★" },
+  { name: "heart", key: "shapes.heart", glyph: "♥\uFE0E" },
+] as const;
+
+/** Things to sort by colour or by shape (TKT-039). */
+export const SORT_ITEMS = {
+  red: [
+    { key: "alphabet.apple", emoji: "🍎", word: "apple" },
+    { key: "colours.strawberry", emoji: "🍓", word: "strawberry" },
+  ],
+  blue: [
+    { key: "colours.blueberries", emoji: "🫐", word: "blueberries" },
+    { key: "colours.whale", emoji: "🐋", word: "whale" },
+  ],
+  yellow: [
+    { key: "colours.banana", emoji: "🍌", word: "banana" },
+    { key: "colours.sunflower", emoji: "🌻", word: "sunflower" },
+  ],
+  circle: [
+    { key: "alphabet.ball", emoji: "⚽", word: "ball" },
+    { key: "shapes.cookie", emoji: "🍪", word: "cookie" },
+  ],
+  square: [
+    { key: "shapes.gift", emoji: "🎁", word: "gift" },
+    { key: "shapes.dice", emoji: "🎲", word: "dice" },
+  ],
+  triangle: [
+    { key: "shapes.pizza", emoji: "🍕", word: "pizza slice" },
+    { key: "shapes.mountain", emoji: "⛰️", word: "mountain" },
+  ],
+} as const;
+
 export const MEDIA_ASSETS: Record<string, MediaAsset> = Object.fromEntries([
   ...Object.values(ALPHABET_WORDS).map((w) => [w.key, { emoji: w.emoji, label: w.word }]),
   ...COUNTING_OBJECTS.map((o) => [o.key, { emoji: o.emoji, label: o.singular }]),
+  ...COLOURS.flatMap((c) => [
+    [c.key, { emoji: c.emoji, label: c.name }],
+    [c.object.key, { emoji: c.object.emoji, label: c.object.word }],
+  ]),
+  ...SHAPES.map((sh) => [sh.key, { emoji: sh.glyph, label: sh.name }]),
+  ...Object.values(SORT_ITEMS).flatMap((items) =>
+    items.map((i) => [i.key, { emoji: i.emoji, label: i.word }]),
+  ),
 ]);

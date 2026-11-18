@@ -58,7 +58,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 
 **TICKET ID:** TKT-039
 **TICKET TITLE:** Seed content — Colours and shapes
-**EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036
+**EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036
 
 **DESCRIPTION / OBJECTIVE:** Colours (red, blue, yellow primary + green, orange, purple) and shapes (circle, square, triangle, rectangle, star, heart).
 **SCOPE:** Lessons: primary colours, more colours, basic shapes, shape sorting; flashcards, colour↔object matching, sorting by colour/shape, multiple choice; colour-blind-safe cues (label + pattern/icon, not colour only).
