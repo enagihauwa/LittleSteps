@@ -45,7 +45,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 38    | TKT-037 | Seed content — Alphabet                                                      | 06   | P0  | L      | 036                     | DONE    |
 | 39    | TKT-038 | Seed content — Numbers                                                       | 06   | P1  | M      | 036                     | DONE    |
 | 40    | TKT-039 | Seed content — Colours and shapes                                            | 06   | P1  | M      | 036                     | DONE    |
-| 41    | TKT-040 | Seed content — Animals and sounds                                            | 06   | P1  | M      | 036, 019                | BACKLOG |
+| 41    | TKT-040 | Seed content — Animals and sounds                                            | 06   | P1  | M      | 036, 019                | DONE    |
 | 42    | TKT-041 | Seed content — Everyday objects                                              | 06   | P1  | M      | 036                     | BACKLOG |
 | 43    | TKT-090 | Lottie animation support                                                     | 15   | P1  | M      | 015, 018, 089           | BACKLOG |
 | 44    | TKT-091 | Three.js scene foundation (lazy, with fallbacks)                             | 15   | P1  | L      | 018, 089                | BACKLOG |

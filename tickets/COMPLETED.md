@@ -385,3 +385,12 @@
 - **Real database:** `pnpm db:seed` twice on the dev database; it holds exactly those counts.
 - **Not done / notes:** pictures are emoji and glyphs, no audio clips; the sorting renderer (drag and tap) is a later ticket.
 - **Next:** TKT-040 (seed content: animals and sounds).
+
+## TKT-040 — Seed content: Animals and sounds (2026-11-18)
+
+- **Implemented:** `prisma/seed-data/animals.ts` (category `animals`, lessons farm, pets and wild, four animals each: cow, pig, sheep, horse, dog, cat, bird, mouse, lion, elephant, monkey, snake); per lesson a flashcard per animal ("Cow says Moo"), "which animal says Moo?", animal-to-written-sound matching and a MEMORY game of pairs. Animal pictures (emoji) and their written sounds in `packages/shared/src/media.ts`. No new dependencies.
+- **Sounds, the documented gap:** no recorded clips are bundled (PRD Q1 is open and only clips with a verified licence may ship, as the ticket says). Each animal's sound is written out as a caption and spoken by the existing speech-synthesis fallback. The gap and how to close it are recorded in ASSET_LICENSES.md and CONTENT_GUIDE.md. No clip licences exist to record yet.
+- **Tests:** 6 content-lint tests (lessons and four animals each, picture and written sound for every animal and different sounds within a lesson, flashcards show the sound, one right animal per question with its sound in the question, matching and memory structure, every audio key used resolves) plus a web test that the audio keys content may use are exactly the clips the web app ships; the real-PostgreSQL seed test updated (4 categories, 20 lessons, 68 activities, 190 questions, 464 options; a 2-year-old sees 2 of 3 animal lessons).
+- **Real database:** `pnpm db:seed` twice on the dev database; it holds exactly those counts.
+- **Not done / notes:** no recorded sounds (owner decision on sources needed); the memory game renderer is a later ticket.
+- **Next:** TKT-041 (seed content: everyday objects).

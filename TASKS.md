@@ -2,7 +2,7 @@
 
 Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-14.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–039 and TKT-089 DONE (Epics 01–04 complete); next: TKT-040.**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–040 and TKT-089 DONE (Epics 01–04 complete); next: TKT-041.**
 
 | Milestone     | Epic                                   | Tickets      | Done   | Status      |
 | ------------- | -------------------------------------- | ------------ | ------ | ----------- |
@@ -11,7 +11,7 @@ Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`
 | M2            | 03 Design System & UI Foundation       | 013–021 (9)  | 9      | Done        |
 | M3            | 04 Authentication                      | 022–031 (10) | 10     | Done        |
 | M3            | 05 Child Profiles                      | 032–034 (3)  | 0      | Backlog     |
-| M4            | 06 Learning Content & Dashboard        | 035–043 (9)  | 5      | In progress |
+| M4            | 06 Learning Content & Dashboard        | 035–043 (9)  | 6      | In progress |
 | M4/M5         | 07 Interactive Learning                | 044–049 (6)  | 0      | Backlog     |
 | M5            | 08 Games and Quizzes                   | 050–056 (7)  | 0      | Backlog     |
 | M6            | 09 Progress Tracking                   | 057–060 (4)  | 0      | Backlog     |

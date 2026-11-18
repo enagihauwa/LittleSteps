@@ -71,7 +71,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 
 **TICKET ID:** TKT-040
 **TICKET TITLE:** Seed content — Animals and sounds
-**EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036, TKT-019
+**EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036, TKT-019
 
 **DESCRIPTION / OBJECTIVE:** ~12 animals with names and sounds.
 **SCOPE:** Lessons: farm, pets, wild; flashcards, animal↔sound matching, memory pairs, picture recognition; licensed sound clips (CC0/own) with licences in `docs/ASSET_LICENSES.md`; text onomatopoeia captions ("Moo") as visual alternative.

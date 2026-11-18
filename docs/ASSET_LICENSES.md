@@ -25,6 +25,10 @@ The three sample sound effects are **original to this project**: plain sine tone
 
 **Not yet sourced:** real animal-sound recordings and any recorded voice. These need a licence decision (PRD Q1, which the owner has not answered). Until then words, letters and numbers are spoken by the browser's own speech engine (ADR-005), which sends nothing off the device. Candidates to evaluate later must be CC0 or similarly permissive; record source URL, author, licence and date here before adding any file.
 
+## Animal sounds (TKT-040): known gap
+
+**No animal sound recordings are bundled.** PRD question Q1 (where acceptable recordings come from) is still open, and only clips with a verified licence may ship. Each animal instead has its sound **written out** ("Moo", "Woof", ...) as a caption and as the words the audio service speaks with speech synthesis (the standard fallback for any missing audio key). Content uses no `audioKey` for animals. To close the gap: add CC0 or original clips to `apps/web/public/audio`, list each here with source, author, licence and date, add it to the audio manifest, and set `audioKey` in `prisma/seed-data/animals.ts`.
+
 ## Illustrations
 
 No illustration files yet (PRD Q2). The child avatars (TKT-033) are original SVG drawn in code (`features/children/Avatar.tsx`).

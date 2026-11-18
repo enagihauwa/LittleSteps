@@ -75,3 +75,7 @@ Four lessons (1 to 5, 6 to 10, 11 to 15, 16 to 20; older age groups for bigger n
 ## 11. The colours and shapes pattern (TKT-039)
 
 Four lessons: primary colours (red, blue, yellow), more colours (green, orange, purple), basic shapes (circle, square, triangle, rectangle, star, heart) and sorting (3-year-olds and up). **Colour is never the only cue:** every colour picture comes with the colour's word as its label or prompt, and each colour is also shown with a familiar object ("a banana is yellow"). Shapes are plain dark glyphs (no colour needed). Sorting activities give each box a name (`config.bins`) and every thing a word label; each thing's `matchGroup` is the key of its box. The pictures are emoji and glyphs for now (`colours.*`, `shapes.*` in `packages/shared/src/media.ts`).
+
+## 12. The animals pattern (TKT-040)
+
+Three lessons of four animals (farm and pets for 2-year-olds and up, wild for 3 and up). Each animal has a picture, its name and its **sound written out** ("Moo"): the written sound is the visual caption and the words the app speaks, because no recorded clips are bundled yet (see docs/ASSET_LICENSES.md). Activities: a flashcard per animal, "which animal says Moo?", matching each animal to its written sound, and a memory game with two cards of each animal. When recorded clips with verified licences exist, add them to the audio manifest and set `audioKey` on the questions; nothing else changes.

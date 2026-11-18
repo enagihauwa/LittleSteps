@@ -154,6 +154,26 @@ export const SORT_ITEMS = {
   ],
 } as const;
 
+/**
+ * Twelve animals in three groups (TKT-040). `sound` is the written sound ("Moo"): it is the
+ * visual caption and the words the app speaks. No recorded clips are bundled yet (docs/ASSET_LICENSES.md).
+ */
+export const ANIMAL_GROUPS = ["farm", "pets", "wild"] as const;
+export const ANIMALS = [
+  { name: "cow", group: "farm", key: "animals.cow", emoji: "🐄", sound: "Moo" },
+  { name: "pig", group: "farm", key: "animals.pig", emoji: "🐖", sound: "Oink" },
+  { name: "sheep", group: "farm", key: "animals.sheep", emoji: "🐑", sound: "Baa" },
+  { name: "horse", group: "farm", key: "animals.horse", emoji: "🐴", sound: "Neigh" },
+  { name: "dog", group: "pets", key: "animals.dog", emoji: "🐶", sound: "Woof" },
+  { name: "cat", group: "pets", key: "animals.cat", emoji: "🐱", sound: "Meow" },
+  { name: "bird", group: "pets", key: "animals.bird", emoji: "🐦", sound: "Tweet" },
+  { name: "mouse", group: "pets", key: "animals.mouse", emoji: "🐭", sound: "Squeak" },
+  { name: "lion", group: "wild", key: "animals.lion", emoji: "🦁", sound: "Roar" },
+  { name: "elephant", group: "wild", key: "animals.elephant", emoji: "🐘", sound: "Toot" },
+  { name: "monkey", group: "wild", key: "animals.monkey", emoji: "🐵", sound: "Ooh ooh" },
+  { name: "snake", group: "wild", key: "animals.snake", emoji: "🐍", sound: "Hiss" },
+] as const;
+
 export const MEDIA_ASSETS: Record<string, MediaAsset> = Object.fromEntries([
   ...Object.values(ALPHABET_WORDS).map((w) => [w.key, { emoji: w.emoji, label: w.word }]),
   ...COUNTING_OBJECTS.map((o) => [o.key, { emoji: o.emoji, label: o.singular }]),
@@ -162,6 +182,7 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = Object.fromEntries([
     [c.object.key, { emoji: c.object.emoji, label: c.object.word }],
   ]),
   ...SHAPES.map((sh) => [sh.key, { emoji: sh.glyph, label: sh.name }]),
+  ...ANIMALS.map((an) => [an.key, { emoji: an.emoji, label: an.name }]),
   ...Object.values(SORT_ITEMS).flatMap((items) =>
     items.map((i) => [i.key, { emoji: i.emoji, label: i.word }]),
   ),
