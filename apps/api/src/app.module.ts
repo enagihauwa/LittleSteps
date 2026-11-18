@@ -35,7 +35,9 @@ export class AppModule {
           isGlobal: true,
           cache: true,
           // Tests supply their own environment; never let a developer's local .env leak in.
-          ignoreEnvFile: process.env.NODE_ENV === "test",
+          ignoreEnvFile:
+            process.env.NODE_ENV === "test" || process.env.JEST_WORKER_ID !== undefined,
+          envFilePath: [".env", "apps/api/.env"],
           validate: parseEnv,
         }),
         LoggerModule.forRootAsync({

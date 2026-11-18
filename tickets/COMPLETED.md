@@ -368,3 +368,11 @@
 - **Real database:** ran `pnpm db:seed` twice against the dev database: both runs reported 1 category, 9 lessons, 27 activities, 61 questions, 130 options and the database held exactly that. The content stays in the dev database (there are still no parents or children).
 - **Not done / notes:** pictures are emoji, not drawn artwork (looks differ by device; replace by changing the manifest); no audio clips for letters (the spoken text path in the audio service is used instead); a renderer that shows the lessons is later tickets.
 - **Next:** TKT-038 (seed content: numbers and counting).
+
+## TKT-038 — Seed content: Numbers and counting (2026-11-18)
+
+- **Implemented:** `prisma/seed-data/numbers.ts` (category `numbers`, four lessons 1–5, 6–10, 11–15, 16–20 for ages 2, 3, 4, 5; per lesson a flashcard per number with its word, a COUNTING activity with an object to count and choices that are the right number plus two near misses within the lesson's range, a matching activity from digit to an amount in words with its object, and a multiple-choice "which number is seven?"); number words and six counting objects (emoji fallbacks, `numbers.*` keys) in `packages/shared/src/media.ts`; CONTENT_GUIDE section for the pattern and the COUNTING rule (the right option's number is how many pictures to show). No new dependencies.
+- **Tests:** 5 content-lint tests (four lessons and ages, a flashcard for every number 1–20, a counting question for every number, choices distinct and in range with one right, every number matched and amounts never show the digit) and the real-PostgreSQL seed tests updated for both categories (2 categories, 13 lessons, 43 activities, 125 questions, 290 options; repeat run unchanged; a 2-year-old sees only the first numbers lesson).
+- **Real database:** `pnpm db:seed` run twice on the dev database; the database holds exactly 2 categories, 13 lessons, 43 activities, 125 questions, 290 options.
+- **Not done / notes:** pictures are emoji; the overlap-free arrangement of up to 20 counted objects is the renderer's job (noted in the guide); no audio clips.
+- **Next:** TKT-039 (seed content: colours and shapes).

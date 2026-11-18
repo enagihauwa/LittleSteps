@@ -39,6 +39,41 @@ export const ALPHABET_WORDS: Record<string, { word: string; key: string; emoji: 
   z: { word: "zebra", key: "alphabet.zebra", emoji: "🦓" },
 };
 
-export const MEDIA_ASSETS: Record<string, MediaAsset> = Object.fromEntries(
-  Object.values(ALPHABET_WORDS).map((w) => [w.key, { emoji: w.emoji, label: w.word }]),
-);
+/** The number words one to twenty (index 0 is "one"). */
+export const NUMBER_WORDS = [
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+  "thirteen",
+  "fourteen",
+  "fifteen",
+  "sixteen",
+  "seventeen",
+  "eighteen",
+  "nineteen",
+  "twenty",
+] as const;
+
+/** Things to count (TKT-038). The picture is shown once per thing counted. */
+export const COUNTING_OBJECTS = [
+  { key: "numbers.star", emoji: "⭐", singular: "star", plural: "stars" },
+  { key: "numbers.apple", emoji: "🍎", singular: "apple", plural: "apples" },
+  { key: "numbers.balloon", emoji: "🎈", singular: "balloon", plural: "balloons" },
+  { key: "numbers.duck", emoji: "🦆", singular: "duck", plural: "ducks" },
+  { key: "numbers.flower", emoji: "🌸", singular: "flower", plural: "flowers" },
+  { key: "numbers.car", emoji: "🚗", singular: "car", plural: "cars" },
+] as const;
+
+export const MEDIA_ASSETS: Record<string, MediaAsset> = Object.fromEntries([
+  ...Object.values(ALPHABET_WORDS).map((w) => [w.key, { emoji: w.emoji, label: w.word }]),
+  ...COUNTING_OBJECTS.map((o) => [o.key, { emoji: o.emoji, label: o.singular }]),
+]);

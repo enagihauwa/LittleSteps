@@ -16,14 +16,14 @@ describe("seeding learning content (real PostgreSQL)", () => {
     options: await db.prisma.answerOption.count(),
   });
 
-  it("writes the whole alphabet", async () => {
+  it("writes the alphabet and numbers", async () => {
     const summary = await seedContent(db.prisma, SEED_CONTENT);
     expect(summary).toEqual({
-      categories: 1,
-      lessons: 9,
-      activities: 27,
-      questions: 61,
-      options: 130,
+      categories: 2,
+      lessons: 13,
+      activities: 43,
+      questions: 125,
+      options: 290,
     });
     expect(await counts()).toEqual(summary);
   });
@@ -54,8 +54,8 @@ describe("seeding learning content (real PostgreSQL)", () => {
     expect((await db.prisma.lesson.findFirstOrThrow({ where: { slug: "a-to-c" } })).title).toBe(
       "Edited title",
     );
-    expect((await counts()).questions).toBe(60);
-    expect((await counts()).options).toBe(127);
+    expect((await counts()).questions).toBe(124);
+    expect((await counts()).options).toBe(287);
   });
 
   it("refuses invalid content and writes nothing", async () => {
@@ -75,7 +75,7 @@ describe("seeding learning content (real PostgreSQL)", () => {
       await t.close();
     });
 
-    it("a child sees the alphabet, its nine lessons, and an activity with a single right answer", async () => {
+    it("a child sees the categories, the alphabet's nine lessons, and an activity with a single right answer", async () => {
       await seedContent(db.prisma, SEED_CONTENT);
       const parent = await db.make.parent();
       const child = await db.make.child({ parentId: parent.id, ageGroup: "AGE_2" });
@@ -84,6 +84,8 @@ describe("seeding learning content (real PostgreSQL)", () => {
       const categories = await api.get(`/api/v1/children/${child.id}/categories`);
       expect(categories.body).toEqual([
         expect.objectContaining({ slug: "alphabet", lessonCount: 9, completedCount: 0 }),
+        // A 2-year-old only sees the first numbers lesson.
+        expect.objectContaining({ slug: "numbers", lessonCount: 1, completedCount: 0 }),
       ]);
       const lessons = await api.get(`/api/v1/children/${child.id}/categories/alphabet/lessons`);
       expect(lessons.body.map((l: { slug: string }) => l.slug)[8]).toBe("y-to-z");

@@ -43,7 +43,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 36    | TKT-035 | Content read API (categories, lessons)                                       | 06   | P0  | M      | 032, 011                | DONE    |
 | 37    | TKT-036 | Activity content API + authoring conventions                                 | 06   | P0  | L      | 035                     | DONE    |
 | 38    | TKT-037 | Seed content — Alphabet                                                      | 06   | P0  | L      | 036                     | DONE    |
-| 39    | TKT-038 | Seed content — Numbers                                                       | 06   | P1  | M      | 036                     | BACKLOG |
+| 39    | TKT-038 | Seed content — Numbers                                                       | 06   | P1  | M      | 036                     | DONE    |
 | 40    | TKT-039 | Seed content — Colours and shapes                                            | 06   | P1  | M      | 036                     | BACKLOG |
 | 41    | TKT-040 | Seed content — Animals and sounds                                            | 06   | P1  | M      | 036, 019                | BACKLOG |
 | 42    | TKT-041 | Seed content — Everyday objects                                              | 06   | P1  | M      | 036                     | BACKLOG |

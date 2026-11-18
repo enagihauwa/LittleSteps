@@ -45,7 +45,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 
 **TICKET ID:** TKT-038
 **TICKET TITLE:** Seed content — Numbers and counting
-**EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036
+**EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036
 
 **DESCRIPTION / OBJECTIVE:** Numbers 1–20 content.
 **SCOPE:** 4 lessons (1–5, 6–10, 11–15, 16–20): number flashcards with words, COUNTING activities (objects to tap-count), number↔quantity matching, multiple choice; object art.

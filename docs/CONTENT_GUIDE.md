@@ -67,3 +67,7 @@ The words are shown as the caption and read by screen readers.
 ## 9. The alphabet pattern (TKT-037)
 
 Nine lessons (A to C ... V to X, then Y and Z), each with a flashcard activity ("A is for apple": the prompt starts with the letter), a picture-recognition activity (one picture starts with the letter, two do not) and a matching activity (letter to picture). Other categories follow the same shape.
+
+## 10. The numbers pattern (TKT-038)
+
+Four lessons (1 to 5, 6 to 10, 11 to 15, 16 to 20; older age groups for bigger numbers), each with: a flashcard per number ("7 is seven"), a counting activity (how many apples, stars, ducks ...; choices are the right number and two near misses between 1 and the lesson's biggest), a matching activity (digit to an amount written in words with the counted object, so the digit is never given away) and a multiple-choice activity (which number is "seven"). Counting pictures are emoji for now (`numbers.*` in `packages/shared/src/media.ts`); renderers must space them so they do not overlap.

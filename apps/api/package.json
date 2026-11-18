@@ -49,6 +49,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "dev": "nest start --watch",
     "start": "node dist/main.js",
     "seed": "tsc -p tsconfig.seed.json && node dist/seed-build/apps/api/scripts/run-seed.js",
     "start:dev": "nest start --watch",
