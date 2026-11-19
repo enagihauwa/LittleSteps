@@ -394,3 +394,11 @@
 - **Real database:** `pnpm db:seed` twice on the dev database; it holds exactly those counts.
 - **Not done / notes:** no recorded sounds (owner decision on sources needed); the memory game renderer is a later ticket.
 - **Next:** TKT-041 (seed content: everyday objects).
+
+## TKT-041 — Seed content: Everyday objects (2026-11-19)
+
+- **Implemented:** `prisma/seed-data/objects.ts` (category `objects`, four lessons of eight items: fruits and vegetables, around the house, my body, getting around for ages 3 and up); flashcards and find-it for every lesson; **sorting** fruit or vegetable and land, air or water; name matching for house and body; body parts are the neutral set head, hands, feet, eyes, ears, nose, mouth, tummy asked as pointing questions ("Where is your nose?"). Pictures (emoji) in `packages/shared/src/media.ts`. No new dependencies. This completes the five seeded categories.
+- **Tests:** 9 content-lint tests (four lessons with eight items and pictures, exactly the listed body parts, pointing grammar, one right answer per question matching the prompt, fruit/vegetable sorting correct and no tomato, every vehicle in the right land/air/water box, matching pairs, a/an and plural English, ages) and the real-PostgreSQL seed test updated (5 categories, 24 lessons, 80 activities, 258 questions, 592 options; repeat run unchanged; a 2-year-old sees 3 of the 4 objects lessons).
+- **Real database:** `pnpm db:seed` twice on the dev database; it holds exactly those counts.
+- **Not done / notes:** "real illustrations" are still emoji (the documented fallback from TKT-037; "tummy" is a shirt emoji because no neutral tummy emoji exists); the ticket's "reward and dashboard categories complete" has nothing to do yet because those features arrive in later tickets.
+- **Next:** TKT-090 (Lottie animation support), per the backlog.

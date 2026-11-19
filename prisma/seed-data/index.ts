@@ -4,6 +4,7 @@ import { ALPHABET } from "./alphabet";
 import { ANIMAL_CATEGORY } from "./animals";
 import { COLOURS_SHAPES } from "./colours-shapes";
 import { NUMBERS } from "./numbers";
+import { OBJECTS } from "./objects";
 
 /**
  * The learning content that is put into the database (docs/CONTENT_GUIDE.md). Each content
@@ -11,5 +12,5 @@ import { NUMBERS } from "./numbers";
  * this file against the schemas and the asset manifest, so malformed content cannot be merged.
  */
 export const SEED_CONTENT: SeedContent = {
-  categories: [ALPHABET, NUMBERS, COLOURS_SHAPES, ANIMAL_CATEGORY],
+  categories: [ALPHABET, NUMBERS, COLOURS_SHAPES, ANIMAL_CATEGORY, OBJECTS],
 };

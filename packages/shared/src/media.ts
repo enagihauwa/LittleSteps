@@ -174,6 +174,54 @@ export const ANIMALS = [
   { name: "snake", group: "wild", key: "animals.snake", emoji: "🐍", sound: "Hiss" },
 ] as const;
 
+/** Fruits and vegetables (TKT-041). `kind` is the right answer when sorting. */
+export const FRUIT_VEG = [
+  { name: "apple", key: "objects.apple", emoji: "🍎", kind: "fruit" },
+  { name: "banana", key: "objects.banana", emoji: "🍌", kind: "fruit" },
+  { name: "mango", key: "objects.mango", emoji: "🥭", kind: "fruit" },
+  { name: "grapes", key: "objects.grapes", emoji: "🍇", kind: "fruit" },
+  { name: "carrot", key: "objects.carrot", emoji: "🥕", kind: "vegetable" },
+  { name: "corn", key: "objects.corn", emoji: "🌽", kind: "vegetable" },
+  { name: "potato", key: "objects.potato", emoji: "🥔", kind: "vegetable" },
+  { name: "broccoli", key: "objects.broccoli", emoji: "🥦", kind: "vegetable" },
+] as const;
+
+/** Things around the house (TKT-041). */
+export const HOUSEHOLD = [
+  { name: "cup", key: "objects.cup", emoji: "☕" },
+  { name: "spoon", key: "objects.spoon", emoji: "🥄" },
+  { name: "bed", key: "objects.bed", emoji: "🛏️" },
+  { name: "chair", key: "objects.chair", emoji: "🪑" },
+  { name: "door", key: "objects.door", emoji: "🚪" },
+  { name: "clock", key: "objects.clock", emoji: "🕐" },
+  { name: "book", key: "objects.book", emoji: "📖" },
+  { name: "bucket", key: "objects.bucket", emoji: "🪣" },
+] as const;
+
+/** Neutral, age-appropriate body parts (TKT-041). `plural` picks "These are" over "This is". */
+export const BODY_PARTS = [
+  { name: "head", key: "body.head", emoji: "🙂", plural: false },
+  { name: "hands", key: "body.hands", emoji: "✋", plural: true },
+  { name: "feet", key: "body.feet", emoji: "🦶", plural: true },
+  { name: "eyes", key: "body.eyes", emoji: "👀", plural: true },
+  { name: "ears", key: "body.ears", emoji: "👂", plural: true },
+  { name: "nose", key: "body.nose", emoji: "👃", plural: false },
+  { name: "mouth", key: "body.mouth", emoji: "👄", plural: false },
+  { name: "tummy", key: "body.tummy", emoji: "👕", plural: false },
+] as const;
+
+/** Ways to travel (TKT-041). `where` is the right answer when sorting. */
+export const TRANSPORT = [
+  { name: "car", key: "transport.car", emoji: "🚗", where: "land" },
+  { name: "bus", key: "transport.bus", emoji: "🚌", where: "land" },
+  { name: "bicycle", key: "transport.bicycle", emoji: "🚲", where: "land" },
+  { name: "train", key: "transport.train", emoji: "🚆", where: "land" },
+  { name: "aeroplane", key: "transport.aeroplane", emoji: "✈️", where: "air" },
+  { name: "helicopter", key: "transport.helicopter", emoji: "🚁", where: "air" },
+  { name: "boat", key: "transport.boat", emoji: "⛵", where: "water" },
+  { name: "ship", key: "transport.ship", emoji: "🚢", where: "water" },
+] as const;
+
 export const MEDIA_ASSETS: Record<string, MediaAsset> = Object.fromEntries([
   ...Object.values(ALPHABET_WORDS).map((w) => [w.key, { emoji: w.emoji, label: w.word }]),
   ...COUNTING_OBJECTS.map((o) => [o.key, { emoji: o.emoji, label: o.singular }]),
@@ -183,6 +231,10 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = Object.fromEntries([
   ]),
   ...SHAPES.map((sh) => [sh.key, { emoji: sh.glyph, label: sh.name }]),
   ...ANIMALS.map((an) => [an.key, { emoji: an.emoji, label: an.name }]),
+  ...[...FRUIT_VEG, ...HOUSEHOLD, ...BODY_PARTS, ...TRANSPORT].map((o) => [
+    o.key,
+    { emoji: o.emoji, label: o.name },
+  ]),
   ...Object.values(SORT_ITEMS).flatMap((items) =>
     items.map((i) => [i.key, { emoji: i.emoji, label: i.word }]),
   ),

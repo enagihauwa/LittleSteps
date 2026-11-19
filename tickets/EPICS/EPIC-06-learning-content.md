@@ -84,7 +84,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 
 **TICKET ID:** TKT-041
 **TICKET TITLE:** Seed content — Everyday objects
-**EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036
+**EPIC:** 06 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-036
 
 **DESCRIPTION / OBJECTIVE:** Fruits and vegetables, household objects, body parts, transportation.
 **SCOPE:** Four lessons (~8 items each) with flashcards, picture recognition, sorting (fruit vs vegetable, land vs air vs water transport), body-part pointing; real illustrations; reward and dashboard categories complete.

@@ -16,14 +16,14 @@ describe("seeding learning content (real PostgreSQL)", () => {
     options: await db.prisma.answerOption.count(),
   });
 
-  it("writes all four categories", async () => {
+  it("writes all five categories", async () => {
     const summary = await seedContent(db.prisma, SEED_CONTENT);
     expect(summary).toEqual({
-      categories: 4,
-      lessons: 20,
-      activities: 68,
-      questions: 190,
-      options: 464,
+      categories: 5,
+      lessons: 24,
+      activities: 80,
+      questions: 258,
+      options: 592,
     });
     expect(await counts()).toEqual(summary);
   });
@@ -54,8 +54,8 @@ describe("seeding learning content (real PostgreSQL)", () => {
     expect((await db.prisma.lesson.findFirstOrThrow({ where: { slug: "a-to-c" } })).title).toBe(
       "Edited title",
     );
-    expect((await counts()).questions).toBe(189);
-    expect((await counts()).options).toBe(461);
+    expect((await counts()).questions).toBe(257);
+    expect((await counts()).options).toBe(589);
   });
 
   it("refuses invalid content and writes nothing", async () => {
@@ -90,6 +90,8 @@ describe("seeding learning content (real PostgreSQL)", () => {
         expect.objectContaining({ slug: "colours-shapes", lessonCount: 3, completedCount: 0 }),
         // Wild animals are for 3-year-olds and up.
         expect.objectContaining({ slug: "animals", lessonCount: 2, completedCount: 0 }),
+        // Getting around (transport) is for 3-year-olds and up.
+        expect.objectContaining({ slug: "objects", lessonCount: 3, completedCount: 0 }),
       ]);
       const lessons = await api.get(`/api/v1/children/${child.id}/categories/alphabet/lessons`);
       expect(lessons.body.map((l: { slug: string }) => l.slug)[8]).toBe("y-to-z");
