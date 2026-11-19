@@ -30,9 +30,18 @@ export function categoryHref(childId: string, slug: string): string {
   return `${childHome(childId)}/categories/${encodeURIComponent(slug)}`;
 }
 
-/** The lesson player (TKT-043), inside child mode. */
-export function lessonHref(childId: string, lessonId: string): string {
-  return `${childHome(childId)}/lessons/${encodeURIComponent(lessonId)}`;
+/**
+ * The lesson player, inside child mode. Pass the category the child came from so the player's
+ * exit can return there (the lesson itself does not say which category it is in).
+ */
+export function lessonHref(childId: string, lessonId: string, categorySlug?: string): string {
+  const base = `${childHome(childId)}/lessons/${encodeURIComponent(lessonId)}`;
+  return categorySlug ? `${base}?category=${encodeURIComponent(categorySlug)}` : base;
+}
+
+/** A category slug is lower-case words joined by hyphens; anything else is not used. */
+export function safeCategorySlug(value: string | null | undefined): string | undefined {
+  return value && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value) && value.length <= 40 ? value : undefined;
 }
 
 /** Where a parent goes after registering. The children page shows the onboarding while there are no profiles. */

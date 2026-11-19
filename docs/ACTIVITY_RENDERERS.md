@@ -1,0 +1,54 @@
+# Activity renderers
+
+How a game or quiz plugs into the lesson player (TKT-043). Every activity type (flashcards, matching, memory, sorting, ...) is a **renderer**: a React component that follows one small contract. The player never needs to know how any game works.
+
+Code: `apps/web/features/play/lesson/` (`contract.ts`, `renderers.ts`, `LessonPlayer.tsx`). Content rules and each type's `config`: [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
+
+## The contract
+
+```ts
+interface ActivityRendererProps {
+  activity: ActivityData; // the full activity from GET /activities/:id
+  onComplete: (result: { misses: number }) => void;
+  onHint: () => void;
+}
+type ActivityRenderer = ComponentType<ActivityRendererProps>;
+```
+
+- **`activity`** has `type`, `title`, `instruction`, `audioKey`, `config` (already checked by the API, defaults filled in) and `questions`, each with its `options` (`label`, `mediaKey`, `audioKey`, `isCorrect`, `matchGroup`). Correctness is included so the game can answer at once (ADR-007); the server still works out stars from the answers submitted at the end (TKT-058).
+- **`onComplete`** is called **once**, when the child has finished. `misses` is the total number of wrong tries (0 for a perfect run). The player then moves to the next activity, or to the completion screen after the last.
+- **`onHint`** is called each time the child is given a hint, so the player can count them.
+
+The player already shows the activity title, the instruction in words with a "Hear it" button, the progress dots, and the way out. A renderer draws only the game itself.
+
+## What a renderer must do
+
+- Follow the child-area rules: large targets, visible focus, works by touch, mouse and keyboard, words alongside pictures and sounds, no external links, wrong answers get encouragement only (ADR-010).
+- Use the delight kit for feedback (`useCelebration`, `MascotReaction`) and respect the motion level (`useMotionPreference().level`): full moves, calm only fades, off is still.
+- Call `onComplete` from the child's own tap or key press where possible (so a sound started with it is allowed by the browser).
+
+## The registry
+
+`renderers.ts` exports `RENDERERS`, a map from `ActivityType` to renderer:
+
+```ts
+export const RENDERERS: RendererRegistry = {
+  FLASHCARD: FlashcardRenderer, // added by the flashcard ticket
+  // ...
+};
+```
+
+Each activity ticket adds its own line. The player takes `renderers` as a prop (default `RENDERERS`), so tests pass stub renderers without touching the real registry.
+
+## An activity type with no renderer
+
+The player shows the activity's title, "This game is coming soon!" and a **Next** button, loads nothing for it, and records it as `skipped: true`. The child can always finish the lesson. This is a stop-gap: before release every `ActivityType` in the seeded content needs a renderer (tracked in the backlog).
+
+## What the player does for every renderer
+
+- Loads the lesson (titles and types), then **only the current activity** when its turn comes.
+- Remembers where the child got to **in memory only**, so leaving and coming back in the same visit continues from the same activity; a refresh or a new visit starts again. Finishing the lesson clears it.
+- Says so kindly when a load fails and offers "Try again" (a failed load is retried twice automatically first). A lesson that does not exist shows the child-friendly not-found page.
+- Ends with a completion screen: a level 2 celebration (words and sound), "Play again" and "Back to lessons". Stars on the completion screen arrive with TKT-059.
+- Calls the optional `onFinish(played)` once, with `{ activityId, type, skipped, misses, hints }` for each activity: this is where attempts will be reported to the server (TKT-058).
+- Returns to the category the child came from ("Stop for now" and "Back to lessons"), using the `?category=` part of the lesson link; only a plain category slug is accepted there.

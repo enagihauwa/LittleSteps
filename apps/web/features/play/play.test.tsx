@@ -215,7 +215,7 @@ describe("CategoryScreen", () => {
   it("lists the lessons with their stars and a tick on finished ones, each a link to the player", async () => {
     renderScreen(<CategoryScreen slug="alphabet" />);
     const first = await screen.findByRole("link", { name: /Letters A to C/ });
-    expect(first).toHaveAttribute("href", "/play/c1/lessons/l1");
+    expect(first).toHaveAttribute("href", "/play/c1/lessons/l1?category=alphabet");
     expect(within(first).getByRole("img").getAttribute("aria-label")).toMatch(/^3 /);
     expect(first.textContent).toContain("✅");
     const second = screen.getByRole("link", { name: /Letters D to F/ });
@@ -223,7 +223,7 @@ describe("CategoryScreen", () => {
     expect(second.textContent).not.toContain("✅");
     expect(screen.getByRole("link", { name: /Letters G to I/ })).toHaveAttribute(
       "href",
-      "/play/c1/lessons/l3",
+      "/play/c1/lessons/l3?category=alphabet",
     );
   });
 
@@ -256,7 +256,11 @@ describe("CategoryScreen", () => {
       await user.tab();
       hrefs.push(document.activeElement?.getAttribute("href") ?? "");
     }
-    expect(hrefs).toEqual(["/play/c1/lessons/l1", "/play/c1/lessons/l2", "/play/c1/lessons/l3"]);
+    expect(hrefs).toEqual([
+      "/play/c1/lessons/l1?category=alphabet",
+      "/play/c1/lessons/l2?category=alphabet",
+      "/play/c1/lessons/l3?category=alphabet",
+    ]);
     for (const link of screen.getAllByRole("link"))
       expect(link.getAttribute("href")).toMatch(/^\/play\//);
   });

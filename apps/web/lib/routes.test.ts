@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { categoryHref, childHome, lessonHref, PARENT_NAV, ROUTES } from "./routes";
+import {
+  categoryHref,
+  childHome,
+  lessonHref,
+  PARENT_NAV,
+  ROUTES,
+  safeCategorySlug,
+} from "./routes";
 
 describe("routes", () => {
   it("every route is an absolute in-app path", () => {
@@ -17,6 +24,27 @@ describe("routes", () => {
     expect(categoryHref("c1", "colours-shapes")).toBe("/play/c1/categories/colours-shapes");
     expect(categoryHref("c 1", "a/b")).toBe("/play/c%201/categories/a%2Fb");
     expect(lessonHref("c1", "l-9")).toBe("/play/c1/lessons/l-9");
+    expect(lessonHref("c1", "l-9", "colours-shapes")).toBe(
+      "/play/c1/lessons/l-9?category=colours-shapes",
+    );
+  });
+
+  it("only accepts a plain category slug for the way back", () => {
+    expect(safeCategorySlug("animals")).toBe("animals");
+    expect(safeCategorySlug("colours-shapes")).toBe("colours-shapes");
+    for (const bad of [
+      "",
+      null,
+      undefined,
+      "../x",
+      "Animals",
+      "a b",
+      "https://evil.example",
+      "a//b",
+      "x".repeat(41),
+    ]) {
+      expect(safeCategorySlug(bad)).toBeUndefined();
+    }
   });
 
   it("the parent navigation only points at declared routes", () => {

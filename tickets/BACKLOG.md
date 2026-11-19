@@ -51,7 +51,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 44    | TKT-091 | Three.js scene foundation (lazy, with fallbacks)                             | 15   | P1  | L      | 018, 089                | DONE    |
 | 45    | TKT-092 | Delight kit: animated feedback, backgrounds and mascot reactions             | 15   | P1  | L      | 015, 019, 090, 091      | DONE    |
 | 46    | TKT-042 | Child dashboard (home) UI                                                    | 06   | P0  | L      | 035, 034, 015, 019, 092 | DONE    |
-| 47    | TKT-043 | Lesson player shell                                                          | 06   | P0  | L      | 036, 042                | BACKLOG |
+| 47    | TKT-043 | Lesson player shell                                                          | 06   | P0  | L      | 036, 042                | DONE    |
 | 48    | TKT-093 | Learning engine core (rule-based, adaptive, deterministic)                   | 15   | P1  | L      | 006, 011                | BACKLOG |
 | 49    | TKT-044 | Flashcard activity renderer                                                  | 07   | P0  | M      | 043, 019                | BACKLOG |
 | 50    | TKT-045 | Alphabet learning experience                                                 | 07   | P0  | M      | 044, 037                | BACKLOG |

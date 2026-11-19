@@ -57,7 +57,7 @@ export function CategoryScreen({ slug }: { slug: string }) {
               {list.map((lesson) => (
                 <RevealItem key={lesson.id}>
                   <TileCard
-                    href={lessonHref(child.id, lesson.id)}
+                    href={lessonHref(child.id, lesson.id, slug)}
                     title={lesson.title}
                     tone={categoryTone(category?.colorToken ?? key)}
                     stars={lesson.bestStars}

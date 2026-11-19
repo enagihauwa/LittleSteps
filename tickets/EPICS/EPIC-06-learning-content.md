@@ -113,7 +113,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 
 **TICKET ID:** TKT-043
 **TICKET TITLE:** Lesson player shell
-**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-036, TKT-042
+**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-036, TKT-042
 
 **DESCRIPTION / OBJECTIVE:** The container that sequences activities.
 **SCOPE:** `/play/[childId]/lessons/[lessonId]` player: loads activities, renders via a **renderer registry** keyed by `ActivityType` (unimplemented types show a friendly skip, removed before MVP — tracked), progress dots, Back/Home controls, audio instruction button with visible instruction text, completion screen with stars (data wired in TKT-059), resume position in memory, handling of network failure.
