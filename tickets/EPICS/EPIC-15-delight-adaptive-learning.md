@@ -43,7 +43,7 @@ Goal: make the child experience colourful, lively and varied: richer colour and 
 
 **TICKET ID:** TKT-091
 **TICKET TITLE:** Three.js scene foundation (lazy, with fallbacks)
-**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-018, TKT-089
+**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-018, TKT-089
 
 **DESCRIPTION / OBJECTIVE:** Add a small, safe way to show interactive 3D (a collectible star to spin, a shape to turn around) without hurting load time, old devices or accessibility.
 **SCOPE:** A `Scene3D` wrapper (client only, lazy imported) around Three.js with React integration: WebGL feature detection, a device-pixel-ratio cap, a frame-rate cap, pause when off-screen or the tab is hidden, disposal of geometry, materials and renderer on unmount, an error boundary that shows a 2D fallback, a static still in calm mode (no auto-rotation), and a low-power mode (few CPU cores or little memory) with simpler materials. Pointer and touch drag to rotate with a keyboard alternative (arrow keys) and a visible focus ring. Three procedural sample scenes (no heavy model files): a spinning collectible star, a shape explorer (sphere, cube, cone you can turn), a soft burst of stars. Gallery section.

@@ -66,6 +66,39 @@ for (const file of ["server", "static"].flatMap((part) =>
 if (scanned < 10) fail(`only ${scanned} build files scanned; is the build output complete?`);
 if (hits.length > 0) fail(`gallery code is in the production build:\n  ${hits.join("\n  ")}`);
 
+// 3. The Lottie player and Three.js must stay out of the files every page loads at start
+// (TKT-090, TKT-091). They are imported lazily by LottieAnimation and Scene3D, so they may only
+// appear in their own chunks. (Per-screen size budgets for the child area come with TKT-099.)
+const HEAVY_MARKERS = [
+  "bodymovin", // the lottie-web player
+  "WebGLRenderer", // Three.js
+];
+const manifestFile = join(NEXT_DIR, "build-manifest.json");
+let startupFiles = 0;
+if (existsSync(manifestFile)) {
+  const manifest = JSON.parse(readFileSync(manifestFile, "utf8"));
+  const startup = [
+    ...(manifest.rootMainFiles ?? []),
+    ...(manifest.polyfillFiles ?? []),
+    ...(manifest.lowPriorityFiles ?? []),
+    ...(manifest.pages?.["/_app"] ?? []),
+  ];
+  for (const file of startup) {
+    const path = join(NEXT_DIR, file);
+    if (!existsSync(path)) continue;
+    startupFiles += 1;
+    const text = readFileSync(path, "utf8");
+    const found = HEAVY_MARKERS.find((marker) => text.includes(marker));
+    if (found) {
+      fail(
+        `heavy animation or 3D code (${found}) is in a startup file (${file}); it must be loaded lazily`,
+      );
+    }
+  }
+}
+if (startupFiles === 0)
+  fail("no startup files found in build-manifest.json; is the build output complete?");
+
 process.stdout.write(
-  `check-build-output: OK - /dev/gallery is not served and no gallery text in ${scanned} build files\n`,
+  `check-build-output: OK - /dev/gallery is not served, no gallery text in ${scanned} build files, and no Lottie or 3D code in the ${startupFiles} startup files\n`,
 );

@@ -403,3 +403,14 @@ Helpers: `allowsMovement`, `allowsFades`, `allowsLooping`, `maxCelebrationLevel`
 - It follows the motion level: `full` plays; `calm` and `off` show the still frame (`posterFrame`), a tap included. It pauses when scrolled out of view or the tab is hidden, never plays sound, and keeps a static picture (`fallback`) while loading and if the file or player fails.
 - Loops stop on their still frame after `loopSeconds` (default 5). Pass `Infinity` only on a screen that gives a way to stop them. `previewLevel` is for the gallery and tests only.
 - The player (`lottie-web` light build) is imported only inside the component, so screens that do not show an animation never load it.
+
+**Using 3D (implemented in TKT-091)**
+
+`components/shared/Scene3D` shows one of three procedural scenes by key (`star`, `shapes`, `burst`; described in `lib/three/scene-meta.ts`, built in `lib/three/scenes.ts`).
+
+- `<Scene3D sceneKey="star" label="A spinning golden star" />`. The `label` names the 3D view; the scene's written description is read as its description, with the instruction to turn it.
+- It turns by touch or mouse drag and by the arrow keys (it is a tab stop once ready, with the standard 3 px focus ring). Scene colours come from the design tokens at runtime.
+- Motion: `full` draws continuously; `calm` and `off` draw a still scene and redraw only when the person turns it. It pauses when scrolled away or the tab is hidden.
+- Weak devices (4 or fewer cores, or 2 GB or less) get simpler materials, fewer polygons, pixel ratio 1 and 30 frames a second (otherwise up to pixel ratio 2 and 60).
+- Without WebGL, if the context is lost, or on any error, a picture (`fallback`) and the written description stay and the page works as before. Everything is freed when it leaves the screen.
+- Use it as an accent only (a reward to turn, a shape to explore), never for anything needed to finish an activity. `previewLevel` is for the gallery and tests only.

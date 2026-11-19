@@ -17,6 +17,7 @@ import { useMotionPreference } from "@/hooks/useMotionPreference";
 
 import { ChildPalette } from "./ChildPalette";
 import { LottieGallery } from "./LottieGallery";
+import { SceneGallery } from "./SceneGallery";
 
 const VARIANTS: BigButtonVariant[] = ["primary", "accent", "positive", "quiet"];
 const EXPRESSIONS: MascotExpression[] = ["happy", "cheer", "thinking", "sleepy"];
@@ -178,6 +179,10 @@ export function ChildGallery() {
 
       <Section title="LottieAnimation (TKT-090)">
         <LottieGallery />
+      </Section>
+
+      <Section title="Scene3D (TKT-091)">
+        <SceneGallery />
       </Section>
 
       <Section title="Mascot (Pip)">

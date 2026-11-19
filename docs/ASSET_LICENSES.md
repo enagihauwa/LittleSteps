@@ -54,3 +54,5 @@ All four sample animations are **original to this project**: plain vector shapes
 | `clouds.json`     | generate-animations.mjs | LittleSteps (original) | Project's own | 2026-11-19 | Calm scenery behind decoration (loops) |
 | `pip-bob.json`    | generate-animations.mjs | LittleSteps (original) | Project's own | 2026-11-19 | Mascot idle life (loops)               |
 | `sparkles.json`   | generate-animations.mjs | LittleSteps (original) | Project's own | 2026-11-19 | Small reward sparkle (loops)           |
+
+**3D (TKT-091).** The library is `three` 0.187.0, MIT (three.js authors). The three sample scenes (golden star, sphere/cube/cone, star burst) are **procedural**: built in code from basic shapes, with colours read from the design tokens. There is no model file, texture or image, so there is nothing else to license. Any future model file must be small, compressed and listed here with source and licence before it is added.

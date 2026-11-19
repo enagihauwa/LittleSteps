@@ -48,7 +48,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 41    | TKT-040 | Seed content — Animals and sounds                                            | 06   | P1  | M      | 036, 019                | DONE    |
 | 42    | TKT-041 | Seed content — Everyday objects                                              | 06   | P1  | M      | 036                     | DONE    |
 | 43    | TKT-090 | Lottie animation support                                                     | 15   | P1  | M      | 015, 018, 089           | DONE    |
-| 44    | TKT-091 | Three.js scene foundation (lazy, with fallbacks)                             | 15   | P1  | L      | 018, 089                | BACKLOG |
+| 44    | TKT-091 | Three.js scene foundation (lazy, with fallbacks)                             | 15   | P1  | L      | 018, 089                | DONE    |
 | 45    | TKT-092 | Delight kit: animated feedback, backgrounds and mascot reactions             | 15   | P1  | L      | 015, 019, 090, 091      | BACKLOG |
 | 46    | TKT-042 | Child dashboard (home) UI                                                    | 06   | P0  | L      | 035, 034, 015, 019, 092 | BACKLOG |
 | 47    | TKT-043 | Lesson player shell                                                          | 06   | P0  | L      | 036, 042                | BACKLOG |
