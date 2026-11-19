@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { childHome, PARENT_NAV, ROUTES } from "./routes";
+import { categoryHref, childHome, lessonHref, PARENT_NAV, ROUTES } from "./routes";
 
 describe("routes", () => {
   it("every route is an absolute in-app path", () => {
@@ -11,6 +11,12 @@ describe("routes", () => {
     expect(childHome(undefined)).toBe("/play");
     expect(childHome("abc")).toBe("/play/abc");
     expect(childHome("a/b c")).toBe("/play/a%2Fb%20c");
+  });
+
+  it("builds the child-mode category and lesson addresses, encoding each part", () => {
+    expect(categoryHref("c1", "colours-shapes")).toBe("/play/c1/categories/colours-shapes");
+    expect(categoryHref("c 1", "a/b")).toBe("/play/c%201/categories/a%2Fb");
+    expect(lessonHref("c1", "l-9")).toBe("/play/c1/lessons/l-9");
   });
 
   it("the parent navigation only points at declared routes", () => {

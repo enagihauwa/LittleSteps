@@ -25,6 +25,16 @@ export function childHome(childId: string | undefined): string {
   return childId ? `${ROUTES.play}/${encodeURIComponent(childId)}` : ROUTES.play;
 }
 
+/** A category's lessons, inside child mode. */
+export function categoryHref(childId: string, slug: string): string {
+  return `${childHome(childId)}/categories/${encodeURIComponent(slug)}`;
+}
+
+/** The lesson player (TKT-043), inside child mode. */
+export function lessonHref(childId: string, lessonId: string): string {
+  return `${childHome(childId)}/lessons/${encodeURIComponent(lessonId)}`;
+}
+
 /** Where a parent goes after registering. The children page shows the onboarding while there are no profiles. */
 export const AFTER_REGISTER_ROUTE = ROUTES.children;
 

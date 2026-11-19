@@ -97,7 +97,7 @@ Standard DoD: see [../README.md](../README.md). Content tickets deliver _real_ s
 
 **TICKET ID:** TKT-042
 **TICKET TITLE:** Child dashboard (home) UI
-**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-035, TKT-034, TKT-015, TKT-019, TKT-092
+**EPIC:** 06 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-035, TKT-034, TKT-015, TKT-019, TKT-092
 
 **DESCRIPTION / OBJECTIVE:** The child's home screen.
 **NOTE (from TKT-017):** TKT-017 added a placeholder `/play` page (app/(child)/play/page.tsx); replace it.

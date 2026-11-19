@@ -5,8 +5,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@/services/api-error";
 import { apiClient } from "@/services/apiClient";
 
-import { ActiveChildProvider } from "./ActiveChildProvider";
-import { ChildHomePlaceholder } from "./ChildHomePlaceholder";
+import { ActiveChildProvider, useActiveChild } from "./ActiveChildProvider";
+import { Avatar } from "./Avatar";
 
 vi.mock("@/services/apiClient", () => ({ apiClient: { get: vi.fn() } }));
 const notFound = vi.fn();
@@ -16,11 +16,22 @@ vi.mock("next/navigation", () => ({
 }));
 const get = vi.mocked(apiClient.get);
 
+/** A tiny stand-in screen that greets the active child. */
+function Greeting() {
+  const child = useActiveChild();
+  return (
+    <>
+      <Avatar avatarKey={child.avatarKey} size={120} />
+      <h1>Hi, {child.nickname}!</h1>
+    </>
+  );
+}
+
 function renderHome() {
   return render(
     <QueryClientProvider client={new QueryClient()}>
       <ActiveChildProvider>
-        <ChildHomePlaceholder />
+        <Greeting />
       </ActiveChildProvider>
     </QueryClientProvider>,
   );
