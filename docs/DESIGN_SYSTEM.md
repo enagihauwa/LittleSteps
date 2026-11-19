@@ -394,3 +394,12 @@ Helpers: `allowsMovement`, `allowsFades`, `allowsLooping`, `maxCelebrationLevel`
 4. Heavy motion code loads lazily, only where used, with a still or 2D fallback (ARCHITECTURE, Motion, animation and 3D).
 5. Every animation or model file has a source and licence in docs/ASSET_LICENSES.md.
 6. Everything is checked at 360 px and tablet width, in calm mode, with the keyboard, and with axe.
+
+**Using Lottie (implemented in TKT-090)**
+
+`components/shared/LottieAnimation` plays an animation by key from `lib/animation/manifest.ts` (files in `public/animations`, each under 20 KB and listed in ASSET_LICENSES.md).
+
+- `<LottieAnimation animationKey="star-burst" label="A star bursts" />` plays by itself; leave `label` out for pure decoration (then it is hidden from assistive technology). `trigger="tap"` makes it a button (a `label` is required) that plays once when pressed.
+- It follows the motion level: `full` plays; `calm` and `off` show the still frame (`posterFrame`), a tap included. It pauses when scrolled out of view or the tab is hidden, never plays sound, and keeps a static picture (`fallback`) while loading and if the file or player fails.
+- Loops stop on their still frame after `loopSeconds` (default 5). Pass `Infinity` only on a screen that gives a way to stop them. `previewLevel` is for the gallery and tests only.
+- The player (`lottie-web` light build) is imported only inside the component, so screens that do not show an animation never load it.

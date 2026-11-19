@@ -52,6 +52,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Colours and shapes content: six colours, six shapes, matching and sorting, with the colour always written as a word too (TKT-039).
 - Animals and sounds content: 12 farm, pet and wild animals with written sounds, flashcards, matching, memory pairs and picture recognition (TKT-040).
 - Everyday objects content: fruits and vegetables, around the house, my body and getting around, with fruit/vegetable and land/air/water sorting and body-part pointing (TKT-041).
+- Lottie animation support: lazy `LottieAnimation` component (still frame in calm mode, pauses off-screen and in a hidden tab, fallback picture), animation manifest and four original sample animations (TKT-090).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

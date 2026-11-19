@@ -30,7 +30,7 @@ Goal: make the child experience colourful, lively and varied: richer colour and 
 
 **TICKET ID:** TKT-090
 **TICKET TITLE:** Lottie animation support
-**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-018, TKT-015, TKT-089
+**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-018, TKT-015, TKT-089
 
 **DESCRIPTION / OBJECTIVE:** Play designed vector animations (Lottie) safely and cheaply: characters that wave, confetti, sparkles, ambient scenery.
 **SCOPE:** A `LottieAnimation` component (lazy-loaded, client only) with: autoplay or play-on-tap, loop or once, speed, pause when off-screen or the tab is hidden, a still poster frame for calm mode and reduced motion, an accessible name or `aria-hidden` for decoration, and a failure fallback (static image). An animation manifest (`public/animations/`, keys like audio keys) with a size limit per file. Three to four original sample animations (for example a waving mascot, a star burst, drifting clouds) authored in-house or taken from sources whose licence allows bundling; each recorded in docs/ASSET_LICENSES.md. Gallery section showing each with its calm-mode form.
