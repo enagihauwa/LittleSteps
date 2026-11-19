@@ -7,7 +7,7 @@ Effort: S/M/L · Priority: P0–P3.
 | ----- | ------- | ---------------------------------------------------------------------------- | ---- | --- | ------ | ----------------------- | ------- |
 | 1     | TKT-001 | Initialise Git repository and project conventions                            | 01   | P0  | S      | approval                | DONE    |
 | 2     | TKT-002 | Configure pnpm workspace and TypeScript base                                 | 01   | P0  | S      | 001                     | DONE    |
-| 3     | TKT-003 | ESLint, Prettier, EditorConfig, pre-commit hooks                             | 01   | P1  | M      | 002                     | BACKLOG |
+| 3     | TKT-003 | ESLint, Prettier, EditorConfig, pre-commit hooks                             | 01   | P1  | M      | 002                     | DONE    |
 | 4     | TKT-004 | Local dev environment (Docker Compose, env files)                            | 01   | P0  | M      | 002                     | DONE    |
 | 5     | TKT-006 | Create `packages/shared`                                                     | 01   | P1  | S      | 002                     | DONE    |
 | 6     | TKT-005 | GitHub Actions CI pipeline                                                   | 01   | P1  | M      | 003                     | DONE    |
@@ -49,7 +49,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 42    | TKT-041 | Seed content — Everyday objects                                              | 06   | P1  | M      | 036                     | DONE    |
 | 43    | TKT-090 | Lottie animation support                                                     | 15   | P1  | M      | 015, 018, 089           | DONE    |
 | 44    | TKT-091 | Three.js scene foundation (lazy, with fallbacks)                             | 15   | P1  | L      | 018, 089                | DONE    |
-| 45    | TKT-092 | Delight kit: animated feedback, backgrounds and mascot reactions             | 15   | P1  | L      | 015, 019, 090, 091      | BACKLOG |
+| 45    | TKT-092 | Delight kit: animated feedback, backgrounds and mascot reactions             | 15   | P1  | L      | 015, 019, 090, 091      | DONE    |
 | 46    | TKT-042 | Child dashboard (home) UI                                                    | 06   | P0  | L      | 035, 034, 015, 019, 092 | BACKLOG |
 | 47    | TKT-043 | Lesson player shell                                                          | 06   | P0  | L      | 036, 042                | BACKLOG |
 | 48    | TKT-093 | Learning engine core (rule-based, adaptive, deterministic)                   | 15   | P1  | L      | 006, 011                | BACKLOG |

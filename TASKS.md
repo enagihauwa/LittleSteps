@@ -1,8 +1,8 @@
 # TASKS — Overall Progress
 
-Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-14.
+Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-19.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–041 and TKT-089–091 DONE (Epics 01–04 complete); next: TKT-092.**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–041 and TKT-089–092 DONE (Epics 01–05 complete); next: TKT-042.**
 
 | Milestone     | Epic                                   | Tickets      | Done   | Status      |
 | ------------- | -------------------------------------- | ------------ | ------ | ----------- |
@@ -10,7 +10,7 @@ Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`
 | M1/M3         | 02 API Foundation & Database           | 007–012 (6)  | 6      | Done        |
 | M2            | 03 Design System & UI Foundation       | 013–021 (9)  | 9      | Done        |
 | M3            | 04 Authentication                      | 022–031 (10) | 10     | Done        |
-| M3            | 05 Child Profiles                      | 032–034 (3)  | 0      | Backlog     |
+| M3            | 05 Child Profiles                      | 032–034 (3)  | 3      | Done        |
 | M4            | 06 Learning Content & Dashboard        | 035–043 (9)  | 7      | In progress |
 | M4/M5         | 07 Interactive Learning                | 044–049 (6)  | 0      | Backlog     |
 | M5            | 08 Games and Quizzes                   | 050–056 (7)  | 0      | Backlog     |
@@ -20,8 +20,8 @@ Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`
 | M8            | 12 Privacy & Child Safety              | 069–072 (4)  | 0      | Backlog     |
 | M8            | 13 Testing & Quality                   | 073–081 (9)  | 0      | Backlog     |
 | M9            | 14 Deployment                          | 082–088 (7)  | 0      | Backlog     |
-| M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11) | 0      | Proposed    |
-|               | **Total**                              | **100**      | **35** |             |
+| M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11) | 4      | In progress |
+|               | **Total**                              | **100**      | **45** |             |
 
 ## Planning deliverables
 

@@ -16,6 +16,7 @@ import {
 import { useMotionPreference } from "@/hooks/useMotionPreference";
 
 import { ChildPalette } from "./ChildPalette";
+import { DelightGallery } from "./DelightGallery";
 import { LottieGallery } from "./LottieGallery";
 import { SceneGallery } from "./SceneGallery";
 
@@ -183,6 +184,10 @@ export function ChildGallery() {
 
       <Section title="Scene3D (TKT-091)">
         <SceneGallery />
+      </Section>
+
+      <Section title="Delight kit (TKT-092)">
+        <DelightGallery />
       </Section>
 
       <Section title="Mascot (Pip)">

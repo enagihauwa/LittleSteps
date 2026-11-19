@@ -54,6 +54,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Everyday objects content: fruits and vegetables, around the house, my body and getting around, with fruit/vegetable and land/air/water sorting and body-part pointing (TKT-041).
 - Lottie animation support: lazy `LottieAnimation` component (still frame in calm mode, pauses off-screen and in a hidden tab, fallback picture), animation manifest and four original sample animations (TKT-090).
 - 3D scene foundation: lazy `Scene3D` component (Three.js) with WebGL detection, pixel-ratio and frame-rate caps, low-power mode, pause off-screen and in a hidden tab, disposal, 2D fallback, still scene in calm mode, drag and arrow-key control, and three procedural sample scenes (TKT-091).
+- Delight kit: celebration levels 1 to 3 with sound from the tap, mascot reactions, a floating tappable mascot, animated category backgrounds on a solid panel, and page and tile transitions, each with calm and still forms (TKT-092).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

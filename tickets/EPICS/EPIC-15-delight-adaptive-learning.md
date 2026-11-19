@@ -56,7 +56,7 @@ Goal: make the child experience colourful, lively and varied: richer colour and 
 
 **TICKET ID:** TKT-092
 **TICKET TITLE:** Delight kit: animated feedback, backgrounds and mascot reactions
-**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-090, TKT-091, TKT-019, TKT-015
+**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-090, TKT-091, TKT-019, TKT-015
 
 **DESCRIPTION / OBJECTIVE:** One reusable set of fun, consistent moments built from the motion language: so lessons, games and rewards feel alive without every screen inventing its own animation.
 **SCOPE:** Components built on Framer Motion, Lottie and (where it earns its place) Three.js: celebration levels 1 to 3 (a small sparkle for a correct answer, a bigger burst for finishing an activity, a full celebration for a badge) paired with the audio service; mascot reactions (cheer, think, encourage, sleepy) wired to the gentle-feedback states; animated category backgrounds with soft parallax drift and ambient scenery; animated page and tile transitions; a floating, tappable idle mascot that reacts when touched. Each respects MotionLevel; each has a static equivalent. Gallery section with all levels and the calm-mode forms.

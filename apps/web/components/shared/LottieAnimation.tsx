@@ -4,6 +4,7 @@ import type { AnimationItem } from "lottie-web/build/player/lottie_light";
 import { useEffect, useRef, useState } from "react";
 
 import { useMotionPreference } from "@/hooks/useMotionPreference";
+import { loadAnimationData } from "@/lib/animation/data";
 import {
   ANIMATION_MANIFEST,
   type AnimationEntry,
@@ -70,10 +71,7 @@ export function LottieAnimation(props: Props) {
       try {
         const [{ default: lottie }, data] = await Promise.all([
           import("lottie-web/build/player/lottie_light"),
-          fetch(entry.src).then((response) => {
-            if (!response.ok) throw new Error("animation file missing");
-            return response.json() as Promise<unknown>;
-          }),
+          loadAnimationData(entry.src),
         ]);
         if (cancelled || !container.current) return;
         item = lottie.loadAnimation({

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { forgetAnimationData } from "@/lib/animation/data";
 import { ANIMATION_MANIFEST } from "@/lib/animation/manifest";
 import type { MotionLevel } from "@/lib/motion-level";
 import { expectNoA11yViolations } from "@/test-utils/axe";
@@ -29,6 +30,7 @@ let fetchOk = true;
 let observerCallback: (records: { isIntersecting: boolean }[]) => void = () => undefined;
 
 beforeEach(() => {
+  forgetAnimationData();
   level = "full";
   fetchOk = true;
   Object.values(item).forEach(
