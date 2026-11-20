@@ -268,7 +268,7 @@ function Frame({
           <div className="flex flex-wrap items-center justify-center gap-3">
             <p className="font-heading text-kid-body">{activity.instruction}</p>
             <AudioButton
-              caption="Hear it"
+              caption="Hear what to do"
               audioKey={activity.audioKey ?? undefined}
               text={activity.instruction}
             />

@@ -6,7 +6,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 
 **TICKET ID:** TKT-044
 **TICKET TITLE:** Flashcard activity renderer
-**EPIC:** 07 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-043, TKT-019
+**EPIC:** 07 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-043, TKT-019
 
 **DESCRIPTION / OBJECTIVE:** A generic "see it, hear it" card.
 **SCOPE:** `FLASHCARD` renderer: large image, label, play-audio button (auto-plays on tap only), next/previous with big buttons, swipe optional (never required), completion callback after all cards viewed.

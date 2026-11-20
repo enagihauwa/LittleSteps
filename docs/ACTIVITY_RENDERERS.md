@@ -19,7 +19,7 @@ type ActivityRenderer = ComponentType<ActivityRendererProps>;
 - **`onComplete`** is called **once**, when the child has finished. `misses` is the total number of wrong tries (0 for a perfect run). The player then moves to the next activity, or to the completion screen after the last.
 - **`onHint`** is called each time the child is given a hint, so the player can count them.
 
-The player already shows the activity title, the instruction in words with a "Hear it" button, the progress dots, and the way out. A renderer draws only the game itself.
+The player already shows the activity title, the instruction in words with a "Hear what to do" button (a renderer's own sound buttons should be named for what they play, for example "Hear it" on a card, so two buttons never share a name), the progress dots, and the way out. A renderer draws only the game itself.
 
 ## What a renderer must do
 

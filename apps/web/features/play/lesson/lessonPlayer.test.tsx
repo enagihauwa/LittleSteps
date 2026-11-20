@@ -11,6 +11,7 @@ import { ActiveChildProvider } from "../../children/ActiveChildProvider";
 import type { ActivityRendererProps, RendererRegistry } from "./contract";
 import { LessonPlayer } from "./LessonPlayer";
 import { lessonProgress } from "./progressStore";
+import { FlashcardRenderer } from "./renderers/FlashcardRenderer";
 
 vi.mock("@/services/apiClient", () => ({ apiClient: { get: vi.fn() } }));
 const notFound = vi.fn();
@@ -124,8 +125,36 @@ describe("LessonPlayer", () => {
     const user = userEvent.setup();
     renderPlayer();
     expect(await screen.findByText("Tap a card to hear it")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Hear it" }));
+    await user.click(screen.getByRole("button", { name: "Hear what to do" }));
     expect(play).toHaveBeenCalledWith({ audioKey: undefined, text: "Tap a card to hear it" });
+  });
+
+  it("with the real flashcard renderer inside the player, the two sound buttons have different names", async () => {
+    get.mockImplementation((path: string) =>
+      path === "/activities/a1"
+        ? Promise.resolve({
+            ...(ACTIVITIES["a1"] as object),
+            questions: [
+              {
+                id: "q1",
+                prompt: "A is for apple",
+                audioKey: null,
+                mediaKey: "alphabet.apple",
+                options: [],
+              },
+            ],
+          })
+        : server(path),
+    );
+    const user = userEvent.setup();
+    renderPlayer({ renderers: { FLASHCARD: FlashcardRenderer } });
+    expect(await screen.findByText("A is for apple")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Hear it" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: "Hear what to do" })).toHaveLength(1);
+    await user.click(screen.getByRole("button", { name: "Hear it" }));
+    expect(play).toHaveBeenLastCalledWith({ audioKey: undefined, text: "A is for apple" });
+    await user.click(screen.getByRole("button", { name: "Hear what to do" }));
+    expect(play).toHaveBeenLastCalledWith({ audioKey: undefined, text: "Tap a card to hear it" });
   });
 
   it("only loads each activity when its turn comes", async () => {
