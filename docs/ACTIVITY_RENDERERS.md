@@ -52,3 +52,9 @@ The player shows the activity's title, "This game is coming soon!" and a **Next*
 - Ends with a completion screen: a level 2 celebration (words and sound), "Play again" and "Back to lessons". Stars on the completion screen arrive with TKT-059.
 - Calls the optional `onFinish(played)` once, with `{ activityId, type, skipped, misses, hints }` for each activity: this is where attempts will be reported to the server (TKT-058).
 - Returns to the category the child came from ("Stop for now" and "Back to lessons"), using the `?category=` part of the lesson link; only a plain category slug is accepted there.
+
+## Category card designs for flashcards (TKT-044, TKT-045)
+
+The flashcard renderer has a **variation slot** so each category can show its cards its own way. A variant is `{ Card, speech? }` (`CardVariant` in `renderers/FlashcardRenderer.tsx`): `Card` draws the card from `{ question, picture, position, total }`, and `speech(question)` optionally gives the words to speak (used by the card's Hear it button and by speaking while turning). The variants the app has are in `renderers/Flashcards.tsx` (`CARD_VARIANTS`), keyed by the part of the card's picture key before the dot (`alphabet` for `alphabet.apple`); a card whose category is not listed uses the plain card.
+
+- **Alphabet (TKT-045):** the capital and small letter together in the early-reader font (Andika), the object, and "A is for apple". Tapping the letters says the letter's name and lights them for a moment (one colour change); Hear it says the name, then the words ("ay. A is for apple"). Letter names are spelled out as plain words in `LETTER_NAMES_SPOKEN` (`packages/shared/src/media.ts`), because speech engines read a lone "A" or "I" unreliably; reuse that table in the matching and picture-recognition activities.

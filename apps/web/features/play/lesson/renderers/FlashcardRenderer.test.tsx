@@ -225,13 +225,27 @@ describe("FlashcardRenderer", () => {
       setup(
         [CARDS[0] as ActivityQuestion, card("q9", "Red", "colours.red")],
         {},
-        { cardVariants: { alphabet: AlphabetCard } },
+        { cardVariants: { alphabet: { Card: AlphabetCard } } },
       );
       expect(screen.getByTestId("alphabet-card")).toHaveTextContent("A is for apple (1/2)");
       await user.click(screen.getByRole("button", { name: "Next" }));
       expect(screen.queryByTestId("alphabet-card")).toBeNull();
       expect(screen.getByText("Red")).toBeInTheDocument();
     });
+  });
+
+  it("a variant can supply what is spoken for its cards, for the Hear it button and for speaking while turning", async () => {
+    const user = userEvent.setup();
+    const Plain = ({ question }: FlashcardCardProps) => <div>{question.prompt}</div>;
+    const variants = {
+      alphabet: { Card: Plain, speech: (q: ActivityQuestion) => `name. ${q.prompt}` },
+    };
+    setup(CARDS, { autoSpeak: true }, { cardVariants: variants });
+    await user.click(screen.getByRole("button", { name: "Hear it" }));
+    expect(play).toHaveBeenCalledWith({ audioKey: undefined, text: "name. A is for apple" });
+    play.mockClear();
+    await user.click(screen.getByRole("button", { name: "Next" }));
+    expect(play).toHaveBeenCalledWith({ audioKey: "chime", text: "name. B is for ball" });
   });
 
   it("with no cards, says so kindly and lets the child carry on", async () => {

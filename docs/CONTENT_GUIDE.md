@@ -83,3 +83,7 @@ Three lessons of four animals (farm and pets for 2-year-olds and up, wild for 3 
 ## 13. The everyday objects pattern (TKT-041)
 
 Four lessons of eight items: fruits and vegetables, around the house, my body, getting around (the last for 3-year-olds and up). Each has flashcards ("This is an apple", "These are grapes") and a find-it question with one right answer. Fruits and vegetables and transport also have **sorting** (fruit or vegetable; land, air or water), and house and body have name matching. Pick sort items that are clearly one or the other: tomato is left out because it is a fruit that adults call a vegetable. **Body parts** are the neutral set head, hands, feet, eyes, ears, nose, mouth and tummy, asked as pointing questions ("Where is your nose?": touch the picture, then your own nose). Pictures are emoji for now; "tummy" is a shirt picture (`body.tummy`) because there is no neutral tummy emoji, to be replaced by artwork.
+
+## 14. Alphabet cards (TKT-045)
+
+An alphabet flashcard's words must start with the letter and " is for " ("A is for apple"): the card finds the letter from them and shows both cases big. The letter's name is spoken from `LETTER_NAMES_SPOKEN`, not from the content, so no audio key is needed for it.

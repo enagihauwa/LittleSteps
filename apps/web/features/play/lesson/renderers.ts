@@ -1,5 +1,5 @@
 import type { RendererRegistry } from "./contract";
-import { FlashcardRenderer } from "./renderers/FlashcardRenderer";
+import { Flashcards } from "./renderers/Flashcards";
 
 /**
  * The renderers the app has today. Each activity ticket adds its own line here (picture
@@ -8,5 +8,5 @@ import { FlashcardRenderer } from "./renderers/FlashcardRenderer";
  * every ActivityType in the seeded content needs an entry).
  */
 export const RENDERERS: RendererRegistry = {
-  FLASHCARD: FlashcardRenderer,
+  FLASHCARD: Flashcards,
 };

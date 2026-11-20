@@ -20,14 +20,23 @@ export interface FlashcardCardProps {
 }
 
 /**
- * Category-specific card designs (TKT-045 to TKT-049) plug in here. The key is the part of the
- * card's picture key before the dot, for example `alphabet` for `alphabet.apple`. A card with
- * no matching entry uses the plain card.
+ * A category-specific card design (TKT-045 to TKT-049): how the card looks, and optionally what
+ * is spoken for it (for example a letter's name before its keyword).
  */
-export type CardVariants = Record<string, ComponentType<FlashcardCardProps>>;
+export interface CardVariant {
+  Card: ComponentType<FlashcardCardProps>;
+  /** The words to speak for a card. Defaults to the card's own words. */
+  speech?: (question: ActivityQuestion) => string;
+}
+
+/**
+ * Variants by category: the key is the part of the card's picture key before the dot, for
+ * example `alphabet` for `alphabet.apple`. A card with no matching entry uses the plain card.
+ */
+export type CardVariants = Record<string, CardVariant>;
 
 /** The plain card: a large picture and the words. The picture is decoration; the words carry it. */
-function PlainCard({ question, picture }: FlashcardCardProps) {
+export function PlainCard({ question, picture }: FlashcardCardProps) {
   return (
     <div className="flex flex-col items-center gap-4 rounded-card bg-surface p-6 text-center shadow-card">
       {picture ? (
@@ -69,6 +78,10 @@ export function FlashcardRenderer({
   const finished = useRef(false);
   const swipeStart = useRef<number | null>(null);
   const speakOnTurn = activity.config["autoSpeak"] === true;
+  const variantOf = (question: ActivityQuestion) =>
+    question.mediaKey ? cardVariants[question.mediaKey.split(".")[0] ?? ""] : undefined;
+  const speechOf = (question: ActivityQuestion) =>
+    variantOf(question)?.speech?.(question) ?? wordsOf(question);
 
   function finish() {
     if (finished.current) return;
@@ -84,7 +97,7 @@ export function FlashcardRenderer({
     const card = cards[next];
     // Inside the tap, so the browser allows the sound.
     if (speakOnTurn && card) {
-      void play({ audioKey: card.audioKey ?? undefined, text: wordsOf(card) });
+      void play({ audioKey: card.audioKey ?? undefined, text: speechOf(card) });
     }
   }
 
@@ -118,10 +131,9 @@ export function FlashcardRenderer({
 
   const media = card.mediaKey ? MEDIA_ASSETS[card.mediaKey] : undefined;
   const picture = media ? { emoji: media.emoji, label: media.label } : null;
-  const variant = card.mediaKey ? cardVariants[card.mediaKey.split(".")[0] ?? ""] : undefined;
-  const Card = variant ?? PlainCard;
+  const Card = variantOf(card)?.Card ?? PlainCard;
   const last = index === total - 1;
-  const caption = wordsOf(card);
+  const caption = speechOf(card);
 
   return (
     <div

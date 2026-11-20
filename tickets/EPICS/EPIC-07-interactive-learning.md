@@ -19,7 +19,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 
 **TICKET ID:** TKT-045
 **TICKET TITLE:** Alphabet learning experience
-**EPIC:** 07 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-037
+**EPIC:** 07 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-037
 
 **DESCRIPTION / OBJECTIVE:** Letter learning per brief D.
 **SCOPE:** Alphabet card variant: large Uppercase + lowercase pair (early-reader font), tap to hear letter name/sound, object illustration with "A is for Apple" caption and audio, subtle highlight animation; integrates with matching (TKT-052) and picture recognition (TKT-051).

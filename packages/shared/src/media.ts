@@ -39,6 +39,41 @@ export const ALPHABET_WORDS: Record<string, { word: string; key: string; emoji: 
   z: { word: "zebra", key: "alphabet.zebra", emoji: "🦓" },
 };
 
+/**
+ * How to SAY each letter's name, as plain words the speech engine reads reliably (a lone "A" or
+ * "I" is often read as a word, and "Q" or "Z" differently by region). The card shows the letter;
+ * this is only what is spoken, before the keyword: "ay. A is for apple". Zed, as in Nigerian and
+ * British English.
+ */
+export const LETTER_NAMES_SPOKEN: Record<string, string> = {
+  a: "ay",
+  b: "bee",
+  c: "see",
+  d: "dee",
+  e: "ee",
+  f: "eff",
+  g: "jee",
+  h: "aitch",
+  i: "eye",
+  j: "jay",
+  k: "kay",
+  l: "el",
+  m: "em",
+  n: "en",
+  o: "oh",
+  p: "pee",
+  q: "queue",
+  r: "ar",
+  s: "ess",
+  t: "tee",
+  u: "you",
+  v: "vee",
+  w: "double you",
+  x: "ex",
+  y: "why",
+  z: "zed",
+};
+
 /** The number words one to twenty (index 0 is "one"). */
 export const NUMBER_WORDS = [
   "one",
