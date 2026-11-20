@@ -64,6 +64,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Colour cards (big swatch with its own pattern, example object, words) and shape cards (SVG shape and name); tapping says the name (TKT-047).
 - Animal cards: the animal, its name and written sound; Make the sound says it once with one gentle wiggle, and works muted (TKT-048).
 - Everyday-object cards for fruit and vegetables, home, body and transport: theme icon and name, picture, words; tapping says them (TKT-049).
+- Gentle feedback shared by all activities: kind words after a miss, a glowing hint after two, the answer shown after three, a small celebration for a right answer; one phrase bank with a banned-word test (TKT-050).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

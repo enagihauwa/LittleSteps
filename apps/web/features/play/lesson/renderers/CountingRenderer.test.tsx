@@ -139,7 +139,7 @@ describe("the counting renderer", () => {
     );
     for (const b of screen.getAllByRole("button", { name: /^star \d/ })) await user.click(b);
     await user.click(screen.getByRole("button", { name: "3" })); // wrong
-    expect(screen.getByText(/Nearly/)).toBeInTheDocument();
+    expect(document.querySelector("[data-feedback=retry]")?.textContent).toMatch(/[a-z]/i);
     await user.click(screen.getByRole("button", { name: "2" })); // right
     expect(onComplete).not.toHaveBeenCalled();
     expect(screen.getByLabelText("Question 2 of 2")).toBeInTheDocument();
@@ -355,5 +355,25 @@ describe("the counting renderer under fast taps", () => {
     });
     expect(play.mock.calls.map((c) => c[0]?.text)).toEqual(["one", "two", "three", "four"]);
     expect(screen.getByText("That is 4!")).toBeInTheDocument();
+  });
+});
+
+describe("the counting renderer's shared feedback", () => {
+  it("shows the answer after three wrong choices, then finishes with three misses", async () => {
+    const user = userEvent.setup();
+    const onComplete = vi.fn();
+    render(
+      <Counting
+        activity={activityOf([countingQuestion(2)])}
+        onComplete={onComplete}
+        onHint={vi.fn()}
+      />,
+    );
+    for (const b of screen.getAllByRole("button", { name: /^star \d/ })) await user.click(b);
+    for (let i = 0; i < 4; i++) await user.click(screen.getByRole("button", { name: "3" }));
+    expect(document.querySelector("[data-feedback=reveal]")).not.toBeNull();
+    expect(screen.getByRole("button", { name: "2" })).toHaveAttribute("data-hint", "true");
+    await user.click(screen.getByRole("button", { name: "2" }));
+    expect(onComplete).toHaveBeenCalledWith({ misses: 3 });
   });
 });

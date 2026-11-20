@@ -6,7 +6,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 
 **TICKET ID:** TKT-050
 **TICKET TITLE:** Gentle feedback system (success, retry, hint, encouragement)
-**EPIC:** 08 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-043, TKT-018
+**EPIC:** 08 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-043, TKT-018
 
 **DESCRIPTION / OBJECTIVE:** One shared feedback behaviour for all activities.
 **NOTE (delight and adaptive learning, added 2026-11-16):** Build the gentle feedback states on the delight kit (TKT-092: celebration levels and mascot reactions) instead of making new animations.

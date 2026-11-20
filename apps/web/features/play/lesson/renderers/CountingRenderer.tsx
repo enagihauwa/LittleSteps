@@ -3,11 +3,11 @@
 import { MEDIA_ASSETS, NUMBER_WORDS } from "@littlesteps/shared";
 import { useRef, useState } from "react";
 
-import { Celebration } from "@/components/delight";
 import { BigButton, ProgressDots } from "@/components/ui-child";
 import { useAudio } from "@/hooks/useAudio";
-import { useCelebration } from "@/hooks/useCelebration";
 
+import { FeedbackOverlay } from "../../feedback/FeedbackOverlay";
+import { useActivityFeedback } from "../../feedback/useActivityFeedback";
 import type { ActivityQuestion, ActivityRendererProps } from "../contract";
 
 const MAX = NUMBER_WORDS.length;
@@ -31,10 +31,9 @@ const objectSize = (n: number) => (n <= 5 ? 56 : n <= 10 ? 44 : 36);
 export function CountingRenderer({ activity, onComplete, onHint }: ActivityRendererProps) {
   const questions = activity.questions;
   const { play } = useAudio();
-  const { celebration, celebrate, clear } = useCelebration();
+  const feedback = useActivityFeedback();
   const [index, setIndex] = useState(0);
   const [counted, setCounted] = useState<number[]>([]);
-  const [wrongHere, setWrongHere] = useState(0);
   // Mirrors `counted` so even two taps in one frame are both counted, each exactly once.
   const countedNow = useRef<number[]>([]);
   const totalMisses = useRef(0);
@@ -54,7 +53,7 @@ export function CountingRenderer({ activity, onComplete, onHint }: ActivityRende
       setIndex(index + 1);
       countedNow.current = [];
       setCounted([]);
-      setWrongHere(0);
+      feedback.reset();
     }
   }
 
@@ -86,16 +85,11 @@ export function CountingRenderer({ activity, onComplete, onHint }: ActivityRende
   }
 
   function choose(isCorrect: boolean) {
-    if (isCorrect) {
-      celebrate(1);
-      next();
-      return;
-    }
-    totalMisses.current += 1;
-    const wrong = wrongHere + 1;
-    setWrongHere(wrong);
-    if (wrong === 2) onHint();
-    void play({ text: `Nearly! Count again. It is ${NUMBER_WORDS[(n ?? 1) - 1]}.` });
+    const result = feedback.answer(isCorrect);
+    if (result.status === "hint") onHint();
+    if (!isCorrect) return;
+    totalMisses.current += result.misses;
+    next();
   }
 
   return (
@@ -149,33 +143,20 @@ export function CountingRenderer({ activity, onComplete, onHint }: ActivityRende
             {question.options.map((option) => (
               <BigButton
                 key={option.id}
-                variant={wrongHere >= 2 && option.isCorrect ? "positive" : "primary"}
-                data-hint={wrongHere >= 2 && option.isCorrect ? "true" : undefined}
+                variant={feedback.highlightAnswer && option.isCorrect ? "positive" : "primary"}
+                data-hint={feedback.highlightAnswer && option.isCorrect ? "true" : undefined}
                 onClick={() => choose(option.isCorrect)}
               >
                 {option.label}
               </BigButton>
             ))}
           </div>
-          {wrongHere > 0 ? (
-            <p role="status" className="font-heading text-kid-body">
-              Nearly! Count again, you can do it.
-            </p>
-          ) : null}
         </section>
       ) : (
         <p className="font-heading text-kid-body">Tap each one to count.</p>
       )}
 
-      {celebration ? (
-        <Celebration
-          key={celebration.id}
-          level={celebration.level}
-          caption="Yes!"
-          size={120}
-          onDone={clear}
-        />
-      ) : null}
+      <FeedbackOverlay feedback={feedback} />
     </div>
   );
 }
