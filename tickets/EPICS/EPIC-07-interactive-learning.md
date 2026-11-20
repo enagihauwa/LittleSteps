@@ -58,7 +58,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 
 **TICKET ID:** TKT-048
 **TICKET TITLE:** Animals and sounds experience
-**EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-040
+**EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-040
 
 **DESCRIPTION / OBJECTIVE:** Animal recognition and sounds per brief G.
 **SCOPE:** Animal card with image, name, "make the sound" button, onomatopoeia caption, small gentle wiggle animation on sound; visual-only mode when muted.

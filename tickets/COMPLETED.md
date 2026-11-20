@@ -514,3 +514,11 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Real browser (headless Edge, fake parent and child, deleted):** red and yellow cards and the circle and star cards show correctly on a 390 px phone with no sideways scrolling; tapping the red swatch spoke "red" and set the ring; screenshots checked.
 - **Not done / notes:** the "find the colour" interaction is the picture-recognition game (TKT-051); sound could not be heard in headless Edge (check on a real device); pattern cues are on the swatch only, the words carry the name everywhere.
 - **Next:** TKT-048 (animals experience).
+
+## TKT-048 — Animals and sounds experience (2026-11-20)
+
+- **Implemented** (`renderers/AnimalCard.tsx`, registered in `Flashcards.tsx`; no new dependencies, no seed change): the animal card with the animal big, its name and its sound as a written caption ("Moo!"). Tapping the animal says the sound once, lights the panel for 0.9 s and gives the animal one gentle wiggle (full motion only; never looped, never automatic). The name and caption are always visible, so the card works muted or with no sound. The sound is spoken from the written sound (no clips yet, PRD Q1).
+- **Tests:** 18 new in `AnimalCard.test.tsx`: name, caption and animal; sound once per tap and never by itself; muted still shows caption, light and wiggle; no wiggle at calm and off; plain-card fallback; axe; and all 12 seeded animals through the real registry (name, caption, picture, sound on tap).
+- **Real browser (headless Edge, fake parent and child, deleted):** the cow, pig and snake cards show name and caption; nothing spoken on load; tapping spoke "Moo", set the light (off again after about a second) and the wiggle; 390 px phone with no sideways scrolling; screenshot checked.
+- **Not done / notes:** the sound is the speech voice saying the written sound, not a real animal recording (needs your decision on the source, PRD Q1); sound could not be heard in headless Edge (check on a real device).
+- **Next:** TKT-049 (everyday objects experience).
