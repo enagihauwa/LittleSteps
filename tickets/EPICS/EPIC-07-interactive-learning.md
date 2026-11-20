@@ -71,7 +71,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 
 **TICKET ID:** TKT-049
 **TICKET TITLE:** Everyday objects experience
-**EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-044, TKT-041
+**EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-044, TKT-041
 
 **DESCRIPTION / OBJECTIVE:** Object browsing across four themes per brief H.
 **SCOPE:** Themed object card (image, name, audio), theme headers with icons, body-parts "touch the part" picture-recognition variant.

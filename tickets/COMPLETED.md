@@ -522,3 +522,11 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Real browser (headless Edge, fake parent and child, deleted):** the cow, pig and snake cards show name and caption; nothing spoken on load; tapping spoke "Moo", set the light (off again after about a second) and the wiggle; 390 px phone with no sideways scrolling; screenshot checked.
 - **Not done / notes:** the sound is the speech voice saying the written sound, not a real animal recording (needs your decision on the source, PRD Q1); sound could not be heard in headless Edge (check on a real device).
 - **Next:** TKT-049 (everyday objects experience).
+
+## TKT-049 — Everyday objects experience (2026-11-20)
+
+- **Implemented** (`renderers/ObjectCard.tsx`, registered in `Flashcards.tsx` for `objects`, `body` and `transport`; no new dependencies, no seed change): the themed object card with the theme's icon and name (Fruit and vegetables, Around the house, My body, Things that go), the picture big, and the words. Tapping the picture says the words and lights the panel. All four themes browse through their lessons and complete through the player. Every category now has its own card design.
+- **Tests:** 9 new in `ObjectCard.test.tsx` over the real seeded objects lessons: all four themes present, and in each lesson every card shows its theme, picture and words, says its words when tapped, and the lesson completes once; plain-card fallback; axe.
+- **Real browser (headless Edge, fake parent and child, deleted):** all four lessons show the right theme header, picture and words; tapping the apple spoke "This is an apple" and lit the panel; no sideways scrolling at 390 px; screenshot checked. The check showed that my first marker attribute clashed with the page's `data-theme`; renamed to `data-card-theme`.
+- **Not done / notes:** the body-parts "touch the part" game is the picture-recognition renderer (TKT-051); sound could not be heard in headless Edge (check on a real device).
+- **Next:** TKT-050 (see the ticket).
