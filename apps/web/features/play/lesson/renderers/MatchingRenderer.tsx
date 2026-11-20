@@ -3,13 +3,9 @@
 import {
   DndContext,
   type DragEndEvent,
-  MouseSensor,
   pointerWithin,
-  TouchSensor,
   useDraggable,
   useDroppable,
-  useSensor,
-  useSensors,
 } from "@dnd-kit/core";
 import { MEDIA_ASSETS } from "@littlesteps/shared";
 import { useMemo, useRef, useState } from "react";
@@ -20,6 +16,7 @@ import { FeedbackOverlay } from "../../feedback/FeedbackOverlay";
 import { useActivityFeedback } from "../../feedback/useActivityFeedback";
 import type { ActivityOption, ActivityQuestion, ActivityRendererProps } from "../contract";
 import { seededShuffle } from "./ChoiceRenderer";
+import { useChildSensors } from "./dnd";
 
 export interface Pair {
   group: string;
@@ -144,10 +141,7 @@ export function MatchingRenderer({ activity, onComplete, onHint }: ActivityRende
     [pairs, seed, round],
   );
 
-  const sensors = useSensors(
-    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 150, tolerance: 8 } }),
-  );
+  const sensors = useChildSensors();
 
   function setSelected(value: { side: Side; id: string } | null) {
     selectedNow.current = value;

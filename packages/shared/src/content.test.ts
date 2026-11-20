@@ -159,6 +159,8 @@ describe("activity config schemas", () => {
     expect(() => parseActivityConfig("MATCHING", {})).toThrow();
     expect(() => parseActivityConfig("PUZZLE", { pieces: 5 })).toThrow();
     expect(parseActivityConfig("PUZZLE", { pieces: 6 })).toEqual({ pieces: 6 });
+    expect(parseActivityConfig("PUZZLE", { pieces: 2 })).toEqual({ pieces: 2 });
+    expect(() => parseActivityConfig("PUZZLE", { pieces: 3 })).toThrow();
     expect(() => parseActivityConfig("COUNTING", { max: 21 })).toThrow();
     expect(() => parseActivityConfig("SORTING", { bins: [{ key: "a", label: "A" }] })).toThrow();
   });

@@ -21,8 +21,8 @@ describe("seeding learning content (real PostgreSQL)", () => {
     expect(summary).toEqual({
       categories: 5,
       lessons: 24,
-      activities: 80,
-      questions: 258,
+      activities: 83,
+      questions: 261,
       options: 592,
     });
     expect(await counts()).toEqual(summary);
@@ -54,7 +54,7 @@ describe("seeding learning content (real PostgreSQL)", () => {
     expect((await db.prisma.lesson.findFirstOrThrow({ where: { slug: "a-to-c" } })).title).toBe(
       "Edited title",
     );
-    expect((await counts()).questions).toBe(257);
+    expect((await counts()).questions).toBe(260);
     expect((await counts()).options).toBe(589);
   });
 

@@ -127,6 +127,25 @@ function nameMatching(items: readonly Item[], sortOrder: number): Activity {
   };
 }
 
+/** A picture cut into `pieces` pieces to put back together (the picture is the question's media). */
+function puzzle(item: Item, pieces: 2 | 4 | 6, sortOrder: number): Activity {
+  return {
+    type: "PUZZLE",
+    title: `Puzzle: the ${item.name}`,
+    instruction: "Put the pieces back together",
+    config: { pieces },
+    sortOrder,
+    questions: [
+      {
+        prompt: `Put the ${item.name} back together`,
+        mediaKey: item.key,
+        sortOrder: 1,
+        options: [],
+      },
+    ],
+  };
+}
+
 const fruitVegLesson: Lesson = {
   slug: "fruits-vegetables",
   title: "Fruits and vegetables",
@@ -150,6 +169,7 @@ const fruitVegLesson: Lesson = {
       FRUIT_VEG.map((f) => ({ name: f.name, key: f.key, box: f.kind })),
       3,
     ),
+    puzzle(FRUIT_VEG[0]!, 2, 4),
   ],
 };
 
@@ -168,6 +188,7 @@ const householdLesson: Lesson = {
       2,
     ),
     nameMatching(HOUSEHOLD, 3),
+    puzzle(HOUSEHOLD[6]!, 4, 4),
   ],
 };
 
@@ -213,6 +234,7 @@ const transportLesson: Lesson = {
       TRANSPORT.map((t) => ({ name: t.name, key: t.key, box: t.where })),
       3,
     ),
+    puzzle(TRANSPORT[4]!, 6, 4),
   ],
 };
 

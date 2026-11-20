@@ -68,6 +68,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Multiple-choice and picture-recognition quizzes: 2 to 4 big picture options, hear the question again, options shuffled once per play, gentle feedback, keyboard arrows (TKT-051).
 - Matching game: join each item to its partner by tapping two items, by dragging, or with the keyboard; wrong matches snap back kindly, matched pairs are numbered (TKT-052).
 - Memory game: turn two cards to find pairs; pairs stay up, others gently turn back, no counter or timer, a hint glow after repeated tries (TKT-053).
+- Picture puzzles of 2, 4, 6 or 9 pieces: drag, tap or keyboard a piece into its place, wrong places snap back kindly, the whole picture is shown at the end; three puzzles added to the everyday-objects lessons (TKT-054).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

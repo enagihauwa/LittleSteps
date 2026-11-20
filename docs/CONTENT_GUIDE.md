@@ -91,3 +91,7 @@ An alphabet flashcard's words must start with the letter and " is for " ("A is f
 ## 15. Number cards and counting (TKT-046)
 
 A number flashcard's words must start with the number and " is " ("7 is seven"), and its picture key is the counting object it shows that many of (`numbers.duck`): the card draws seven ducks. A counting question's `mediaKey` is the object to count and its correct option's label is the number (1 to 20): the renderer draws that many objects, the child taps each one to count it, and then picks the number.
+
+## 16. Puzzles (TKT-054)
+
+A puzzle activity has `config: { pieces: 2 | 4 | 6 | 9 }` and one question with a `prompt` ("Put the apple back together") and a `mediaKey` (the picture to cut up; any key in the media tables), and no options. Pieces are cut from the picture automatically, so a new puzzle needs no new art. Prefer 2 pieces for age 2, 4 for age 3 and 6 for age 4 and up. The seeded puzzles are in the objects lessons (apple 2 pieces, book 4, aeroplane 6).

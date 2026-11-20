@@ -34,7 +34,9 @@ export const ACTIVITY_CONFIG_SCHEMAS = {
   PICTURE_RECOGNITION: z.strictObject({ shuffleOptions: shuffle }),
   MATCHING: z.strictObject({ pairs: z.number().int().min(2).max(6) }),
   MEMORY: z.strictObject({ pairs: z.number().int().min(2).max(8) }),
-  PUZZLE: z.strictObject({ pieces: z.union([z.literal(4), z.literal(6), z.literal(9)]) }),
+  PUZZLE: z.strictObject({
+    pieces: z.union([z.literal(2), z.literal(4), z.literal(6), z.literal(9)]),
+  }),
   SORTING: z.strictObject({
     bins: z
       .array(z.strictObject({ key, label: z.string().min(1).max(40) }))

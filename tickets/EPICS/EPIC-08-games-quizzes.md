@@ -59,7 +59,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 
 **TICKET ID:** TKT-054
 **TICKET TITLE:** Simple puzzle activity
-**EPIC:** 08 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-052
+**EPIC:** 08 · **PRIORITY:** P2 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-052
 
 **DESCRIPTION / OBJECTIVE:** 2–6 piece picture puzzles.
 **SCOPE:** `PUZZLE` renderer: image split into large pieces (SVG clip), drag/tap-place into silhouette slots, snap tolerance generous, completion animation; same tap-select and keyboard alternatives as matching (shared hook).
