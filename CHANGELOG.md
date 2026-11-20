@@ -66,6 +66,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Everyday-object cards for fruit and vegetables, home, body and transport: theme icon and name, picture, words; tapping says them (TKT-049).
 - Gentle feedback shared by all activities: kind words after a miss, a glowing hint after two, the answer shown after three, a small celebration for a right answer; one phrase bank with a banned-word test (TKT-050).
 - Multiple-choice and picture-recognition quizzes: 2 to 4 big picture options, hear the question again, options shuffled once per play, gentle feedback, keyboard arrows (TKT-051).
+- Matching game: join each item to its partner by tapping two items, by dragging, or with the keyboard; wrong matches snap back kindly, matched pairs are numbered (TKT-052).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

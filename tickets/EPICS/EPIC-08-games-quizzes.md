@@ -33,7 +33,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 
 **TICKET ID:** TKT-052
 **TICKET TITLE:** Drag-and-drop matching activity (with accessible alternatives)
-**EPIC:** 08 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-050
+**EPIC:** 08 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-050
 
 **DESCRIPTION / OBJECTIVE:** Match items to targets (letter↔picture, number↔objects, animal↔sound card).
 **SCOPE:** `MATCHING` renderer using `@dnd-kit` (pointer, touch, keyboard sensors; large drop zones; snap-back on wrong), **tap-to-select then tap-target** alternative always available, screen-reader announcements for pick/drop, collision tuning for small screens, no scrolling during drag on touch.
