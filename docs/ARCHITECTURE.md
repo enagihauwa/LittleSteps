@@ -43,7 +43,7 @@ Proposed additions (each explained; approve with the plan):
 | `@dnd-kit/core`                        | web         | Accessible drag-and-drop with pointer, touch and keyboard sensors. Hand-rolled DnD would fail accessibility requirements.                                                                                                                                                                                                               |
 | `lottie-web` 5.13.0 (light build)      | web         | **Implemented, TKT-090 (ADR-042).** Plays designed vector animations (celebrations, mascot, scenery) through `components/shared/LottieAnimation`. Light build: no expression engine, so no `unsafe-eval`. Loaded lazily, child screens only; sample files in `public/animations` listed in `lib/animation/manifest.ts`.                 |
 | `three` 0.187.0 (+ `@types/three`)     | web         | **Implemented, TKT-091 (ADR-043).** A few interactive 3D accent scenes (collectible star, shape explorer, star burst) through `components/shared/Scene3D`. Plain Three.js with our own wrapper (no React Three Fiber). Lazy, after a WebGL check, with a 2D fallback; never needed to finish an activity. Lazy chunk about 144 KB gzip. |
-| `packages/learning-engine` (in-repo)   | api, shared | **Planned, TKT-093.** The rule-based adaptive learning engine as a pure TypeScript package: no extra dependency.                                                                                                                                                                                                                        |
+| `packages/learning-engine` (in-repo)   | api, shared | **Core implemented, TKT-093 (planner and mastery rules; storage TKT-094, endpoint TKT-095).** The rule-based adaptive learning engine as a pure TypeScript package: no extra dependency.                                                                                                                                                |
 | `@axe-core/playwright`                 | e2e         | Automated accessibility checks.                                                                                                                                                                                                                                                                                                         |
 | `husky`, `lint-staged`                 | root        | Pre-commit lint/format.                                                                                                                                                                                                                                                                                                                 |
 
@@ -234,3 +234,54 @@ ADR-044 records the decision. Summary:
 - **Spacing.** Higher confidence means the item returns later and less often; a miss brings it back sooner. Intervals are documented constants, tuned by simulation tests with simulated learners (quick, slow, forgetful, random guesser).
 - **Where it runs.** The API plans sessions (`GET /children/:childId/session-plan`, TKT-095) because attempts are scored on the server (ADR-007), and updates mastery when an attempt completes (TKT-094). With adaptation off, or too little data, the plain lesson order is used.
 - **Data and privacy.** `SkillMastery` rows hold counts, times and a few variant ids per child and skill: no free text, no device data, no cross-child comparison. They are covered by consent, export and deletion like progress data; parents can switch adaptation off and start a child's history afresh (TKT-098). Adding the table needs the owner's approval first (TKT-094).
+
+**Implemented in TKT-093 (the engine core; nothing is stored yet).** The package is `packages/learning-engine` (pure TypeScript; it needs only `@littlesteps/shared` for the types). Nothing in it reads a clock, a database or `Math.random`: time is passed in, and randomness is a seeded generator (`createRng`), so a plan can be reproduced exactly.
+
+_Per skill_ (`SkillState` in `packages/shared/src/learning.ts`): confidence 0 to 4 (never shown to the child), how many times practised, when last practised and next due, struggles in a row, the last 3 question variants and the last 3 first-try outcomes.
+
+_`updateMastery(skill, attempt, now)`._ An attempt is **perfect** (right at the first try, no hint), **ok** (right, with a hint or one wrong try) or **struggled** (not finished, two or more wrong tries, or any wrong try when only 2 answers were on offer, because that could have been a lucky guess). Perfect raises confidence by 1 (from confidence 2 upwards it takes **two perfect answers in a row**, so luck cannot make an item look secure); struggled lowers it by 1 and brings the item back in 10 minutes; ok keeps it. The next review is the interval for the new confidence.
+
+_`planSession(state, catalogue, options, rng)`._ In order:
+
+1. Keep only items suited to the child's age (at most one question per item per session).
+2. Items **due** now are ranked: just struggled first, then the least confident, then the longest overdue.
+3. **New items** come at a pace set by recent first-try success (the last 10 outcomes): 2 new when it is 80% or more, 1 when it is 50% or more, 0 when lower. When nothing at all is due one is still added so a child is never stuck. A very first session (nothing known) has 3 gentle new items.
+4. An **easy win** opens the session and another closes it, so it always ends on a success with only 2 answers. They are taken from secure items (rotating, the one practised longest ago first, so it is not always the same few), else fairly known ones, else a gentle new one **only if the pace allows**, never as a new item for a child who is finding things hard.
+5. The middle is shuffled. Variety: never the same item in two questions in a row; no more than 2 of one activity type in a row; wrong answers come from the same category at a similar difficulty and a set not asked recently is preferred.
+6. **Answers offered:** 2 for new or shaky items (confidence 0 to 1), 3 at confidence 2, 4 from confidence 3; back to 2 after two struggles in a row; extra hints after any struggle.
+7. A session is topped up with the items nearest to being due only up to a minimum of 4 questions, so a child who knows things is not drilled for the sake of length. Length is at most 8 normally, and never more than 12.
+
+_`adaptSession`_ (during a session): **two struggles in a row** bring an easy known question next with extra hints; **three struggles in all** end the session early with one easy known question instead of pushing on.
+
+_It never throws:_ empty or partial catalogues and states, unknown keys, odd lengths and nulls give a shorter plan or none.
+
+| Constant                                                                                          | Value               |
+| ------------------------------------------------------------------------------------------------- | ------------------- |
+| Session length (normal / minimum top-up / hard limit)                                             | 8 / 4 / 12          |
+| Hours until due again, by confidence 0, 1, 2, 3, 4                                                | 0, 20, 72, 168, 504 |
+| Minutes until a struggled item returns                                                            | 10                  |
+| New items when recent success is high (80% or more) / middling (50% or more) / low                | 2 / 1 / 0           |
+| First-try outcomes the pace looks at                                                              | last 10             |
+| Most of one activity type in a row; recent variants remembered per item                           | 2; 3                |
+| Confidence from which two perfect answers in a row are needed; confidence that can be an easy win | 2; 3                |
+| Struggles in a row that bring an easy question; struggles in all that end the session             | 2; 3                |
+
+**Simulation results** (`pnpm --filter @littlesteps/learning-engine report`; the same simulations, with thresholds, run in `src/simulation.test.ts`). The four learners are test tools, not claims about children: _quick_ and _slow_ learn at different rates, _forgetful_ loses what it learned between days, _guesser_ knows nothing and taps at random.
+
+Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test catalogue.
+
+| Learner   | Median day all 24 items seen | Immediate repeats | Plan rule problems | Questions per session (min / mean / max) | Sessions ended early | New items, sessions 1 to 5 |
+| --------- | ---------------------------- | ----------------- | ------------------ | ---------------------------------------- | -------------------- | -------------------------- |
+| quick     | 14                           | 0                 | 0                  | 3 / 5.6 / 8                              | 3%                   | 3.0, 1.1, 1.1, 1.3, 1.8    |
+| slow      | 18                           | 0                 | 0                  | 3 / 6.7 / 8                              | 12%                  | 3.0, 1.1, 0.9, 1.0, 1.2    |
+| forgetful | 24                           | 0                 | 0                  | 3 / 6.9 / 8                              | 32%                  | 3.0, 1.1, 0.9, 1.1, 1.2    |
+| guesser   | 38                           | 0                 | 0                  | 3 / 6.3 / 8                              | 55%                  | 3.0, 1.1, 0.9, 0.9, 0.8    |
+
+| Learner   | Days until an item returns after a perfect answer | ...after a struggle | Share of sessions an item is in, confidence 0-1 | confidence 2 | confidence 3-4 | Mean confidence at the end | Items secure (3-4) at the end |
+| --------- | ------------------------------------------------- | ------------------- | ----------------------------------------------- | ------------ | -------------- | -------------------------- | ----------------------------- |
+| quick     | 4.1                                               | 1.0                 | 97%                                             | 26%          | 20%            | 3.67                       | 98%                           |
+| slow      | 3.4                                               | 1.1                 | 87%                                             | 23%          | 27%            | 3.16                       | 78%                           |
+| forgetful | 3.1                                               | 1.2                 | 84%                                             | 16%          | 69%            | 2.10                       | 19%                           |
+| guesser   | 2.5                                               | 1.7                 | 65%                                             | 38%          | 83%            | 1.39                       | 9%                            |
+
+What the results show: nothing repeats back to back and no plan breaks a rule; every learner who learns meets all 24 items (the guesser, held back by the pace rule, meets 22 on average within 40 sessions); items answered well come back after 3 to 4 days and fewer sessions, items struggled with after about a day; confident items fade for the learners who know them (97% of sessions for shaky items against 20% for secure ones for the quick learner); the guesser ends with 9% of items secure against 98% for the quick learner, and gets a gentle early finish in 55% of sessions against 3%; the forgetful learner's items keep returning (19% secure). Limits: these are models, not children; the two-in-a-row confirmation adds only a modest effect on the pure guesser (about 7 points more items at confidence 2 or more without it) because the other rules already hold a guesser down; the constants are tuned on this small catalogue and should be re-checked with the real catalogue (TKT-095) and, once it exists, with real usage data (with consent).

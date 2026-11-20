@@ -57,6 +57,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Delight kit: celebration levels 1 to 3 with sound from the tap, mascot reactions, a floating tappable mascot, animated category backgrounds on a solid panel, and page and tile transitions, each with calm and still forms (TKT-092).
 - Child home and category screens: the child's welcome with a spoken hello and sound switch, big category tiles with progress stars from the API, and lesson tiles with stars and ticks, using the delight kit (TKT-042).
 - Lesson player shell: plays a lesson's activities in order through a renderer registry (documented contract), progress dots, instruction in words and spoken, completion screen with a celebration, resume in memory, kind error and not-found states (TKT-043).
+- Learning engine core (`packages/learning-engine`): a rule-based, deterministic session planner with spaced review, a new-item pace that follows recent success, easy wins at the start and end, variety rules and gentle in-session adaptation, tuned by simulated learners (TKT-093).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

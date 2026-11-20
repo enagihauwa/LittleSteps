@@ -2,7 +2,7 @@
 
 Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-19.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–043 and TKT-089–092 DONE (Epics 01–06 complete); next: TKT-093.**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–043 and TKT-089–093 DONE (Epics 01–06 complete); next: TKT-044.**
 
 | Milestone     | Epic                                   | Tickets      | Done   | Status      |
 | ------------- | -------------------------------------- | ------------ | ------ | ----------- |
@@ -20,8 +20,8 @@ Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`
 | M8            | 12 Privacy & Child Safety              | 069–072 (4)  | 0      | Backlog     |
 | M8            | 13 Testing & Quality                   | 073–081 (9)  | 0      | Backlog     |
 | M9            | 14 Deployment                          | 082–088 (7)  | 0      | Backlog     |
-| M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11) | 4      | In progress |
-|               | **Total**                              | **100**      | **47** |             |
+| M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11) | 5      | In progress |
+|               | **Total**                              | **100**      | **48** |             |
 
 ## Planning deliverables
 

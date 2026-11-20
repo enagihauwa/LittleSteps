@@ -1,0 +1,40 @@
+{
+  "name": "@littlesteps/learning-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rule-based, deterministic planner that chooses what a child practises next (ADR-044)",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "report": "node scripts/report.mjs"
+  },
+  "dependencies": {
+    "@littlesteps/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0",
+    "vitest": "^5.1.0"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false
+}

@@ -69,7 +69,7 @@ Goal: make the child experience colourful, lively and varied: richer colour and 
 
 **TICKET ID:** TKT-093
 **TICKET TITLE:** Learning engine core (rule-based, adaptive, deterministic)
-**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-006, TKT-011
+**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-006, TKT-011
 
 **DESCRIPTION / OBJECTIVE:** A small, testable engine that chooses what a child practises next so sessions are varied, spaced and gently paced, instead of repeating the same fixed lesson.
 **SCOPE:** A pure TypeScript package (`packages/learning-engine`, no database, no network, no clock or randomness except what is passed in) with: `planSession(state, catalogue, options, rng)` and `updateMastery(skillState, attempt, now)`. Rules: each skill (one letter, number, colour, animal or object) has a confidence level (0 to 4, never shown to the child) and a next-due time on a spaced schedule; a session mixes due items, one or two new items at a pace that follows recent success, and easy wins at the start and end; variety constraints (no item twice in a row, no more than two of the same activity type in a row, options and distractors shuffled, distractors from the same category and similar difficulty, avoid repeating a recent exact question); difficulty adapts gently (2, 3 or 4 options; more hints after misses; an easy item after two misses and an early gentle finish rather than pushing on). Age-group filtering. A seeded random generator so every plan is reproducible. A catalogue type and an attempt type defined in `packages/shared`.
