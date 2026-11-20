@@ -72,6 +72,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Sorting game: put each thing in the right box (colour, shape, fruit or vegetable, land, air or water) by dragging, tapping or the keyboard; every box has a picture, its name and a hear button (TKT-055).
 - Integration pass: every seeded activity is tested through the real renderers, every lesson has a flashcard and a game (the sorting lesson gained a flashcard), the "coming soon" screens are gone (the player skips an unknown type silently; the old /play placeholder now sends a parent to choose a child), and the renderer registry must have every activity type (TKT-056).
 - Attempts API: start an attempt at an activity and finish it; the server checks what the child did against the stored activity and works out the stars (1 to 3), refusing stars from the client; finishing twice gives the same result; other families' children and attempts are 404 (TKT-057).
+- Lesson progress: finishing activities keeps each child's progress per lesson (in progress, then completed when every activity is finished; best stars average and never go down), and a progress API lists it per category and lesson (TKT-058).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

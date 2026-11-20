@@ -11,6 +11,8 @@ import {
   ValidateNested,
 } from "class-validator";
 
+import { LessonProgressDto } from "./progress.dto";
+
 /** The most wrong tries or hints a request may claim: far above anything a child can do. */
 export const MAX_COUNT = 1000;
 /** The most per-question entries (an activity never has this many questions). */
@@ -117,4 +119,10 @@ export class AttemptResultDto {
 
   @ApiProperty({ format: "date-time" })
   completedAt!: Date;
+
+  @ApiProperty({
+    type: LessonProgressDto,
+    description: "The child's progress in the lesson, after this attempt.",
+  })
+  lessonProgress!: LessonProgressDto;
 }

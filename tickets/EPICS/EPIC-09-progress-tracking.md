@@ -19,7 +19,7 @@ Standard DoD: see [../README.md](../README.md).
 
 **TICKET ID:** TKT-058
 **TICKET TITLE:** Lesson progress aggregation and progress read API
-**EPIC:** 09 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-057
+**EPIC:** 09 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-057
 
 **DESCRIPTION / OBJECTIVE:** Maintain `Progress` rows and expose them.
 **SCOPE:** On attempt completion upsert `Progress` (IN_PROGRESS → COMPLETED when every published activity in the lesson has a completed attempt; `bestStars` = rounded average of best per-activity stars, never decreasing; `completedAt` set once); `GET /children/:childId/progress` (per category and lesson); wire into content API overlay (TKT-035); concurrency-safe via unique constraint + transaction.

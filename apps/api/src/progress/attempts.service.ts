@@ -17,6 +17,7 @@ import type {
   CompleteAttemptDto,
   StartAttemptDto,
 } from "./attempts.dto";
+import { ProgressService } from "./progress.service";
 import { activityUnits, calculateStars, firstTryCorrect } from "./stars";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -31,7 +32,10 @@ const EXPIRED = {
   code: "CONFLICT",
 } as const;
 
-function toResult(attempt: ActivityAttempt): AttemptResultDto {
+function toResult(
+  attempt: ActivityAttempt,
+  lessonProgress: AttemptResultDto["lessonProgress"],
+): AttemptResultDto {
   return {
     id: attempt.id,
     activityId: attempt.activityId,
@@ -43,6 +47,7 @@ function toResult(attempt: ActivityAttempt): AttemptResultDto {
     hintsUsed: attempt.hintsUsed,
     retries: attempt.retries,
     completedAt: attempt.completedAt as Date,
+    lessonProgress,
   };
 }
 
@@ -58,6 +63,7 @@ export class AttemptsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly children: ChildrenService,
+    private readonly progress: ProgressService,
   ) {}
 
   /**
@@ -135,7 +141,9 @@ export class AttemptsService {
       : null;
     if (!attempt) throw new NotFoundException({ message: "Attempt not found", code: "NOT_FOUND" });
 
-    if (attempt.status === "COMPLETED") return toResult(attempt);
+    if (attempt.status === "COMPLETED") {
+      return toResult(attempt, await this.progress.lessonProgress(childId, attempt.lessonId));
+    }
     if (attempt.status === "ABANDONED" || expiresAt(attempt.startedAt) < new Date()) {
       if (attempt.status === "IN_PROGRESS") {
         await this.prisma.activityAttempt.updateMany({
@@ -194,10 +202,12 @@ export class AttemptsService {
     const misses = answers.length > 0 ? answers.map((a) => a.misses) : undefined;
 
     const done = await this.prisma.$transaction(async (tx) => {
+      // Finishing two activities of one lesson at the same moment must update the lesson one
+      // after the other, so take the lesson's lock first.
+      await this.progress.lockLesson(tx, childId, attempt.lessonId);
       // Only one request can turn IN_PROGRESS into COMPLETED; the other changes nothing and
-      // reads the stored result below. Lesson progress (TKT-058) and rewards (TKT-061) join
-      // this transaction when they exist.
-      await tx.activityAttempt.updateMany({
+      // reads the stored result below.
+      const changed = await tx.activityAttempt.updateMany({
         where: { id: attempt.id, status: "IN_PROGRESS" },
         data: {
           status: "COMPLETED",
@@ -210,11 +220,15 @@ export class AttemptsService {
           completedAt: new Date(),
         },
       });
+      // Lesson progress joins this transaction; rewards (TKT-061) will too.
+      if (changed.count === 1) {
+        await this.progress.recordCompletion(tx, childId, attempt.lessonId, new Date());
+      }
       return tx.activityAttempt.findUniqueOrThrow({ where: { id: attempt.id } });
     });
 
     // Lost a race with a request that abandoned it: the child can simply start again.
     if (done.status !== "COMPLETED") throw new ConflictException(EXPIRED);
-    return toResult(done);
+    return toResult(done, await this.progress.lessonProgress(childId, done.lessonId));
   }
 }

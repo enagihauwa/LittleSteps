@@ -211,10 +211,20 @@ The app answers instantly in the browser (ADR-007), but **only the server decide
   - **Anything else in the body is refused** (`400`, "property stars should not exist"): stars, status, activity or child ids can never come from the client.
   - **Idempotent.** Completing an already completed attempt returns the stored result unchanged, whatever the new body says; two requests at the same moment give one result (the database update only succeeds for an `IN_PROGRESS` row).
   - An abandoned or expired (over 24 hours) attempt is `409 CONFLICT` ("Start the activity again"); an expired one is marked abandoned.
-  - Lesson progress (TKT-058) and rewards (TKT-061) will join the same database transaction; the response will then also carry `lessonProgress` and `newRewards`.
+  - Lesson progress (TKT-058) is updated in the same database transaction (see below), and the response carries `lessonProgress: { lessonId, status, bestStars }`. Rewards (TKT-061) will join the same transaction and add `newRewards`.
 - **Stars formula** (one pure function, `apps/api/src/progress/stars.ts`, unit tested). Finishing always gives at least 1 star; nothing can lower a star. `units` is how many separate things the child had to get right, taken from the **stored** content: one per question (flashcards, quizzes, counting), one per pair (matching, memory), one per item (sorting), one per piece (puzzle). `allowance = max(1, floor(units / 3))`.
   - **3 stars:** no hints and wrong tries `<= allowance`.
   - **2 stars:** otherwise, if wrong tries `<= 3 * allowance` (a hint, or a few more tries).
   - **1 star:** otherwise.
   - `correctCount` is the number of questions right at the first try (questions with no misses when `answers` is sent; otherwise assuming each wrong try was on a different question).
 - **Stored per attempt:** child, activity, lesson, status, stars, counts, per-question misses (`answers` as `[{ q, m }]`), start and completion times. No device, address or free text is stored. Deleting the child or the parent deletes the attempts.
+
+### Lesson progress (implemented, TKT-058)
+
+- **What is kept.** One `Progress` row per child and lesson, created when the child first **finishes** an activity of it (starting alone changes nothing) and updated in the same transaction as each finished attempt.
+- **Rules** (one pure function, `apps/api/src/progress/aggregate.ts`, unit tested):
+  - The lesson is `IN_PROGRESS` until **every published activity of the lesson** has a finished attempt, then `COMPLETED`. Unpublished activities do not count. A completed lesson stays completed, even if an activity is added later.
+  - `bestStars` is the **average of the child's best stars at each published activity** (an unfinished activity counts as 0), rounded to the nearest whole star, so it grows as the child finishes more. It **never goes down**: a replay can only improve it.
+  - `completedAt` is set once, when the lesson first completes; `lastPlayedAt` is updated by every finished attempt.
+- **Concurrency.** Finishing two activities of one lesson at the same moment cannot miss the completion: completing an attempt takes a PostgreSQL advisory lock for that child and lesson (`pg_advisory_xact_lock`, released at the end of the transaction), so the lesson updates run one after the other; the unique `(childId, lessonId)` constraint guarantees one row. Completing the same attempt twice changes nothing.
+- **`GET /children/:childId/progress`** returns every published category in order, each with `slug`, `title`, `lessonCount` and `completedCount` (lessons suited to the child's age group), `stars` (total of the lessons' best stars) and `lessons[]` (`id`, `slug`, `title`, `status` NOT_STARTED, IN_PROGRESS or COMPLETED, `bestStars`, `completedAt`, `lastPlayedAt`). `Cache-Control: private, no-cache`. Another parent's child or a malformed id is `404`. The content API's lesson list and category counts (`status`, `bestStars`, `completedCount`) read the same rows, so they now show real progress.
