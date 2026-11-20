@@ -42,8 +42,10 @@ function lesson({ from, to, minAgeGroup }: (typeof RANGES)[number], index: numbe
         instruction: "Tap a card to hear the number",
         config: { autoSpeak: false },
         sortOrder: 1,
+        // The picture key names the thing the card shows that many of (the card draws n of them).
         questions: numbers.map((n, i) => ({
           prompt: `${n} is ${word(n)}`,
+          mediaKey: objectFor(n).key,
           sortOrder: i + 1,
           options: [],
         })),

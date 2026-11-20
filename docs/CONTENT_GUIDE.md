@@ -87,3 +87,7 @@ Four lessons of eight items: fruits and vegetables, around the house, my body, g
 ## 14. Alphabet cards (TKT-045)
 
 An alphabet flashcard's words must start with the letter and " is for " ("A is for apple"): the card finds the letter from them and shows both cases big. The letter's name is spoken from `LETTER_NAMES_SPOKEN`, not from the content, so no audio key is needed for it.
+
+## 15. Number cards and counting (TKT-046)
+
+A number flashcard's words must start with the number and " is " ("7 is seven"), and its picture key is the counting object it shows that many of (`numbers.duck`): the card draws seven ducks. A counting question's `mediaKey` is the object to count and its correct option's label is the number (1 to 20): the renderer draws that many objects, the child taps each one to count it, and then picks the number.

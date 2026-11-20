@@ -1,4 +1,5 @@
 import type { RendererRegistry } from "./contract";
+import { CountingRenderer } from "./renderers/CountingRenderer";
 import { Flashcards } from "./renderers/Flashcards";
 
 /**
@@ -9,4 +10,5 @@ import { Flashcards } from "./renderers/Flashcards";
  */
 export const RENDERERS: RendererRegistry = {
   FLASHCARD: Flashcards,
+  COUNTING: CountingRenderer,
 };

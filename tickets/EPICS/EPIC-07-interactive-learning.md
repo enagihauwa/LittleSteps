@@ -32,7 +32,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 
 **TICKET ID:** TKT-046
 **TICKET TITLE:** Numbers and counting experience
-**EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-038
+**EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-038
 
 **DESCRIPTION / OBJECTIVE:** Number recognition and counting per brief E.
 **SCOPE:** Number card variant (numeral, word, dot/object group); `COUNTING` renderer: tap each object to count it (spoken "one, two…" with highlight), final number reveal and choose-the-number step; handles 1–20 layouts.
