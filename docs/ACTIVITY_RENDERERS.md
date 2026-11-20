@@ -32,17 +32,18 @@ The player already shows the activity title, the instruction in words with a "He
 `renderers.ts` exports `RENDERERS`, a map from `ActivityType` to renderer:
 
 ```ts
-export const RENDERERS: RendererRegistry = {
-  FLASHCARD: FlashcardRenderer, // added by the flashcard ticket
-  // ...
+export const RENDERERS: CompleteRendererRegistry = {
+  FLASHCARD: Flashcards,
+  MULTIPLE_CHOICE: ChoiceRenderer,
+  // ... one entry for every ActivityType
 };
 ```
 
-Each activity ticket adds its own line. The player takes `renderers` as a prop (default `RENDERERS`), so tests pass stub renderers without touching the real registry.
+`CompleteRendererRegistry` is `Record<ActivityType, ActivityRenderer>`, so adding a type to `ACTIVITY_TYPES` without a renderer **does not compile**, and a test (`seedCoverage.test.tsx`) renders every seeded activity through the registry. The player takes `renderers` as a prop (default `RENDERERS`), so tests pass stub renderers without touching the real registry.
 
 ## An activity type with no renderer
 
-The player shows the activity's title, "This game is coming soon!" and a **Next** button, loads nothing for it, and records it as `skipped: true`. The child can always finish the lesson. This is a stop-gap: before release every `ActivityType` in the seeded content needs a renderer (tracked in the backlog).
+Every type has a renderer, so this should never happen. If the server ever serves a type newer than the app, the player shows nothing for it: it moves straight on and records it as `skipped: true` (no placeholder screen), so the child can always finish the lesson.
 
 ## What the player does for every renderer
 

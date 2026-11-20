@@ -44,7 +44,12 @@ describe("skip link target", () => {
   it.each(pages.map((p) => [relative(APP_DIR, p).split(sep).join("/"), p] as const))(
     '%s has <main id="main-content">',
     (_name, path) => {
-      expect(pageSource(path)).toContain('id="main-content"');
+      const source = pageSource(path);
+      // A page that only redirects never shows anything, so it needs no skip target.
+      const onlyRedirects =
+        /\bredirect\(/.test(source) && !/<main\b/.test(source) && !/\breturn\s*\(/.test(source);
+      if (onlyRedirects) return;
+      expect(source).toContain('id="main-content"');
     },
   );
 });

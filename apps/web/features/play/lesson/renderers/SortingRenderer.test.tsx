@@ -1,4 +1,3 @@
-import { ACTIVITY_TYPES } from "@littlesteps/shared";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -289,10 +288,4 @@ describe("every seeded sorting activity through the real registry", () => {
       expect(onComplete).toHaveBeenCalledWith({ misses: 0 });
     },
   );
-});
-
-describe("the renderer registry", () => {
-  it("has a renderer for every activity type the app has", () => {
-    expect(Object.keys(RENDERERS).sort()).toEqual([...ACTIVITY_TYPES].sort());
-  });
 });

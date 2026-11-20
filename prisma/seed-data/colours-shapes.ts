@@ -221,17 +221,33 @@ const sortingLesson: Lesson = {
   minAgeGroup: "AGE_3",
   sortOrder: 4,
   activities: [
+    {
+      type: "FLASHCARD" as const,
+      title: "Meet the things to sort",
+      instruction: "Tap a card to hear what it is and its colour",
+      config: { autoSpeak: false },
+      sortOrder: 1,
+      questions: (["red", "blue", "yellow"] as const)
+        .flatMap((colour) =>
+          SORT_ITEMS[colour].map((item) => ({
+            prompt: `${cap(isOrAre(item.word))} ${colour}`,
+            mediaKey: item.key,
+            options: [],
+          })),
+        )
+        .map((q, i) => ({ ...q, sortOrder: i + 1 })),
+    },
     sortActivity(
       "Sort by colour",
       "Put each thing in its colour box",
       ["red", "blue", "yellow"],
-      1,
+      2,
     ),
     sortActivity(
       "Sort by shape",
       "Put each thing in its shape box",
       ["circle", "square", "triangle"],
-      2,
+      3,
     ),
   ],
 };

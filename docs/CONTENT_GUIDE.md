@@ -95,3 +95,7 @@ A number flashcard's words must start with the number and " is " ("7 is seven"),
 ## 16. Puzzles (TKT-054)
 
 A puzzle activity has `config: { pieces: 2 | 4 | 6 | 9 }` and one question with a `prompt` ("Put the apple back together") and a `mediaKey` (the picture to cut up; any key in the media tables), and no options. Pieces are cut from the picture automatically, so a new puzzle needs no new art. Prefer 2 pieces for age 2, 4 for age 3 and 6 for age 4 and up. The seeded puzzles are in the objects lessons (apple 2 pieces, book 4, aeroplane 6).
+
+## 17. What every lesson must contain (TKT-056)
+
+Every lesson has **at least one flashcard** (to meet the things) and **at least one game** (anything that is not a flashcard). Every activity type must be used somewhere in the content and has a renderer; matching is in every category, memory in animals, puzzles in objects, sorting in objects and in colours and shapes. `apps/web/features/play/lesson/seedCoverage.test.tsx` checks all of this, renders every seeded activity through the real renderer registry, and pins the content totals (5 categories, 24 lessons, 84 activities, 267 questions, 592 options): change those numbers on purpose, together with this guide, when content is added. The colour-and-shape sorting lesson opens with a flashcard of the six things to be sorted ("An apple is red").

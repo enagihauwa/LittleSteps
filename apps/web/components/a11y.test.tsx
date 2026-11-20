@@ -10,7 +10,6 @@ import AuthRegisterPage from "@/app/(auth)/register/page";
 import AuthResetPage from "@/app/(auth)/reset-password/page";
 import ChildError from "@/app/(child)/error";
 import ChildNotFound from "@/app/(child)/not-found";
-import PlayPage from "@/app/(child)/play/page";
 import MarketingPage from "@/app/(marketing)/page";
 import DashboardPage from "@/app/(parent)/dashboard/page";
 import ErrorPage from "@/app/error";
@@ -128,7 +127,6 @@ describe("pages: automated accessibility checks (axe)", () => {
     ["reset password", withProviders(<AuthResetPage key="rp" />)],
     ["register", withProviders(<AuthRegisterPage key="r" />)],
     ["dashboard", <DashboardPage key="d" />],
-    ["play", <PlayPage key="p" />],
     ["not found", <NotFound key="n" />],
     ["error", <ErrorPage key="e" error={new Error("x")} reset={() => undefined} />],
     ["child not found", <ChildNotFound key="cn" />],

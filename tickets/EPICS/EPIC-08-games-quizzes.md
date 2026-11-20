@@ -85,7 +85,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 
 **TICKET ID:** TKT-056
 **TICKET TITLE:** Seed activity wiring and renderer integration pass
-**EPIC:** 08 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-045…TKT-055
+**EPIC:** 08 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-045…TKT-055
 
 **DESCRIPTION / OBJECTIVE:** Ensure every seeded activity maps to a working renderer and remove any "unsupported" fallbacks.
 **SCOPE:** Add/adjust seed activities for matching exercises (letter↔picture, number↔objects, animal↔sound, colour↔object), memory in animals, puzzles/sorting in objects; test iterating **all seeded activities** through the registry; remove temporary unsupported-type skip UI from TKT-043.

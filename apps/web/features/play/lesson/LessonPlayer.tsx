@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Celebration, PageTransition } from "@/components/delight";
 import { AudioButton } from "@/components/shared/AudioButton";
@@ -41,8 +41,7 @@ const linkClasses = (variant: keyof typeof BIG_BUTTON_VARIANTS) =>
  * The lesson player: loads a lesson, plays its activities one after another with a progress
  * indicator, and ends with a completion screen. It knows nothing about how any game works: each
  * activity is handed to the renderer registered for its type (the contract is in contract.ts and
- * docs/ACTIVITY_RENDERERS.md). A type with no renderer yet shows a kind "coming soon" and lets
- * the child carry on. Where the child got to is remembered in memory, so leaving and returning
+ * docs/ACTIVITY_RENDERERS.md). A type with no renderer is skipped without a screen. Where the child got to is remembered in memory, so leaving and returning
  * in the same visit continues from the same activity. A failed load says so kindly and can be
  * retried.
  */
@@ -208,23 +207,22 @@ function Step({
   onSkip: () => void;
   onHint: () => void;
 }) {
-  if (!renderer) {
-    return (
-      <section
-        aria-labelledby="activity-title"
-        className="flex flex-col items-center gap-4 text-center"
-      >
-        <h2 id="activity-title" className="font-heading text-kid-title font-bold">
-          {summary.title}
-        </h2>
-        <p className="font-heading text-kid-body">This game is coming soon!</p>
-        <BigButton variant="accent" onClick={onSkip}>
-          Next
-        </BigButton>
-      </section>
-    );
-  }
+  if (!renderer) return <SkipAtOnce onSkip={onSkip} />;
   return <KnownStep summary={summary} Renderer={renderer} onDone={onDone} onHint={onHint} />;
+}
+
+/**
+ * An activity of a type this app has no renderer for (it can only happen if the server serves a
+ * type newer than the app): no screen is shown, the lesson just moves on and notes it as skipped.
+ */
+function SkipAtOnce({ onSkip }: { onSkip: () => void }) {
+  const done = useRef(false);
+  useEffect(() => {
+    if (done.current) return;
+    done.current = true;
+    onSkip();
+  }, [onSkip]);
+  return null;
 }
 
 function KnownStep({

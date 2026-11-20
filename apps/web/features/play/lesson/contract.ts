@@ -57,14 +57,21 @@ export interface ActivityRendererProps {
 /** A renderer is a React component that takes the props above. */
 export type ActivityRenderer = ComponentType<ActivityRendererProps>;
 
-/** Which renderer plays each activity type. A type with no entry is skipped kindly. */
+/**
+ * Which renderer plays each activity type. The app's own registry (`RENDERERS`) has an entry for
+ * every type, which TypeScript enforces; the player also accepts a partial one (tests), and
+ * quietly skips a type it has no renderer for.
+ */
 export type RendererRegistry = Partial<Record<ActivityType, ActivityRenderer>>;
+
+/** A registry with every activity type, so a missing renderer is a compile error. */
+export type CompleteRendererRegistry = Record<ActivityType, ActivityRenderer>;
 
 /** What the player remembers about each activity of a finished lesson. */
 export interface PlayedActivity {
   activityId: string;
   type: ActivityType;
-  /** True when no renderer exists for the type yet, so the child was shown a kind "coming soon". */
+  /** True when no renderer exists for the type, so the player moved on without showing it. */
   skipped: boolean;
   misses: number;
   hints: number;

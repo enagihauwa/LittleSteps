@@ -189,18 +189,16 @@ describe("LessonPlayer", () => {
     ]);
   });
 
-  describe("an activity type with no renderer yet", () => {
-    it("shows a friendly 'coming soon' and lets the child carry on, noting it was skipped", async () => {
+  describe("an activity type with no renderer", () => {
+    it("is skipped without a screen, noting it was skipped, and the lesson still ends", async () => {
       const onFinish = vi.fn();
       const user = userEvent.setup();
       renderPlayer({ renderers: { FLASHCARD: Stub }, onFinish });
       await screen.findByText("playing FLASHCARD");
       await finish(user);
-      expect(await screen.findByText("This game is coming soon!")).toBeInTheDocument();
-      expect(get).not.toHaveBeenCalledWith("/activities/a2", expect.anything()); // nothing to load
-      await user.click(screen.getByRole("button", { name: "Next" }));
-      await user.click(await screen.findByRole("button", { name: "Next" }));
       await screen.findByRole("heading", { name: "Lesson complete!" });
+      expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
+      expect(get).not.toHaveBeenCalledWith("/activities/a2", expect.anything()); // nothing to load
       expect(onFinish.mock.calls[0]![0].map((p: { skipped: boolean }) => p.skipped)).toEqual([
         false,
         true,
@@ -208,12 +206,10 @@ describe("LessonPlayer", () => {
       ]);
     });
 
-    it("a lesson of only unknown types can still be walked through to the end", async () => {
-      const user = userEvent.setup();
+    it("a lesson of only unknown types goes straight to the end", async () => {
       renderPlayer({ renderers: {} });
-      for (let i = 0; i < 3; i++)
-        await user.click(await screen.findByRole("button", { name: "Next" }));
       expect(await screen.findByRole("heading", { name: "Lesson complete!" })).toBeInTheDocument();
+      expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
     });
   });
 
