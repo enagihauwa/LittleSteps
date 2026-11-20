@@ -45,7 +45,7 @@ Goal: category-specific learning screens on top of the lesson player. Standard D
 
 **TICKET ID:** TKT-047
 **TICKET TITLE:** Colours and shapes experience
-**EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-039
+**EPIC:** 07 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-044, TKT-039
 
 **DESCRIPTION / OBJECTIVE:** Colour and shape learning per brief F.
 **SCOPE:** Colour card (large swatch, name, example object), shape card (SVG shape with name and sides count words optional), "find the colour" interaction via picture recognition; patterns/labels as non-colour cues.

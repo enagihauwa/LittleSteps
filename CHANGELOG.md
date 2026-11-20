@@ -61,6 +61,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Flashcard activity renderer: the first real game. A big picture and its words, Hear it, big Previous and Next buttons (arrow keys and an optional swipe also work), completion after the last card, and a slot for category-specific cards (TKT-044).
 - Alphabet cards: capital and small letter together in the early-reader font, the object and "A is for apple"; tapping the letters says their name and lights them; Hear it says the name then the words, with spelled-out letter names for reliable speech (TKT-045).
 - Numbers: number cards (big numeral, words and a group of that many objects, 1 to 20) and a counting game where the child taps each object to count it out loud, then picks the number (TKT-046).
+- Colour cards (big swatch with its own pattern, example object, words) and shape cards (SVG shape and name); tapping says the name (TKT-047).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

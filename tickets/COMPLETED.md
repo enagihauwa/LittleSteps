@@ -506,3 +506,11 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Real browser (headless Edge, your running servers, a separate fake parent and child, deleted afterwards):** the 1 and 16 cards show the numeral, words and the right number of objects; tapping the numeral spoke "one" and lit it; the counting game on 16 objects fits a 390 px phone without sideways scrolling, every object is at least 64 px, counting spoke "one two three four" in order, a repeat tap did nothing, and the choice appeared after the last object. This check found that very fast taps in one frame could be lost; fixed with a ref and a test.
 - **Not done / notes:** speech could not be heard in headless Edge (check "one" to "twenty" on a real iPhone or iPad); the matching step after the counting game still says "coming soon" until TKT-052.
 - **Next:** TKT-047 (colours and shapes experience).
+
+## TKT-047 — Colours and shapes experience (2026-11-20)
+
+- **Implemented** (`renderers/ColourShapeCard.tsx`, `renderers/ShapeIcon.tsx`, registered in `Flashcards.tsx`; no new dependencies): the colour card (large swatch with a pattern unique to each colour, an example object, and the words) and the shape card (SVG shape and name). Tapping the swatch or shape says its name and rings or lights it for 0.9 s. Shapes are SVG paths in `ShapeIcon`, reusable by sorting and puzzles. The content already carried the keys, so no seed change.
+- **Tests:** 7 new in `ColourShapeCard.test.tsx` on the real seeded lessons through the real registry: every colour has a swatch, pattern, words and says its name; every colour pattern is different; every shape is drawn, has words and says its name; unknown keys fall back to the plain card; axe.
+- **Real browser (headless Edge, fake parent and child, deleted):** red and yellow cards and the circle and star cards show correctly on a 390 px phone with no sideways scrolling; tapping the red swatch spoke "red" and set the ring; screenshots checked.
+- **Not done / notes:** the "find the colour" interaction is the picture-recognition game (TKT-051); sound could not be heard in headless Edge (check on a real device); pattern cues are on the swatch only, the words carry the name everywhere.
+- **Next:** TKT-048 (animals experience).

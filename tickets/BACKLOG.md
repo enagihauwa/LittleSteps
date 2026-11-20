@@ -56,7 +56,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 49    | TKT-044 | Flashcard activity renderer                                                  | 07   | P0  | M      | 043, 019                | DONE    |
 | 50    | TKT-045 | Alphabet learning experience                                                 | 07   | P0  | M      | 044, 037                | DONE    |
 | 51    | TKT-046 | Numbers and counting experience                                              | 07   | P1  | M      | 044, 038                | DONE    |
-| 52    | TKT-047 | Colours and shapes experience                                                | 07   | P1  | M      | 044, 039                | BACKLOG |
+| 52    | TKT-047 | Colours and shapes experience                                                | 07   | P1  | M      | 044, 039                | DONE    |
 | 53    | TKT-048 | Animals and sounds experience                                                | 07   | P1  | M      | 044, 040                | BACKLOG |
 | 54    | TKT-049 | Everyday objects experience                                                  | 07   | P1  | S      | 044, 041                | BACKLOG |
 | 55    | TKT-050 | Gentle feedback system                                                       | 08   | P0  | M      | 043, 018                | BACKLOG |

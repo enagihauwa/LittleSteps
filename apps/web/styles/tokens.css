@@ -105,6 +105,14 @@
   --color-sticker-peach: #ffb48a;
   --color-sticker-lemon: #ffe066;
 
+  /* Colour-card swatches (TKT-047): the colours the app teaches, the same in every theme. */
+  --color-swatch-red: #e0303a;
+  --color-swatch-blue: #2f6fe0;
+  --color-swatch-yellow: #f5c518;
+  --color-swatch-green: #2e9d4f;
+  --color-swatch-orange: #f58220;
+  --color-swatch-purple: #8a4fd6;
+
   /* Soft background gradients (decoration behind content, never behind text). */
   --background-image-gradient-sky: linear-gradient(
     180deg,
