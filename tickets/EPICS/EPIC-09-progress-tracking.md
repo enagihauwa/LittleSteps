@@ -6,7 +6,7 @@ Standard DoD: see [../README.md](../README.md).
 
 **TICKET ID:** TKT-057
 **TICKET TITLE:** Activity attempt API with server-side scoring
-**EPIC:** 09 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-036, TKT-032
+**EPIC:** 09 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-036, TKT-032
 
 **DESCRIPTION / OBJECTIVE:** Record and score attempts on the server (ADR-007).
 **SCOPE:** `progress` module: `POST /children/:childId/attempts` (start; activity must be published and age-appropriate), `POST …/attempts/:attemptId/complete` (body: per-question outcomes, hints, retries); server validates answers against stored data, rejects answers for unknown questions, computes stars (3 = no hints/few retries, 2 = hints used, 1 = completed otherwise), idempotent completion (second call returns same result), abandoned attempts expire; stars never accepted from client.

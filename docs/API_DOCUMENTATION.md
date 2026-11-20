@@ -200,3 +200,21 @@ A limit is checked before anything else about the request (before the password i
 - **Errors.** Unpublished, missing or malformed ids are `404`. A stored config that does not match its type is a plain `500` (logged, never described to the client); seed validation prevents it.
 - **Caching.** `Cache-Control: private, max-age=300`.
 - **Authoring.** Content rules, per-type `config` and the asset manifest are in `docs/CONTENT_GUIDE.md`.
+
+### Attempts and stars (implemented, TKT-057)
+
+The app answers instantly in the browser (ADR-007), but **only the server decides stars**. Both routes need a login and an owned child (another parent's child, or another child's attempt, is `404`).
+
+- **`POST /children/:childId/attempts`** with `{ activityId }` starts an attempt and returns `201 { id, activityId, lessonId, status: "IN_PROGRESS", totalQuestions, startedAt, expiresAt }`. The activity must be published (with its lesson and category) and suited to the child's age group; a missing, unpublished or too-advanced activity is the same `404`. Starting abandons the child's earlier unfinished attempts at the same activity and any older than 24 hours (`status: ABANDONED`).
+- **`POST /children/:childId/attempts/:attemptId/complete`** with `{ hintsUsed, retries, answers? }` finishes it and returns `200 { id, activityId, lessonId, status: "COMPLETED", stars, correctCount, totalQuestions, hintsUsed, retries, completedAt }`.
+  - `hintsUsed` and `retries` (all wrong tries) are whole numbers from 0 to 1000. `answers` is optional: a list of `{ questionId, misses }`; every question must belong to the attempt's activity, none may repeat, and the misses must add up to `retries`, otherwise `400 VALIDATION_FAILED`.
+  - **Anything else in the body is refused** (`400`, "property stars should not exist"): stars, status, activity or child ids can never come from the client.
+  - **Idempotent.** Completing an already completed attempt returns the stored result unchanged, whatever the new body says; two requests at the same moment give one result (the database update only succeeds for an `IN_PROGRESS` row).
+  - An abandoned or expired (over 24 hours) attempt is `409 CONFLICT` ("Start the activity again"); an expired one is marked abandoned.
+  - Lesson progress (TKT-058) and rewards (TKT-061) will join the same database transaction; the response will then also carry `lessonProgress` and `newRewards`.
+- **Stars formula** (one pure function, `apps/api/src/progress/stars.ts`, unit tested). Finishing always gives at least 1 star; nothing can lower a star. `units` is how many separate things the child had to get right, taken from the **stored** content: one per question (flashcards, quizzes, counting), one per pair (matching, memory), one per item (sorting), one per piece (puzzle). `allowance = max(1, floor(units / 3))`.
+  - **3 stars:** no hints and wrong tries `<= allowance`.
+  - **2 stars:** otherwise, if wrong tries `<= 3 * allowance` (a hint, or a few more tries).
+  - **1 star:** otherwise.
+  - `correctCount` is the number of questions right at the first try (questions with no misses when `answers` is sent; otherwise assuming each wrong try was on a different question).
+- **Stored per attempt:** child, activity, lesson, status, stars, counts, per-question misses (`answers` as `[{ q, m }]`), start and completion times. No device, address or free text is stored. Deleting the child or the parent deletes the attempts.

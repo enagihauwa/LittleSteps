@@ -19,6 +19,7 @@ import { ConsentModule } from "./consent/consent.module";
 import { HealthModule } from "./health/health.module";
 import { MailModule } from "./mail/mail.module";
 import { PrismaModule } from "./prisma/prisma.module";
+import { ProgressModule } from "./progress/progress.module";
 import { UsersModule } from "./users/users.module";
 
 /**
@@ -59,6 +60,7 @@ export class AppModule {
         ChildrenModule,
         ContentModule,
         ActivitiesModule,
+        ProgressModule,
         ConsentModule,
         MailModule,
       ],
