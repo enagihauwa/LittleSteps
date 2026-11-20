@@ -72,7 +72,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 
 **TICKET ID:** TKT-055
 **TICKET TITLE:** Object sorting activity
-**EPIC:** 08 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-052
+**EPIC:** 08 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-052
 
 **DESCRIPTION / OBJECTIVE:** Sort items into 2–3 bins (colour, shape, fruit/vegetable, transport type).
 **SCOPE:** `SORTING` renderer using the shared DnD/tap abstraction; bins labelled with icon+text+audio; item correctness from `matchGroup`; wrong drop returns item gently.

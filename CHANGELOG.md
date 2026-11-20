@@ -69,6 +69,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Matching game: join each item to its partner by tapping two items, by dragging, or with the keyboard; wrong matches snap back kindly, matched pairs are numbered (TKT-052).
 - Memory game: turn two cards to find pairs; pairs stay up, others gently turn back, no counter or timer, a hint glow after repeated tries (TKT-053).
 - Picture puzzles of 2, 4, 6 or 9 pieces: drag, tap or keyboard a piece into its place, wrong places snap back kindly, the whole picture is shown at the end; three puzzles added to the everyday-objects lessons (TKT-054).
+- Sorting game: put each thing in the right box (colour, shape, fruit or vegetable, land, air or water) by dragging, tapping or the keyboard; every box has a picture, its name and a hear button (TKT-055).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

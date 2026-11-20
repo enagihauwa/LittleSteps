@@ -63,7 +63,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 56    | TKT-051 | Multiple-choice / picture recognition                                        | 08   | P0  | M      | 050                     | DONE    |
 | 57    | TKT-052 | Drag-and-drop matching (accessible)                                          | 08   | P0  | L      | 050                     | DONE    |
 | 58    | TKT-053 | Memory game                                                                  | 08   | P1  | M      | 050                     | DONE    |
-| 59    | TKT-055 | Object sorting                                                               | 08   | P1  | M      | 052                     | BACKLOG |
+| 59    | TKT-055 | Object sorting                                                               | 08   | P1  | M      | 052                     | DONE    |
 | 60    | TKT-054 | Simple puzzles                                                               | 08   | P2  | L      | 052                     | DONE    |
 | 61    | TKT-056 | Seed activity wiring and renderer integration pass                           | 08   | P1  | M      | 045–055                 | BACKLOG |
 | 62    | TKT-057 | Attempt API with server-side scoring                                         | 09   | P0  | L      | 036, 032                | BACKLOG |

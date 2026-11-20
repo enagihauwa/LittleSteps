@@ -5,6 +5,7 @@ import { Flashcards } from "./renderers/Flashcards";
 import { MatchingRenderer } from "./renderers/MatchingRenderer";
 import { MemoryRenderer } from "./renderers/MemoryRenderer";
 import { PuzzleRenderer } from "./renderers/PuzzleRenderer";
+import { SortingRenderer } from "./renderers/SortingRenderer";
 
 /**
  * The renderers the app has today. Each activity ticket adds its own line here (picture
@@ -20,4 +21,5 @@ export const RENDERERS: RendererRegistry = {
   MATCHING: MatchingRenderer,
   MEMORY: MemoryRenderer,
   PUZZLE: PuzzleRenderer,
+  SORTING: SortingRenderer,
 };
