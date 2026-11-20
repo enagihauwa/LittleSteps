@@ -46,7 +46,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 
 **TICKET ID:** TKT-053
 **TICKET TITLE:** Memory (card flip) game
-**EPIC:** 08 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-050
+**EPIC:** 08 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-050
 
 **DESCRIPTION / OBJECTIVE:** Pair-matching memory game.
 **SCOPE:** `MEMORY` renderer: 4/6/8/12 cards by `config.pairs` (age-appropriate default 2–3 pairs for age 2–3), flip animation (fade in reduced mode), mismatch flips back after a gentle delay, no move counter shown to the child, hint highlights a pair after repeated misses.

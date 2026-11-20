@@ -3,6 +3,7 @@ import { ChoiceRenderer } from "./renderers/ChoiceRenderer";
 import { CountingRenderer } from "./renderers/CountingRenderer";
 import { Flashcards } from "./renderers/Flashcards";
 import { MatchingRenderer } from "./renderers/MatchingRenderer";
+import { MemoryRenderer } from "./renderers/MemoryRenderer";
 
 /**
  * The renderers the app has today. Each activity ticket adds its own line here (picture
@@ -16,4 +17,5 @@ export const RENDERERS: RendererRegistry = {
   MULTIPLE_CHOICE: ChoiceRenderer,
   PICTURE_RECOGNITION: ChoiceRenderer,
   MATCHING: MatchingRenderer,
+  MEMORY: MemoryRenderer,
 };
