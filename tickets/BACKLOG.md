@@ -60,7 +60,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 53    | TKT-048 | Animals and sounds experience                                                | 07   | P1  | M      | 044, 040                | DONE    |
 | 54    | TKT-049 | Everyday objects experience                                                  | 07   | P1  | S      | 044, 041                | DONE    |
 | 55    | TKT-050 | Gentle feedback system                                                       | 08   | P0  | M      | 043, 018                | DONE    |
-| 56    | TKT-051 | Multiple-choice / picture recognition                                        | 08   | P0  | M      | 050                     | BACKLOG |
+| 56    | TKT-051 | Multiple-choice / picture recognition                                        | 08   | P0  | M      | 050                     | DONE    |
 | 57    | TKT-052 | Drag-and-drop matching (accessible)                                          | 08   | P0  | L      | 050                     | BACKLOG |
 | 58    | TKT-053 | Memory game                                                                  | 08   | P1  | M      | 050                     | BACKLOG |
 | 59    | TKT-055 | Object sorting                                                               | 08   | P1  | M      | 052                     | BACKLOG |

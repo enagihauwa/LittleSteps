@@ -1,4 +1,5 @@
 import type { RendererRegistry } from "./contract";
+import { ChoiceRenderer } from "./renderers/ChoiceRenderer";
 import { CountingRenderer } from "./renderers/CountingRenderer";
 import { Flashcards } from "./renderers/Flashcards";
 
@@ -11,4 +12,6 @@ import { Flashcards } from "./renderers/Flashcards";
 export const RENDERERS: RendererRegistry = {
   FLASHCARD: Flashcards,
   COUNTING: CountingRenderer,
+  MULTIPLE_CHOICE: ChoiceRenderer,
+  PICTURE_RECOGNITION: ChoiceRenderer,
 };

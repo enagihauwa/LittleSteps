@@ -20,7 +20,7 @@ Standard DoD: see [../README.md](../README.md). Every game: touch + mouse + keyb
 
 **TICKET ID:** TKT-051
 **TICKET TITLE:** Multiple-choice and picture-recognition activity
-**EPIC:** 08 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-050
+**EPIC:** 08 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-050
 
 **DESCRIPTION / OBJECTIVE:** "Which one is the …?" with 2–4 large options.
 **SCOPE:** `MULTIPLE_CHOICE` and `PICTURE_RECOGNITION` renderers (shared core), randomised option order stable per attempt, prompt audio replay, option layouts for portrait/landscape.
