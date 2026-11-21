@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -7,13 +8,15 @@ import { useEffect, useRef, useState } from "react";
 import { Celebration, PageTransition } from "@/components/delight";
 import { AudioButton } from "@/components/shared/AudioButton";
 import { QueryBoundary } from "@/components/shared/QueryBoundary";
-import { BigButton, ProgressDots } from "@/components/ui-child";
+import { BigButton, ProgressDots, StarMeter } from "@/components/ui-child";
 import { BIG_BUTTON_SIZES, BIG_BUTTON_VARIANTS } from "@/components/ui-child/BigButton";
 import { useCelebration } from "@/hooks/useCelebration";
+import { queryKeys } from "@/lib/query/query-keys";
 import { categoryHref, childHome } from "@/lib/routes";
 import { isApiError } from "@/services/api-error";
 
 import { useActiveChild } from "../../children/ActiveChildProvider";
+import { attemptApi, AttemptRecorder, type LessonProgress } from "./attemptRecorder";
 import type { ActivityData, ActivityRenderer, PlayedActivity, RendererRegistry } from "./contract";
 import { type LessonData, useActivity, useLesson } from "./lessonData";
 import { lessonProgress } from "./progressStore";
@@ -109,14 +112,64 @@ function Player({
   const played = useRef<PlayedActivity[]>([]);
   const hints = useRef(0);
   const { celebration, celebrate, clear } = useCelebration();
+  const queryClient = useQueryClient();
+  // One recorder for this play of the lesson: it keeps results that could not be saved yet.
+  const [recorder] = useState(
+    () =>
+      new AttemptRecorder(attemptApi(childId), () => {
+        // What the child sees on the home and lesson screens changes as soon as a result is saved.
+        void queryClient.invalidateQueries({ queryKey: queryKeys.children.categories(childId) });
+        void queryClient.invalidateQueries({ queryKey: queryKeys.children.progress(childId) });
+      }),
+  );
+  const [saveState, setSaveState] = useState<"saving" | "saved" | "failed">("saving");
+  const [saveProgress, setSaveProgress] = useState<LessonProgress | null>(null);
+  const [noticeHidden, setNoticeHidden] = useState(false);
 
   const current = lesson.activities[index];
+  const hasRenderer = !!current && !!renderers[current.type];
+  const currentId = current?.id;
+
+  // An attempt starts when its activity is shown (quietly: a failure is dealt with on saving).
+  useEffect(() => {
+    if (currentId && hasRenderer) recorder.begin(currentId);
+  }, [currentId, hasRenderer, recorder]);
+
+  // When the lesson ends, wait for the saves and show what the server confirmed.
+  useEffect(() => {
+    if (!done) return;
+    let cancelled = false;
+    void recorder.flush().then((outcome) => {
+      if (cancelled) return;
+      setSaveProgress(outcome.progress);
+      setSaveState(outcome.failed > 0 ? "failed" : "saved");
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [done, recorder]);
+
+  function tryToSaveAgain() {
+    setSaveState("saving");
+    setNoticeHidden(false);
+    void recorder.retry().then((outcome) => {
+      setSaveProgress(outcome.progress);
+      setSaveState(outcome.failed > 0 ? "failed" : "saved");
+    });
+  }
 
   function finishStep(entry: Omit<PlayedActivity, "hints">) {
     played.current = [
       ...played.current.filter((p) => p.activityId !== entry.activityId),
       { ...entry, hints: hints.current },
     ];
+    // Save what the child did; the server works out the stars. A skipped activity has no attempt.
+    if (!entry.skipped) {
+      void recorder.record(entry.activityId, {
+        hintsUsed: hints.current,
+        retries: entry.misses,
+      });
+    }
     hints.current = 0;
     if (index >= total - 1) {
       lessonProgress.clear(childId, lesson.id);
@@ -130,6 +183,8 @@ function Player({
   }
 
   function playAgain() {
+    setSaveState("saving");
+    setNoticeHidden(false);
     lessonProgress.clear(childId, lesson.id);
     played.current = [];
     hints.current = 0;
@@ -149,6 +204,38 @@ function Player({
             caption="Well done!"
             onDone={clear}
           />
+        ) : null}
+        {saveState === "saving" ? (
+          <p role="status" className="font-heading text-kid-body">
+            Saving your stars...
+          </p>
+        ) : null}
+        {saveState === "saved" && saveProgress && saveProgress.bestStars > 0 ? (
+          <div className="flex flex-col items-center gap-2" data-stars={saveProgress.bestStars}>
+            <StarMeter value={saveProgress.bestStars} size="lg" animate />
+            <p role="status" className="font-heading text-kid-title font-bold">
+              You earned {saveProgress.bestStars} {saveProgress.bestStars === 1 ? "star" : "stars"}!
+            </p>
+          </div>
+        ) : null}
+        {saveState === "failed" && !noticeHidden ? (
+          <div
+            role="status"
+            data-save-failed="true"
+            className="flex flex-col items-center gap-3 rounded-card bg-surface p-4 shadow-card"
+          >
+            <p className="font-heading text-kid-body font-bold">
+              We could not save your stars just now. Your game is safe.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <BigButton variant="accent" onClick={tryToSaveAgain}>
+                Try again
+              </BigButton>
+              <BigButton variant="quiet" onClick={() => setNoticeHidden(true)}>
+                Keep playing
+              </BigButton>
+            </div>
+          </div>
         ) : null}
         <div className="flex flex-wrap items-center justify-center gap-4">
           <BigButton variant="positive" onClick={playAgain}>

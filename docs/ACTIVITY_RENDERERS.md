@@ -50,8 +50,8 @@ Every type has a renderer, so this should never happen. If the server ever serve
 - Loads the lesson (titles and types), then **only the current activity** when its turn comes.
 - Remembers where the child got to **in memory only**, so leaving and coming back in the same visit continues from the same activity; a refresh or a new visit starts again. Finishing the lesson clears it.
 - Says so kindly when a load fails and offers "Try again" (a failed load is retried twice automatically first). A lesson that does not exist shows the child-friendly not-found page.
-- Ends with a completion screen: a level 2 celebration (words and sound), "Play again" and "Back to lessons". Stars on the completion screen arrive with TKT-059.
-- Calls the optional `onFinish(played)` once, with `{ activityId, type, skipped, misses, hints }` for each activity: this is where attempts will be reported to the server (TKT-058).
+- Ends with a completion screen: a level 2 celebration (words and sound), the **stars the server confirmed** (see below), "Play again" and "Back to lessons".
+- Calls the optional `onFinish(played)` once, with `{ activityId, type, skipped, misses, hints }` for each activity (the player itself saves attempts; see below).
 - Returns to the category the child came from ("Stop for now" and "Back to lessons"), using the `?category=` part of the lesson link; only a plain category slug is accepted there.
 
 ## Category card designs for flashcards (TKT-044, TKT-045)
@@ -106,3 +106,14 @@ dnd-kit's own keyboard sensor and ARIA attributes are not used: the tap-tap path
 `SORTING` (`renderers/SortingRenderer.tsx`): put each thing in the right box. The activity's `config.bins` lists 2 to 4 boxes (`{ key, label }`) and each option of the question is a thing whose `matchGroup` is its box's key (`binsOf`, `itemsOf`; anything else is skipped kindly with a Next button). Each box shows a picture (`binIcon`: the colour swatch or shape glyph from the media tables, or one of fruit, vegetable, land, air and water), its name in words, and a **Hear** button, so a box is never only a colour. The things wait in a shuffled pile (seeded). Play as in matching and puzzles: **drag** a thing to its box (shared `useChildSensors`), **tap a thing then tap its box** (or the box first), or use the **keyboard**. A thing in the wrong box goes back with the shared gentle feedback (after two tries the right box glows and `onHint` is called once); a thing in the right box stays and is written inside the box. When everything is sorted it says so and the child taps **All done**, which completes once with the misses. A new kind of box icon needs a line in `BIN_ICONS`.
 
 Every activity type now has a renderer (a test checks the registry against `ACTIVITY_TYPES`), so the "coming soon" screen is only for a type added in future.
+
+## Saving what the child did (TKT-059)
+
+The player records every finished activity on the server through `AttemptRecorder` (`features/play/lesson/attemptRecorder.ts`); a renderer needs to do nothing except call `onComplete({ misses })` and `onHint()` as the contract says.
+
+- **Start.** When an activity is shown, `POST /children/:childId/attempts` starts an attempt, quietly. An activity with no renderer is skipped and has no attempt.
+- **Save.** When the child finishes it, the recorder sends `{ hintsUsed, retries }` (the hints counted by `onHint`, and the `misses` from `onComplete`) to `POST .../attempts/:id/complete`. **Stars are never computed or sent by the app**: the server works them out and the player shows what it returns.
+- **Nothing gets in the child's way.** Saving happens in the background while the child moves to the next activity. A failed start is started again when saving; an attempt the server has expired (`409`) is started again and the same result saved to the new one; a failed save stays in memory.
+- **Completion screen.** It waits for the saves and then shows "You earned N stars!" with the star meter (the lesson's best stars as the server confirmed them). If something could not be saved it says, with no technical words, "We could not save your stars just now. Your game is safe." with **Try again** (saves what is left) and **Keep playing** (hides the message; the results stay in memory and are tried again at the end of the next play).
+- **Fresh screens.** After each saved result the home and category screens' data (`queryKeys.children.categories` and `.progress`) is refreshed, so tiles and lesson ticks update.
+- **Play again** starts new attempts (the server abandons any unfinished earlier ones).

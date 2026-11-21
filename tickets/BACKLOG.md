@@ -68,7 +68,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 61    | TKT-056 | Seed activity wiring and renderer integration pass                           | 08   | P1  | M      | 045–055                 | DONE    |
 | 62    | TKT-057 | Attempt API with server-side scoring                                         | 09   | P0  | L      | 036, 032                | DONE    |
 | 63    | TKT-058 | Lesson progress aggregation + progress API                                   | 09   | P0  | M      | 057                     | DONE    |
-| 64    | TKT-059 | Connect lesson player to attempts/progress                                   | 09   | P0  | M      | 058, 043, 051           | BACKLOG |
+| 64    | TKT-059 | Connect lesson player to attempts/progress                                   | 09   | P0  | M      | 058, 043, 051           | DONE    |
 | 65    | TKT-094 | Mastery storage and attempt integration                                      | 15   | P1  | M      | 057, 058, 093           | BACKLOG |
 | 66    | TKT-095 | Adaptive session plan API                                                    | 15   | P1  | M      | 032, 036, 094           | BACKLOG |
 | 67    | TKT-096 | Question variation: templates and item pools                                 | 15   | P1  | M      | 037, 051, 093           | BACKLOG |

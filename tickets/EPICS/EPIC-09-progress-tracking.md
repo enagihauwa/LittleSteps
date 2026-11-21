@@ -32,7 +32,7 @@ Standard DoD: see [../README.md](../README.md).
 
 **TICKET ID:** TKT-059
 **TICKET TITLE:** Connect lesson player to attempts and progress
-**EPIC:** 09 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-058, TKT-043, TKT-051
+**EPIC:** 09 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-058, TKT-043, TKT-051
 
 **DESCRIPTION / OBJECTIVE:** Real persistence from the UI.
 **NOTE (delight and adaptive learning, added 2026-11-16):** When the adaptive session plan exists (TKT-095), the lesson player is wrapped by the adaptive play session (TKT-097); keep this player usable on its own as the fallback.
