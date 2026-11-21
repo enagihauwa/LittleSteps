@@ -6,7 +6,7 @@ import { ROUTES } from "@/lib/routes";
 
 import { Logo } from "./Logo";
 
-/** Frame for the public pages: logo, log-in and sign-up links, and a footer with privacy. */
+/** Frame for the public pages: logo, log-in and sign-up links, and a footer with privacy and terms. */
 export function MarketingShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
@@ -32,6 +32,12 @@ export function MarketingShell({ children }: { children: ReactNode }) {
             className="inline-flex min-h-touch-parent items-center underline"
           >
             Privacy
+          </Link>
+          <Link
+            href={ROUTES.terms}
+            className="inline-flex min-h-touch-parent items-center underline"
+          >
+            Terms
           </Link>
           <span>LittleSteps. Made for parents and little learners.</span>
         </nav>

@@ -43,6 +43,7 @@ describe("MarketingShell", () => {
       ROUTES.register,
     );
     expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", ROUTES.privacy);
+    expect(screen.getByRole("link", { name: "Terms" })).toHaveAttribute("href", ROUTES.terms);
     expect(screen.getByRole("link", { name: /LittleSteps/ })).toHaveAttribute("href", "/");
     expect(screen.getByRole("main")).toHaveTextContent("Hello");
   });

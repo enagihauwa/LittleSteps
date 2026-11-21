@@ -6,7 +6,7 @@ Standard DoD: see [../README.md](../README.md). Planning documents here are engi
 
 **TICKET ID:** TKT-069
 **TICKET TITLE:** Privacy notice and terms pages
-**EPIC:** 12 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-017, TKT-027
+**EPIC:** 12 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-017, TKT-027
 
 **DESCRIPTION / OBJECTIVE:** Plain-language notices reachable before registration.
 **SCOPE:** `/privacy` and `/terms` pages (draft content describing data collected, purposes, parental consent, retention, rights, contact, no ads/tracking, hosting location); version constants matching TKT-027; footer links; "draft — pending legal review" marker in docs (not in UI) and tracked as a launch blocker.
