@@ -74,9 +74,9 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 
 ## Rewards (TKT-062)
 
-| Method | Path                       | Purpose                               |
-| ------ | -------------------------- | ------------------------------------- |
-| GET    | /children/:childId/rewards | Catalogue with earned flags and dates |
+| Method | Path                       | Purpose                                                                            |
+| ------ | -------------------------- | ---------------------------------------------------------------------------------- |
+| GET    | /children/:childId/rewards | **Implemented (TKT-062).** The reward shelf: the catalogue with `earnedAt` or null |
 
 ## Parent dashboard (TKT-064–065)
 
@@ -237,3 +237,11 @@ Gentle badges and milestones for what a child has done. Rewards are **awarded on
 - **Rules** (`apps/api/src/rewards/rules.ts`, pure functions of what the child has done; settings per rule are checked by `@littlesteps/shared`): `FIRST_LESSON`; `LESSONS_COMPLETED { count }`; `CATEGORY_COMPLETED { categorySlug }` (every published lesson of that category **suited to the child's age group** is complete); `ALL_CATEGORIES_TRIED` (something finished in every category that has lessons for the child); `PERFECT_ACTIVITY` (this attempt had no wrong tries and no hints). **No rule looks at the clock**: no streaks, no coming back, nothing that is lost. A new rule is a new evaluator entry, a settings schema and a `RewardRule` value. A reward whose settings do not fit its rule is skipped, so one bad row cannot break play.
 - **Exactly once.** After a finished attempt updates the lesson progress, every active reward the child does not have yet is checked and the new ones are inserted with `ON CONFLICT DO NOTHING` on the unique `(childId, rewardId)`, which also says which were really new. A PostgreSQL advisory lock for the child makes two lessons finished at the same moment be checked one after the other, so neither can stop one short of "five lessons" and nobody misses the reward.
 - **In the attempt response.** `POST /children/:childId/attempts/:attemptId/complete` returns `newRewards: [{ code, title, description, type, iconKey }]` (empty when nothing new). It comes from the awards stored against the attempt, so completing the same attempt again returns the same list. The reward shelf (`GET /children/:childId/rewards`) is TKT-062.
+
+### Reward shelf (implemented, TKT-062)
+
+- **`GET /children/:childId/rewards`** returns the child's shelf as a list in the catalogue's order: `{ code, title, description, type, iconKey, earnedAt }`, where `earnedAt` is the time **this child** earned it or `null` while it is still to be found. `Cache-Control: private, no-cache`. A child with no catalogue yet gets an empty list.
+- **Active rewards are listed. A reward an operator switched off later is still listed if this child already earned it** (nothing a child has earned is taken away); one that was switched off and never earned is hidden.
+- **Ownership.** Another parent's child, a missing child and a malformed id are the same `404 NOT_FOUND`, and nothing about the catalogue is leaked in the error.
+- **Locked rewards** carry the same words as earned ones; the app decides how to show them (a silhouette and a gentle hint, never "you failed").
+- **With the attempt response.** `POST .../attempts/:id/complete` lists `newRewards` for the attempt just finished; a reward is reported as new only by the attempt that earned it (a later attempt reports nothing for it), and completing the same attempt again returns the same list, so a response lost to a network failure is not lost to the child. The shelf shows the same rewards afterwards.

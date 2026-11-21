@@ -19,7 +19,7 @@ Standard DoD: see [../README.md](../README.md). Constraints: no streaks, no loss
 
 **TICKET ID:** TKT-062
 **TICKET TITLE:** Rewards API and attempt response integration
-**EPIC:** 10 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-061
+**EPIC:** 10 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-061
 
 **DESCRIPTION / OBJECTIVE:** Expose rewards to the client.
 **SCOPE:** `GET /children/:childId/rewards` (catalogue with `earnedAt` or null); attempt completion response includes `newRewards[]`; ownership enforced.

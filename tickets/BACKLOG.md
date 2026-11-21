@@ -74,7 +74,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 67    | TKT-096 | Question variation: templates and item pools                                 | 15   | P1  | M      | 037, 051, 093           | BACKLOG |
 | 68    | TKT-097 | Adaptive play session UI                                                     | 15   | P1  | L      | 042, 059, 092, 095      | BACKLOG |
 | 69    | TKT-061 | Reward catalogue and award engine                                            | 10   | P0  | L      | 058                     | DONE    |
-| 70    | TKT-062 | Rewards API                                                                  | 10   | P0  | S      | 061                     | BACKLOG |
+| 70    | TKT-062 | Rewards API                                                                  | 10   | P0  | S      | 061                     | DONE    |
 | 71    | TKT-063 | Celebration animations and rewards shelf                                     | 10   | P1  | L      | 062, 059, 015, 092      | BACKLOG |
 | 72    | TKT-060 | Break reminder                                                               | 09   | P2  | M      | 043, 025, 031           | DONE    |
 | 73    | TKT-064 | Dashboard summary API                                                        | 11   | P0  | M      | 058, 062                | BACKLOG |

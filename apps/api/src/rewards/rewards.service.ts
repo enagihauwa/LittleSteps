@@ -2,9 +2,10 @@ import type { AgeGroup } from "@littlesteps/shared";
 import { Injectable } from "@nestjs/common";
 
 import { allowedAgeGroups } from "../categories/categories.service";
+import { ChildrenService } from "../children/children.service";
 import type { Prisma, Reward } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
-import type { RewardDto } from "./rewards.dto";
+import type { RewardDto, ShelfRewardDto } from "./rewards.dto";
 import { isEarned, type RewardFacts } from "./rules";
 
 type Tx = Prisma.TransactionClient;
@@ -27,7 +28,10 @@ const toDto = (r: Reward): RewardDto => ({
  */
 @Injectable()
 export class RewardsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly children: ChildrenService,
+  ) {}
 
   /**
    * Work out which active rewards the child has now earned and award the new ones. Returns only
@@ -65,6 +69,25 @@ export class RewardsService {
     });
     const newIds = new Set(inserted.map((i) => i.rewardId));
     return earned.filter((r) => newIds.has(r.id)).map(toDto);
+  }
+
+  /**
+   * The child's reward shelf: every active reward in the catalogue's order, with the time the
+   * child earned it (or null). A reward that was switched off later still shows if the child
+   * earned it: nothing a child has earned is ever taken away.
+   */
+  async shelf(parentId: string, childId: string): Promise<ShelfRewardDto[]> {
+    await this.children.findOwned(parentId, childId);
+    const earned = await this.prisma.childReward.findMany({
+      where: { childId },
+      select: { rewardId: true, awardedAt: true },
+    });
+    const when = new Map(earned.map((e) => [e.rewardId, e.awardedAt]));
+    const rewards = await this.prisma.reward.findMany({
+      where: { OR: [{ isActive: true }, { id: { in: [...when.keys()] } }] },
+      orderBy: { sortOrder: "asc" },
+    });
+    return rewards.map((r) => ({ ...toDto(r), earnedAt: when.get(r.id) ?? null }));
   }
 
   /** The rewards a finished attempt earned (the same answer however often it is asked). */

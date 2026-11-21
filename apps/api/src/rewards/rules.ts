@@ -50,13 +50,16 @@ const EVALUATORS: Evaluators = {
 /**
  * Whether a reward's rule is met. Settings that do not fit the rule (a bad row) never earn
  * anything: the reward is simply skipped, so one mistake in the catalogue cannot break play.
+ * Any other error is a bug and is thrown, so it cannot hide as "not earned".
  */
 export function isEarned(rule: RewardRule, ruleParams: unknown, facts: RewardFacts): boolean {
   let params: unknown;
   try {
     params = parseRewardParams(rule, ruleParams);
-  } catch {
-    return false;
+  } catch (error) {
+    // Only a bad catalogue row is skipped. Any other failure (a bug) must be loud, not hidden.
+    if (error instanceof Error && error.name === "ZodError") return false;
+    throw error;
   }
   return (EVALUATORS[rule] as (p: unknown, f: RewardFacts) => boolean)(params, facts);
 }
