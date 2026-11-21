@@ -1,10 +1,13 @@
 "use client";
 
+import { useEffect } from "react";
+
 import { IdleMascot, RevealGroup, RevealItem } from "@/components/delight";
 import { AudioButton } from "@/components/shared/AudioButton";
 import { QueryBoundary } from "@/components/shared/QueryBoundary";
 import { SoundToggle } from "@/components/shared/SoundToggle";
 import { TileCard } from "@/components/ui-child";
+import { useBreakReminder } from "@/features/break/BreakReminder";
 import { categoryHref } from "@/lib/routes";
 
 import { useActiveChild } from "../children/ActiveChildProvider";
@@ -21,6 +24,12 @@ import { categoryIcon, categoryTone, progressStars, useCategories } from "./play
 export function ChildHome() {
   const child = useActiveChild();
   const categories = useCategories(child.id);
+  const { atBoundary } = useBreakReminder();
+
+  // Opening this screen is a natural stopping point for the parent's break reminder.
+  useEffect(() => {
+    atBoundary();
+  }, [atBoundary]);
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 p-4 md:p-6">

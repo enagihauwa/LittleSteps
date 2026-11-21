@@ -11,9 +11,19 @@ import { GateButton } from "./GateButton";
 
 /**
  * The door from child mode to the parent area: a grown-up question, then press-and-hold.
- * It is a barrier against accidental exits, not security (docs/SECURITY.md section 5).
+ * It is a barrier against accidental exits, not security (docs/SECURITY.md section 5). By default
+ * it opens the parent area; `onPassed` lets other grown-up-only moments (like letting play carry
+ * on after a break, TKT-060) use the same question and hold.
  */
-export function ParentGate() {
+export function ParentGate({
+  onPassed,
+  holdLabel = "Hold to continue",
+  passedMessage = "Correct. Now press and hold the button to continue.",
+}: {
+  onPassed?: () => void;
+  holdLabel?: string;
+  passedMessage?: string;
+} = {}) {
   const router = useRouter();
   const [challenge, setChallenge] = useState(() => createChallenge());
   const [solved, setSolved] = useState(false);
@@ -22,8 +32,11 @@ export function ParentGate() {
   if (solved) {
     return (
       <div className="flex flex-col gap-4">
-        <p>Correct. Now press and hold the button to continue.</p>
-        <GateButton label="Hold to continue" onDone={() => router.push(ROUTES.settings)} />
+        <p>{passedMessage}</p>
+        <GateButton
+          label={holdLabel}
+          onDone={() => (onPassed ? onPassed() : router.push(ROUTES.settings))}
+        />
       </div>
     );
   }

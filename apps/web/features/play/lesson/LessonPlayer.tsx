@@ -10,6 +10,7 @@ import { AudioButton } from "@/components/shared/AudioButton";
 import { QueryBoundary } from "@/components/shared/QueryBoundary";
 import { BigButton, ProgressDots, StarMeter } from "@/components/ui-child";
 import { BIG_BUTTON_SIZES, BIG_BUTTON_VARIANTS } from "@/components/ui-child/BigButton";
+import { useBreakReminder } from "@/features/break/BreakReminder";
 import { useCelebration } from "@/hooks/useCelebration";
 import { queryKeys } from "@/lib/query/query-keys";
 import { categoryHref, childHome } from "@/lib/routes";
@@ -113,6 +114,7 @@ function Player({
   const hints = useRef(0);
   const { celebration, celebrate, clear } = useCelebration();
   const queryClient = useQueryClient();
+  const { atBoundary } = useBreakReminder();
   // One recorder for this play of the lesson: it keeps results that could not be saved yet.
   const [recorder] = useState(
     () =>
@@ -171,6 +173,8 @@ function Player({
       });
     }
     hints.current = 0;
+    // A natural stopping point: if the parent's play time has passed, the rest screen shows now.
+    atBoundary();
     if (index >= total - 1) {
       lessonProgress.clear(childId, lesson.id);
       setDone(true);

@@ -22,6 +22,8 @@ const play = vi.fn(() => Promise.resolve({ kind: "speech", ended: Promise.resolv
 const setMuted = vi.fn();
 vi.mock("@/hooks/useAudio", () => ({ useAudio: () => ({ play, muted: false, setMuted }) }));
 vi.mock("@/components/shared/LottieAnimation", () => ({ LottieAnimation: () => <span /> }));
+const atBoundary = vi.hoisted(() => vi.fn(() => false));
+vi.mock("@/features/break/BreakReminder", () => ({ useBreakReminder: () => ({ atBoundary }) }));
 
 const get = vi.mocked(apiClient.get);
 
@@ -122,6 +124,20 @@ describe("playData helpers", () => {
     expect(categoryTone("mystery")).toBe("neutral");
     expect(categoryIcon("animals")).toBe("🐾");
     expect(categoryIcon("mystery")).toBe("⭐");
+  });
+});
+
+describe("the parent's break reminder (TKT-060)", () => {
+  it("opening the child's home or a category is a stopping point", async () => {
+    atBoundary.mockClear();
+    const home = renderScreen(<ChildHome />);
+    await screen.findByText("Alphabet");
+    expect(atBoundary).toHaveBeenCalled();
+    home.unmount();
+    atBoundary.mockClear();
+    renderScreen(<CategoryScreen slug="alphabet" />);
+    await screen.findByText("Letters A to C");
+    expect(atBoundary).toHaveBeenCalled();
   });
 });
 

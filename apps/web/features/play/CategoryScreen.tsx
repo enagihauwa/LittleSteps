@@ -1,10 +1,12 @@
 "use client";
 
 import { notFound } from "next/navigation";
+import { useEffect } from "react";
 
 import { CategoryBackground, RevealGroup, RevealItem } from "@/components/delight";
 import { QueryBoundary } from "@/components/shared/QueryBoundary";
 import { TileCard } from "@/components/ui-child";
+import { useBreakReminder } from "@/features/break/BreakReminder";
 import type { CategoryKey } from "@/lib/delight";
 import { lessonHref } from "@/lib/routes";
 import { isApiError } from "@/services/api-error";
@@ -23,6 +25,12 @@ export function CategoryScreen({ slug }: { slug: string }) {
   const child = useActiveChild();
   const lessons = useLessons(child.id, slug);
   const categories = useCategories(child.id);
+  const { atBoundary } = useBreakReminder();
+
+  // Opening this screen is a natural stopping point for the parent's break reminder.
+  useEffect(() => {
+    atBoundary();
+  }, [atBoundary]);
 
   if (lessons.isError && isApiError(lessons.error) && lessons.error.status === 404) notFound();
 

@@ -74,6 +74,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Attempts API: start an attempt at an activity and finish it; the server checks what the child did against the stored activity and works out the stars (1 to 3), refusing stars from the client; finishing twice gives the same result; other families' children and attempts are 404 (TKT-057).
 - Lesson progress: finishing activities keeps each child's progress per lesson (in progress, then completed when every activity is finished; best stars average and never go down), and a progress API lists it per category and lesson (TKT-058).
 - The lesson player now saves what a child did: it starts an attempt for each game, sends hints and wrong tries when it is finished, and shows the stars the server confirmed; a failed save never stops the child and can be retried; the home and lesson screens refresh (TKT-059).
+- Break reminder: when the parent has set play minutes, the next stopping point (an activity finished, or the home or a category opened) shows a calm "Time for a rest" screen with Pip; only the parent gate lets play carry on; nothing is stored (TKT-060).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

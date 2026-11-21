@@ -46,7 +46,7 @@ Standard DoD: see [../README.md](../README.md).
 
 **TICKET ID:** TKT-060
 **TICKET TITLE:** Break reminder (parent-set, calm nudge)
-**EPIC:** 09 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-043, TKT-025, TKT-031
+**EPIC:** 09 · **PRIORITY:** P2 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-043, TKT-025, TKT-031
 
 **DESCRIPTION / OBJECTIVE:** Discourage excessive screen time without pressure (FR-R5).
 **SCOPE:** Client-side play-time tracker (in memory, resets on leaving child mode) comparing against `breakReminderMinutes` from the parent profile; after the threshold, at the next activity boundary show a calm "Time for a rest" overlay with Pip; only the parent gate continues play (or exits); nothing is stored server-side.

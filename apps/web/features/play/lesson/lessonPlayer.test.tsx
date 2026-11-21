@@ -14,6 +14,8 @@ import { lessonProgress } from "./progressStore";
 import { FlashcardRenderer } from "./renderers/FlashcardRenderer";
 
 vi.mock("@/services/apiClient", () => ({ apiClient: { get: vi.fn(), post: vi.fn() } }));
+const atBoundary = vi.hoisted(() => vi.fn(() => false));
+vi.mock("@/features/break/BreakReminder", () => ({ useBreakReminder: () => ({ atBoundary }) }));
 const notFound = vi.fn();
 vi.mock("next/navigation", () => ({
   useParams: () => ({ childId: "c1" }),
@@ -120,6 +122,7 @@ beforeEach(() => {
   lessonProgress.clearAll();
   notFound.mockClear();
   play.mockClear();
+  atBoundary.mockClear();
   get.mockReset().mockImplementation(server);
   attemptCount = 0;
   finishedActivities = [];
@@ -396,6 +399,23 @@ describe("LessonPlayer", () => {
           before + 1,
         ),
       );
+    });
+  });
+
+  describe("the parent's break reminder (TKT-060)", () => {
+    it("is asked at each stopping point (an activity finished), and never during a game", async () => {
+      const user = userEvent.setup();
+      renderPlayer();
+      await screen.findByText("playing FLASHCARD");
+      await user.click(screen.getByRole("button", { name: "hint" }));
+      expect(atBoundary).not.toHaveBeenCalled(); // not on opening, not on a hint, not mid-game
+      await finish(user);
+      expect(atBoundary).toHaveBeenCalledTimes(1);
+      await screen.findByText("playing MULTIPLE_CHOICE");
+      expect(atBoundary).toHaveBeenCalledTimes(1);
+      await finish(user);
+      await finish(user);
+      expect(atBoundary).toHaveBeenCalledTimes(3);
     });
   });
 
