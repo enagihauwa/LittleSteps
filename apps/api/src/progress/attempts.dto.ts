@@ -11,6 +11,7 @@ import {
   ValidateNested,
 } from "class-validator";
 
+import { RewardDto } from "../rewards/rewards.dto";
 import { LessonProgressDto } from "./progress.dto";
 
 /** The most wrong tries or hints a request may claim: far above anything a child can do. */
@@ -125,4 +126,11 @@ export class AttemptResultDto {
     description: "The child's progress in the lesson, after this attempt.",
   })
   lessonProgress!: LessonProgressDto;
+
+  @ApiProperty({
+    type: [RewardDto],
+    description:
+      "Rewards this attempt earned, for a celebration. The same list however often the attempt is completed.",
+  })
+  newRewards!: RewardDto[];
 }

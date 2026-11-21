@@ -6,4 +6,5 @@ export * from "./feedback";
 export * from "./learning";
 export * from "./media";
 export * from "./passwords";
+export * from "./rewards";
 export * from "./schemas";

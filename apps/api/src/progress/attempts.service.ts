@@ -11,6 +11,7 @@ import {
 import { ChildrenService } from "../children/children.service";
 import type { ActivityAttempt } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
+import { RewardsService } from "../rewards/rewards.service";
 import type {
   AttemptResultDto,
   AttemptStartedDto,
@@ -35,6 +36,7 @@ const EXPIRED = {
 function toResult(
   attempt: ActivityAttempt,
   lessonProgress: AttemptResultDto["lessonProgress"],
+  newRewards: AttemptResultDto["newRewards"],
 ): AttemptResultDto {
   return {
     id: attempt.id,
@@ -48,6 +50,7 @@ function toResult(
     retries: attempt.retries,
     completedAt: attempt.completedAt as Date,
     lessonProgress,
+    newRewards,
   };
 }
 
@@ -64,6 +67,7 @@ export class AttemptsService {
     private readonly prisma: PrismaService,
     private readonly children: ChildrenService,
     private readonly progress: ProgressService,
+    private readonly rewards: RewardsService,
   ) {}
 
   /**
@@ -134,7 +138,7 @@ export class AttemptsService {
     attemptId: string,
     dto: CompleteAttemptDto,
   ): Promise<AttemptResultDto> {
-    await this.children.findOwned(parentId, childId);
+    const child = await this.children.findOwned(parentId, childId);
     // The attempt must be this child's: another child's attempt is a 404 like a missing one.
     const attempt = UUID.test(attemptId)
       ? await this.prisma.activityAttempt.findFirst({ where: { id: attemptId, childId } })
@@ -142,7 +146,11 @@ export class AttemptsService {
     if (!attempt) throw new NotFoundException({ message: "Attempt not found", code: "NOT_FOUND" });
 
     if (attempt.status === "COMPLETED") {
-      return toResult(attempt, await this.progress.lessonProgress(childId, attempt.lessonId));
+      return toResult(
+        attempt,
+        await this.progress.lessonProgress(childId, attempt.lessonId),
+        await this.rewards.awardedBy(attempt.id),
+      );
     }
     if (attempt.status === "ABANDONED" || expiresAt(attempt.startedAt) < new Date()) {
       if (attempt.status === "IN_PROGRESS") {
@@ -220,15 +228,26 @@ export class AttemptsService {
           completedAt: new Date(),
         },
       });
-      // Lesson progress joins this transaction; rewards (TKT-061) will too.
+      // Lesson progress and rewards are updated in this same transaction, so a reward is never
+      // earned without the progress behind it (and is rolled back with it).
       if (changed.count === 1) {
         await this.progress.recordCompletion(tx, childId, attempt.lessonId, new Date());
+        await this.rewards.evaluate(tx, child, {
+          id: attempt.id,
+          stars,
+          hintsUsed: dto.hintsUsed,
+          retries: dto.retries,
+        });
       }
       return tx.activityAttempt.findUniqueOrThrow({ where: { id: attempt.id } });
     });
 
     // Lost a race with a request that abandoned it: the child can simply start again.
     if (done.status !== "COMPLETED") throw new ConflictException(EXPIRED);
-    return toResult(done, await this.progress.lessonProgress(childId, done.lessonId));
+    return toResult(
+      done,
+      await this.progress.lessonProgress(childId, done.lessonId),
+      await this.rewards.awardedBy(done.id),
+    );
   }
 }

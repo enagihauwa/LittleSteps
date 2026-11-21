@@ -2,7 +2,7 @@
 
 Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-19.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–060 and TKT-089–093 DONE (Epics 01–09 complete); next: TKT-061.**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–061 and TKT-089–093 DONE (Epics 01–09 complete); next: TKT-062.**
 
 | Milestone     | Epic                                   | Tickets      | Done   | Status      |
 | ------------- | -------------------------------------- | ------------ | ------ | ----------- |
@@ -15,13 +15,13 @@ Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`
 | M4/M5         | 07 Interactive Learning                | 044–049 (6)  | 6      | Done        |
 | M5            | 08 Games and Quizzes                   | 050–056 (7)  | 7      | Done        |
 | M6            | 09 Progress Tracking                   | 057–060 (4)  | 4      | Done        |
-| M6            | 10 Rewards                             | 061–063 (3)  | 0      | Backlog     |
+| M6            | 10 Rewards                             | 061–063 (3)  | 1      | In progress |
 | M7            | 11 Parent Dashboard                    | 064–068 (5)  | 0      | Backlog     |
 | M8            | 12 Privacy & Child Safety              | 069–072 (4)  | 0      | Backlog     |
 | M8            | 13 Testing & Quality                   | 073–081 (9)  | 0      | Backlog     |
 | M9            | 14 Deployment                          | 082–088 (7)  | 0      | Backlog     |
 | M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11) | 5      | In progress |
-|               | **Total**                              | **100**      | **65** |             |
+|               | **Total**                              | **100**      | **66** |             |
 
 ## Planning deliverables
 

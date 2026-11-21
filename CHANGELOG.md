@@ -75,6 +75,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Lesson progress: finishing activities keeps each child's progress per lesson (in progress, then completed when every activity is finished; best stars average and never go down), and a progress API lists it per category and lesson (TKT-058).
 - The lesson player now saves what a child did: it starts an attempt for each game, sends hints and wrong tries when it is finished, and shows the stars the server confirmed; a failed save never stops the child and can be retried; the home and lesson screens refresh (TKT-059).
 - Break reminder: when the parent has set play minutes, the next stopping point (an activity finished, or the home or a category opened) shows a calm "Time for a rest" screen with Pip; only the parent gate lets play carry on; nothing is stored (TKT-060).
+- Rewards: 11 gentle badges and milestones (first lesson, 5, 10 and 25 lessons, a star for each category, explorer, super game) are awarded by the server when a finished attempt earns them, exactly once; the attempt response lists what was just earned. No streaks, no time rules, nothing lost (TKT-061).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

@@ -6,7 +6,7 @@ Standard DoD: see [../README.md](../README.md). Constraints: no streaks, no loss
 
 **TICKET ID:** TKT-061
 **TICKET TITLE:** Reward catalogue seed and award engine
-**EPIC:** 10 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-058
+**EPIC:** 10 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-058
 
 **DESCRIPTION / OBJECTIVE:** Server-side badge rules, evaluated when progress changes.
 **SCOPE:** `rewards` module; seed ~10 rewards (first lesson, 5/10/25 lessons, each category complete ×5, all-categories explorer, perfect activity); rule evaluator per `RewardRule` with `ruleParams`; `evaluate(childId, tx)` called inside the attempt-completion transaction; idempotent insert via `(childId, rewardId)` unique constraint (handle P2002); returns newly awarded rewards.
