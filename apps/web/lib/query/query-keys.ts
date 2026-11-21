@@ -25,6 +25,9 @@ export const queryKeys = {
     rewards: (childId: string) => ["children", childId, "rewards"] as const,
     dashboard: {
       summary: (childId: string) => ["children", childId, "dashboard", "summary"] as const,
+      history: (childId: string, page: number, pageSize: number) =>
+        ["children", childId, "dashboard", "history", page, pageSize] as const,
+      practice: (childId: string) => ["children", childId, "dashboard", "practice"] as const,
     },
   },
   lessons: {

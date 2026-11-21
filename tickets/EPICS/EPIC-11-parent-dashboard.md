@@ -60,7 +60,7 @@ Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, n
 
 **TICKET ID:** TKT-068
 **TICKET TITLE:** Activity history and practice panel UI
-**EPIC:** 11 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-065, TKT-066
+**EPIC:** 11 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-065, TKT-066
 
 **DESCRIPTION / OBJECTIVE:** History list and "could use more practice" panel.
 **SCOPE:** `/dashboard/[childId]/history` paginated table (cards on mobile); practice panel on overview with reasons and non-diagnostic disclaimer; empty states.

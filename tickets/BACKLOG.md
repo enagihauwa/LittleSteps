@@ -81,7 +81,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 74    | TKT-065 | History and practice suggestions API                                         | 11   | P1  | M      | 064                     | DONE    |
 | 75    | TKT-066 | Parent dashboard overview page                                               | 11   | P0  | M      | 064, 016, 033           | DONE    |
 | 76    | TKT-067 | Progress report page                                                         | 11   | P1  | M      | 066                     | DONE    |
-| 77    | TKT-068 | History and practice panel UI                                                | 11   | P1  | M      | 065, 066                | BACKLOG |
+| 77    | TKT-068 | History and practice panel UI                                                | 11   | P1  | M      | 065, 066                | DONE    |
 | 78    | TKT-098 | Parent controls and explanation for adaptive learning                        | 15   | P1  | M      | 066, 094                | BACKLOG |
 | 79    | TKT-069 | Privacy notice and terms pages                                               | 12   | P1  | M      | 017, 027                | BACKLOG |
 | 80    | TKT-071 | CSP, security headers, external-link guard                                   | 12   | P0  | M      | 017, 013                | BACKLOG |

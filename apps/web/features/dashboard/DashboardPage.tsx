@@ -10,6 +10,7 @@ import { Avatar } from "../children/Avatar";
 import { type Child, useChildren } from "../children/useChildren";
 import { type DashboardSummary, useDashboardSummary } from "./dashboardData";
 import { dateOf } from "./format";
+import { PracticePanel } from "./PracticePanel";
 import { useSelectedChild } from "./useSelectedChild";
 
 /** One number with its label: a plain definition list item, readable by screen readers. */
@@ -109,6 +110,8 @@ function Summary({ child, summary }: { child: Child; summary: DashboardSummary }
           ))}
         </ul>
       </Card>
+
+      <PracticePanel childId={child.id} />
 
       <div className="flex flex-wrap gap-3">
         <ButtonLink href={reportHref(child.id)} variant="secondary">

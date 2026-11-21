@@ -82,6 +82,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Parent dashboard history (a child's finished activities, newest first, paginated) and gentle practice ideas from transparent rules (play a lesson again, finish a lesson, try a category), in neutral words with a fixed "not an assessment" note; nothing is suggested until the child has finished 3 activities (TKT-065).
 - Parent dashboard page: choose a child (remembered in this browser), see their stars, lessons, categories explored and badges, a progress bar for each category with the numbers written out, when they last played, and a friendly page for a child who has not played yet (TKT-066).
 - Progress report page for each child: stars and lessons at a glance, categories explored, every lesson by category with its status, stars and completion date, and badges earned with dates; a Print button gives a clean printed copy without the menus (TKT-067).
+- Activity history page (finished activities newest first, 10 to a page, a table on large screens and cards on phones) and an "Ideas for more practice" panel on the dashboard with a plain reason for each idea and a note that it is not an assessment (TKT-068).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.
