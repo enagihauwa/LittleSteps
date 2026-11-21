@@ -19,7 +19,7 @@ Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, n
 
 **TICKET ID:** TKT-065
 **TICKET TITLE:** Activity history and practice suggestions API
-**EPIC:** 11 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-064
+**EPIC:** 11 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-064
 
 **DESCRIPTION / OBJECTIVE:** History and transparent practice suggestions.
 **NOTE (delight and adaptive learning, added 2026-11-16):** Practice suggestions can use the adaptive learning skill data (TKT-094) once it exists, in friendly words (new, practising, going well); never raw numbers or comparisons.
@@ -33,7 +33,7 @@ Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, n
 
 **TICKET ID:** TKT-066
 **TICKET TITLE:** Parent dashboard overview page
-**EPIC:** 11 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-064, TKT-016, TKT-033
+**EPIC:** 11 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-064, TKT-016, TKT-033
 
 **DESCRIPTION / OBJECTIVE:** The parent's landing page.
 **NOTE (from TKT-017):** TKT-017 added a placeholder `/dashboard` page (app/(parent)/dashboard/page.tsx); replace it.

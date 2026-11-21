@@ -78,8 +78,8 @@ Effort: S/M/L · Priority: P0–P3.
 | 71    | TKT-063 | Celebration animations and rewards shelf                                     | 10   | P1  | L      | 062, 059, 015, 092      | DONE    |
 | 72    | TKT-060 | Break reminder                                                               | 09   | P2  | M      | 043, 025, 031           | DONE    |
 | 73    | TKT-064 | Dashboard summary API                                                        | 11   | P0  | M      | 058, 062                | DONE    |
-| 74    | TKT-065 | History and practice suggestions API                                         | 11   | P1  | M      | 064                     | BACKLOG |
-| 75    | TKT-066 | Parent dashboard overview page                                               | 11   | P0  | M      | 064, 016, 033           | BACKLOG |
+| 74    | TKT-065 | History and practice suggestions API                                         | 11   | P1  | M      | 064                     | DONE    |
+| 75    | TKT-066 | Parent dashboard overview page                                               | 11   | P0  | M      | 064, 016, 033           | DONE    |
 | 76    | TKT-067 | Progress report page                                                         | 11   | P1  | M      | 066                     | BACKLOG |
 | 77    | TKT-068 | History and practice panel UI                                                | 11   | P1  | M      | 065, 066                | BACKLOG |
 | 78    | TKT-098 | Parent controls and explanation for adaptive learning                        | 15   | P1  | M      | 066, 094                | BACKLOG |

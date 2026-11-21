@@ -20,6 +20,7 @@ export function QueryBoundary<T>({
   variant = "parent",
   isEmpty,
   empty,
+  loading,
   children,
 }: {
   query: Pick<
@@ -29,6 +30,8 @@ export function QueryBoundary<T>({
   variant?: "parent" | "child";
   isEmpty?: (data: T) => boolean;
   empty?: ReactNode;
+  /** Shown while loading instead of the standard placeholder (a skeleton shaped like the content). */
+  loading?: ReactNode;
   children: (data: T) => ReactNode;
 }) {
   if (query.isError) {
@@ -41,7 +44,7 @@ export function QueryBoundary<T>({
       />
     );
   }
-  if (query.isPending) return <LoadingState variant={variant} />;
+  if (query.isPending) return <>{loading ?? <LoadingState variant={variant} />}</>;
   const data = query.data as T;
   if (isEmpty?.(data)) return <>{empty ?? null}</>;
   return <>{children(data)}</>;

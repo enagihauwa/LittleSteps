@@ -25,6 +25,16 @@ export function childHome(childId: string | undefined): string {
   return childId ? `${ROUTES.play}/${encodeURIComponent(childId)}` : ROUTES.play;
 }
 
+/** A child's progress report in the parent dashboard (TKT-067). */
+export function reportHref(childId: string): string {
+  return `${ROUTES.dashboard}/${encodeURIComponent(childId)}/report`;
+}
+
+/** A child's activity history in the parent dashboard (TKT-068). */
+export function historyHref(childId: string): string {
+  return `${ROUTES.dashboard}/${encodeURIComponent(childId)}/history`;
+}
+
 /** The child's badges, inside child mode. */
 export function rewardsHref(childId: string): string {
   return `${childHome(childId)}/rewards`;

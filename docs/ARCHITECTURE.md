@@ -296,3 +296,13 @@ A gentle, parent-set nudge to rest (FR-R5). **Nothing is stored or sent**: it li
 - **The rest screen.** A full-screen dialog (`role="dialog"`, `aria-modal`) with "Time for a rest", Pip asleep and kind words: no numbers, scores, warnings or red. What is behind is `inert`, so touch, keyboard and screen readers cannot reach it, and Escape or tapping does nothing.
 - **Only a grown-up continues.** "I am a grown-up" opens the same parent gate as the Grown-ups door (`ParentGate`: a multiplication question, then press and hold; it now takes `onPassed`, `holdLabel` and `passedMessage`). Passing it resets the clock, so the next reminder is a full period later. Going to the parent area is still possible through the Grown-ups door once the screen is dismissed, but the screen itself cannot be skipped by a child.
 - **Not a security boundary** (docs/SECURITY.md section 5): a determined adult-sized user can reload the page, which restarts the clock.
+
+## Parent dashboard (implemented from TKT-066)
+
+The parent's landing page (`/dashboard`, `features/dashboard/`), in the parent theme.
+
+- **Which child.** `useChildren` lists the parent's children; `useSelectedChild` picks one. The choice is remembered **in this browser only** (`localStorage`, key `littlesteps.dashboard.child`, just the id; every read and write is in `try/catch`, so a browser that blocks storage still works), a remembered child that no longer exists is ignored, and the first child is the default. A single child has no selector.
+- **What it shows.** `GET /children/:id/dashboard/summary` (TKT-064) as four labelled stat cards (stars, lessons, categories, badges, each `dt`/`dd` with the number written out), a "last played on" line, and a card with a row per category: its title, "2 of 9 lessons", an **Explored** or **Not tried yet** label (words, not colour alone) and a bar (`role="progressbar"` with a name, `aria-valuenow`, `aria-valuemax` and `aria-valuetext`). **There are no charts**, so nothing needs a table alternative: every figure is text first and the bars are a second way to see it.
+- **States.** A skeleton shaped like the page while loading (`QueryBoundary` has an optional `loading` slot now), a friendly error with Try again (the shown child stays), "No children yet" with a link to add one, and "{name} has not played yet" with a link to the Children page for a child with no activity (zeros are still shown, never an error).
+- **Links** to the child's progress report (`/dashboard/:id/report`, TKT-067) and activity history (`/dashboard/:id/history`, TKT-068), built by `reportHref` and `historyHref` in `lib/routes.ts`.
+- **Heading order** is h1 "Dashboard" then h2 sections (a real accessibility finding in the first test run was fixed).

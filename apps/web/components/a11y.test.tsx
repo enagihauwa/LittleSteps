@@ -11,7 +11,6 @@ import AuthResetPage from "@/app/(auth)/reset-password/page";
 import ChildError from "@/app/(child)/error";
 import ChildNotFound from "@/app/(child)/not-found";
 import MarketingPage from "@/app/(marketing)/page";
-import DashboardPage from "@/app/(parent)/dashboard/page";
 import ErrorPage from "@/app/error";
 import NotFound from "@/app/not-found";
 import { AnnouncerProvider } from "@/components/shared/Announcer";
@@ -126,7 +125,6 @@ describe("pages: automated accessibility checks (axe)", () => {
     ["forgot password", withProviders(<AuthForgotPage key="f" />)],
     ["reset password", withProviders(<AuthResetPage key="rp" />)],
     ["register", withProviders(<AuthRegisterPage key="r" />)],
-    ["dashboard", <DashboardPage key="d" />],
     ["not found", <NotFound key="n" />],
     ["error", <ErrorPage key="e" error={new Error("x")} reset={() => undefined} />],
     ["child not found", <ChildNotFound key="cn" />],

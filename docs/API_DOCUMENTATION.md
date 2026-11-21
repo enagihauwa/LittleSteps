@@ -83,8 +83,8 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 | Method | Path                                  | Purpose                                                                           |
 | ------ | ------------------------------------- | --------------------------------------------------------------------------------- |
 | GET    | /children/:childId/dashboard/summary  | **Implemented (TKT-064).** Stars, lessons completed, categories explored, rewards |
-| GET    | /children/:childId/dashboard/history  | Paginated attempts                                                                |
-| GET    | /children/:childId/dashboard/practice | Rule-based practice suggestions                                                   |
+| GET    | /children/:childId/dashboard/history  | **Implemented (TKT-065).** Paginated finished activities, newest first            |
+| GET    | /children/:childId/dashboard/practice | **Implemented (TKT-065).** Rule-based practice ideas with a disclaimer            |
 
 ### POST /auth/register (implemented, TKT-022)
 
@@ -288,3 +288,17 @@ Gentle badges and milestones for what a child has done. Rewards are **awarded on
 - **A child who has not played** gets zeros, `lastPlayedAt: null` and an empty `completedLessons`, never an error; with no content at all, empty lists too. Every published category is always listed, in order.
 - **Efficiency.** Five queries whatever the amount of content (categories with their lessons and this child's progress in one query; distinct finished lessons; the newest finished attempt; two reward counts), all using the `childId` indexes; the lists are put together in memory (no query per lesson or category).
 - **Ownership.** Another parent's child, a missing child and a malformed id are the same `404 NOT_FOUND`.
+
+### Dashboard history and practice ideas (implemented, TKT-065)
+
+Both need a parent's login, are `private, no-cache`, and give the same `404` for another parent's child, a missing child and a malformed id.
+
+- **`GET /children/:childId/dashboard/history?page=1&pageSize=20`** returns `{ items, page, pageSize, total }`. `pageSize` is 1 to 100 (default 20); `page` starts at 1. A bad or unknown query parameter is `400 VALIDATION_FAILED`. Items are the child's **finished** activities (started or abandoned attempts are not history), **newest first** by completion time with the attempt id as the tie-break, so pages never repeat or skip an item even when two activities finish at the same moment. Each item has `attemptId`, `completedAt`, `stars`, `hintsUsed`, `retries`, `activity { id, title, type }`, `lessonTitle`, `categorySlug` and `categoryTitle`. A page past the end is an empty `items` with the real `total`.
+- **`GET /children/:childId/dashboard/practice`** returns `{ disclaimer, suggestions }`. The rules are a pure function (`apps/api/src/dashboard/practice-rules.ts`) of simple counts, with named thresholds, so every idea can be checked:
+  - **Too little data:** fewer than `MIN_ATTEMPTS_OVERALL` (3) finished activities in all gives **no suggestions** (the disclaimer is still returned).
+  - **`PLAY_AGAIN`:** a lesson with at least `MIN_LESSON_ATTEMPTS` (3) finished attempts where each attempt needed on average at least `HIGH_HELP_PER_ATTEMPT` (2) second tries and hints together. `basedOn: { attempts, helpPerAttempt }`. Highest average first.
+  - **`FINISH_LESSON`:** a lesson that is in progress (started, not completed), at most `MAX_FINISH_IDEAS` (2), the furthest along first. `basedOn: { activitiesFinished, activitiesTotal }`.
+  - **`TRY_CATEGORY`:** a category with lessons suited to the child and no finished attempts, at most `MAX_TRY_IDEAS` (2). `basedOn: { attempts: 0, lessons }`.
+  - The order is play again, finish, try; a lesson is never suggested twice; at most `MAX_SUGGESTIONS` (5) in all. Only lessons suited to the child's age group and published count.
+  - **Wording.** Each idea has a plain `reason` for a parent ("Letters A to C has had a few hints and second tries. Playing it again together could be fun."): no scores, no comparison with other children, **no claim about development or ability**. A test scans every possible reason and the fixed `disclaimer` for banned words (delay, behind, weak, slow, struggle, problem, below, average, deficit, concern, ...) and for digits. The `disclaimer` says the ideas come from simple counts, are not an assessment and say nothing about how the child is developing.
+  - Later, the adaptive learning skill data (TKT-094) may add friendlier skill words ("new", "practising", "going well"); that needs the owner's approval first.

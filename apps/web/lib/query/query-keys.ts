@@ -23,6 +23,9 @@ export const queryKeys = {
       ["children", childId, "categories", categorySlug, "lessons"] as const,
     progress: (childId: string) => ["children", childId, "progress"] as const,
     rewards: (childId: string) => ["children", childId, "rewards"] as const,
+    dashboard: {
+      summary: (childId: string) => ["children", childId, "dashboard", "summary"] as const,
+    },
   },
   lessons: {
     detail: (lessonId: string) => ["lessons", lessonId] as const,
