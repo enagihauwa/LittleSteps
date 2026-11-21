@@ -32,7 +32,7 @@ Standard DoD: see [../README.md](../README.md). Constraints: no streaks, no loss
 
 **TICKET ID:** TKT-063
 **TICKET TITLE:** Celebration animations and rewards shelf UI
-**EPIC:** 10 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-062, TKT-059, TKT-015, TKT-092
+**EPIC:** 10 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-062, TKT-059, TKT-015, TKT-092
 
 **DESCRIPTION / OBJECTIVE:** Make rewards joyful and calm.
 **NOTE (delight and adaptive learning, added 2026-11-16):** Celebrations and the rewards shelf reuse the delight kit (TKT-092): celebration level 3, Lottie sparkles and an optional 3D collectible badge (TKT-091). Rewards shelf depends on TKT-092.

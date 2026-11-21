@@ -74,6 +74,8 @@ const ALL: RendererRegistry = { FLASHCARD: Stub, MULTIPLE_CHOICE: Stub, MATCHING
 
 /** A stand-in for the attempts API: starts give ids, completes give stars and lesson progress. */
 let attemptCount = 0;
+/** Badges the fake server reports as just earned, one list for each finished activity in turn. */
+let earned: Record<string, unknown>[][] = [];
 let finishedActivities: string[] = [];
 let postFailures: ApiError[] = [];
 const attemptServer = (path: string, body: unknown) => {
@@ -92,6 +94,7 @@ const attemptServer = (path: string, body: unknown) => {
     return Promise.resolve({
       id: path.split("/")[4],
       stars: 3,
+      newRewards: earned.shift() ?? [],
       lessonProgress: {
         lessonId: "l1",
         status: done >= 3 ? "COMPLETED" : "IN_PROGRESS",
@@ -125,6 +128,7 @@ beforeEach(() => {
   atBoundary.mockClear();
   get.mockReset().mockImplementation(server);
   attemptCount = 0;
+  earned = [];
   finishedActivities = [];
   postFailures = [];
   post.mockReset().mockImplementation(attemptServer as never);
@@ -416,6 +420,79 @@ describe("LessonPlayer", () => {
       await finish(user);
       await finish(user);
       expect(atBoundary).toHaveBeenCalledTimes(3);
+    });
+  });
+
+  describe("badges earned (TKT-063)", () => {
+    const BADGE = {
+      code: "first-lesson",
+      title: "First lesson!",
+      description: "You finished your very first lesson.",
+      type: "MILESTONE",
+      iconKey: "seedling",
+    };
+
+    it("shows nothing extra when no badge was earned", async () => {
+      const user = userEvent.setup();
+      renderPlayer();
+      for (let i = 0; i < 3; i++) await finish(user);
+      await screen.findByText("You earned 3 stars!");
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it("reveals a newly earned badge once the lesson ends, with its name, words and art", async () => {
+      const user = userEvent.setup();
+      earned = [[], [BADGE], []];
+      renderPlayer();
+      for (let i = 0; i < 3; i++) await finish(user);
+      const dialog = await screen.findByRole("dialog", { name: "You earned a badge!" });
+      expect(dialog).toHaveTextContent("First lesson!");
+      expect(dialog).toHaveTextContent("You finished your very first lesson.");
+      expect(dialog.querySelector('[data-badge="seedling"]')).not.toBeNull();
+      // The completion screen is behind it, and the stars are there when it is dismissed.
+      await user.click(screen.getByRole("button", { name: "Hooray!" }));
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(screen.getByText("You earned 3 stars!")).toBeInTheDocument();
+    });
+
+    it("shows each badge once: Play again and finishing again does not show it again", async () => {
+      const user = userEvent.setup();
+      earned = [[], [BADGE], []];
+      renderPlayer();
+      for (let i = 0; i < 3; i++) await finish(user);
+      await user.click(await screen.findByRole("button", { name: "Hooray!" }));
+      await user.click(screen.getByRole("button", { name: "Play again" }));
+      for (let i = 0; i < 3; i++) await finish(user);
+      await screen.findByText("You earned 3 stars!");
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it("a badge from a save that had to be retried is still revealed, once", async () => {
+      const user = userEvent.setup();
+      earned = [[BADGE], [], []];
+      renderPlayer();
+      let failing = true;
+      const normal = post.getMockImplementation()!;
+      post.mockImplementation(((path: string, body: unknown) =>
+        failing && path.endsWith("/complete")
+          ? Promise.reject(new ApiError({ kind: "network", status: 0, message: "x" }))
+          : normal(path, body)) as never);
+      for (let i = 0; i < 3; i++) await finish(user);
+      await screen.findByText(/We could not save your stars just now/);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      failing = false;
+      await user.click(screen.getByRole("button", { name: "Try again" }));
+      const dialog = await screen.findByRole("dialog", { name: "You earned a badge!" });
+      expect(dialog).toHaveTextContent("First lesson!");
+    });
+
+    it("has no accessibility violations with the reveal open", async () => {
+      const user = userEvent.setup();
+      earned = [[BADGE], [], []];
+      const { container } = renderPlayer();
+      for (let i = 0; i < 3; i++) await finish(user);
+      await screen.findByRole("dialog", { name: "You earned a badge!" });
+      await expectNoA11yViolations(container);
     });
   });
 

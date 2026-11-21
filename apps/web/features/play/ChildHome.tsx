@@ -8,6 +8,7 @@ import { QueryBoundary } from "@/components/shared/QueryBoundary";
 import { SoundToggle } from "@/components/shared/SoundToggle";
 import { TileCard } from "@/components/ui-child";
 import { useBreakReminder } from "@/features/break/BreakReminder";
+import { BadgePreview } from "@/features/rewards/BadgePreview";
 import { categoryHref } from "@/lib/routes";
 
 import { useActiveChild } from "../children/ActiveChildProvider";
@@ -19,7 +20,7 @@ import { categoryIcon, categoryTone, progressStars, useCategories } from "./play
  * category they can play, each showing how far they have got in stars. Minimal words, large
  * targets, and the tiles appear one after another (calm mode fades them in, off shows them at
  * once). Everything is a real link, so touch, mouse and keyboard all work, and nothing leaves
- * the app. A rewards shelf will join when the rewards API exists (TKT-062).
+ * the app. A small row of badges leads to the shelf of all of them (TKT-063).
  */
 export function ChildHome() {
   const child = useActiveChild();
@@ -74,6 +75,8 @@ export function ChildHome() {
           </RevealGroup>
         )}
       </QueryBoundary>
+
+      <BadgePreview />
     </div>
   );
 }

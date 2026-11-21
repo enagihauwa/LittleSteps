@@ -60,3 +60,7 @@ All four sample animations are **original to this project**: plain vector shapes
 ## Drag and drop (TKT-052)
 
 The library is `@dnd-kit/core` 6.3.1, MIT (Claudéric Demers and contributors), chosen in ADR-008 for accessibility. It is pinned exactly and used only by the matching game. No images or other assets come with it.
+
+## Badge pictures (TKT-063)
+
+The eleven reward badges (seedling, rainbow, rocket, trophy, abc, numbers, palette, paw, toybox, compass, sparkle) are **original SVG drawn in code** (`apps/web/features/rewards/BadgeArt.tsx`) from circles, paths and text, coloured only with the design tokens. There is no image file, font or outside artwork to license. The "Aa" and "123" badges use the page's own heading font. Any future badge must be drawn the same way or listed here with source and licence first.

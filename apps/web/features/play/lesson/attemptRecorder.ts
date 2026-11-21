@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { type Reward, rewardSchema } from "@/features/rewards/rewardsData";
 import { isApiError } from "@/services/api-error";
 import { apiClient } from "@/services/apiClient";
 
@@ -12,6 +13,7 @@ const resultSchema = z.object({
     status: z.enum(["NOT_STARTED", "IN_PROGRESS", "COMPLETED"]),
     bestStars: z.number(),
   }),
+  newRewards: z.array(rewardSchema).default([]),
 });
 
 export type AttemptResult = z.infer<typeof resultSchema>;
@@ -45,6 +47,8 @@ export interface FlushResult {
   failed: number;
   /** The child's progress in the lesson as the server last confirmed it. */
   progress: LessonProgress | null;
+  /** Badges earned since the last time this was asked, each reported once. */
+  newRewards: Reward[];
 }
 
 /**
@@ -58,6 +62,7 @@ export class AttemptRecorder {
   private readonly pending = new Map<string, AttemptReport>();
   private readonly saving = new Map<string, Promise<void>>();
   private readonly saved: AttemptResult[] = [];
+  private readonly reported = new Set<string>();
 
   constructor(
     private readonly api: AttemptApi,
@@ -92,7 +97,24 @@ export class AttemptRecorder {
   }
 
   private state(): FlushResult {
-    return { failed: this.pending.size, progress: this.bestProgress() };
+    return {
+      failed: this.pending.size,
+      progress: this.bestProgress(),
+      newRewards: this.takeNewRewards(),
+    };
+  }
+
+  /** Rewards the server reported that have not been handed out yet (each code only once). */
+  private takeNewRewards(): Reward[] {
+    const fresh: Reward[] = [];
+    for (const result of this.saved) {
+      for (const reward of result.newRewards ?? []) {
+        if (this.reported.has(reward.code)) continue;
+        this.reported.add(reward.code);
+        fresh.push(reward);
+      }
+    }
+    return fresh;
   }
 
   /** Progress never goes down on the server, so the best one seen is the latest. */

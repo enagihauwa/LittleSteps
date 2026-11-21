@@ -5,6 +5,7 @@ import {
   childHome,
   lessonHref,
   PARENT_NAV,
+  rewardsHref,
   ROUTES,
   safeCategorySlug,
 } from "./routes";
@@ -18,6 +19,11 @@ describe("routes", () => {
     expect(childHome(undefined)).toBe("/play");
     expect(childHome("abc")).toBe("/play/abc");
     expect(childHome("a/b c")).toBe("/play/a%2Fb%20c");
+  });
+
+  it("rewardsHref builds the child-mode rewards address, encoding the id", () => {
+    expect(rewardsHref("abc")).toBe("/play/abc/rewards");
+    expect(rewardsHref("a/b c")).toBe("/play/a%2Fb%20c/rewards");
   });
 
   it("builds the child-mode category and lesson addresses, encoding each part", () => {

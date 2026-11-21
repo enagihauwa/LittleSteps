@@ -25,6 +25,11 @@ export function childHome(childId: string | undefined): string {
   return childId ? `${ROUTES.play}/${encodeURIComponent(childId)}` : ROUTES.play;
 }
 
+/** The child's badges, inside child mode. */
+export function rewardsHref(childId: string): string {
+  return `${childHome(childId)}/rewards`;
+}
+
 /** A category's lessons, inside child mode. */
 export function categoryHref(childId: string, slug: string): string {
   return `${childHome(childId)}/categories/${encodeURIComponent(slug)}`;

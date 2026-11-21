@@ -11,9 +11,11 @@ import { QueryBoundary } from "@/components/shared/QueryBoundary";
 import { BigButton, ProgressDots, StarMeter } from "@/components/ui-child";
 import { BIG_BUTTON_SIZES, BIG_BUTTON_VARIANTS } from "@/components/ui-child/BigButton";
 import { useBreakReminder } from "@/features/break/BreakReminder";
+import { BadgeReveal } from "@/features/rewards/BadgeReveal";
+import type { Reward } from "@/features/rewards/rewardsData";
 import { useCelebration } from "@/hooks/useCelebration";
 import { queryKeys } from "@/lib/query/query-keys";
-import { categoryHref, childHome } from "@/lib/routes";
+import { categoryHref, childHome, rewardsHref } from "@/lib/routes";
 import { isApiError } from "@/services/api-error";
 
 import { useActiveChild } from "../../children/ActiveChildProvider";
@@ -127,6 +129,8 @@ function Player({
   const [saveState, setSaveState] = useState<"saving" | "saved" | "failed">("saving");
   const [saveProgress, setSaveProgress] = useState<LessonProgress | null>(null);
   const [noticeHidden, setNoticeHidden] = useState(false);
+  // Badges the server says were just earned, shown one by one on the completion screen.
+  const [reveal, setReveal] = useState<Reward[]>([]);
 
   const current = lesson.activities[index];
   const hasRenderer = !!current && !!renderers[current.type];
@@ -145,6 +149,7 @@ function Player({
       if (cancelled) return;
       setSaveProgress(outcome.progress);
       setSaveState(outcome.failed > 0 ? "failed" : "saved");
+      if (outcome.newRewards.length > 0) setReveal((shown) => [...shown, ...outcome.newRewards]);
     });
     return () => {
       cancelled = true;
@@ -157,6 +162,7 @@ function Player({
     void recorder.retry().then((outcome) => {
       setSaveProgress(outcome.progress);
       setSaveState(outcome.failed > 0 ? "failed" : "saved");
+      if (outcome.newRewards.length > 0) setReveal((shown) => [...shown, ...outcome.newRewards]);
     });
   }
 
@@ -189,6 +195,7 @@ function Player({
   function playAgain() {
     setSaveState("saving");
     setNoticeHidden(false);
+    setReveal([]);
     lessonProgress.clear(childId, lesson.id);
     played.current = [];
     hints.current = 0;
@@ -200,6 +207,13 @@ function Player({
     return (
       <div className="flex flex-col items-center gap-5 text-center">
         <h1 className="font-heading text-kid-heading font-bold">Lesson complete!</h1>
+        {reveal.length > 0 ? (
+          <BadgeReveal
+            rewards={reveal}
+            onClose={() => setReveal([])}
+            shelfHref={rewardsHref(childId)}
+          />
+        ) : null}
         <p className="font-heading text-kid-title">{lesson.title}</p>
         {celebration ? (
           <Celebration
