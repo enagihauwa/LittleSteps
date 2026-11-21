@@ -306,3 +306,7 @@ The parent's landing page (`/dashboard`, `features/dashboard/`), in the parent t
 - **States.** A skeleton shaped like the page while loading (`QueryBoundary` has an optional `loading` slot now), a friendly error with Try again (the shown child stays), "No children yet" with a link to add one, and "{name} has not played yet" with a link to the Children page for a child with no activity (zeros are still shown, never an error).
 - **Links** to the child's progress report (`/dashboard/:id/report`, TKT-067) and activity history (`/dashboard/:id/history`, TKT-068), built by `reportHref` and `historyHref` in `lib/routes.ts`.
 - **Heading order** is h1 "Dashboard" then h2 sections (a real accessibility finding in the first test run was fixed).
+
+### Progress report (TKT-067)
+
+`/dashboard/:childId/report` (`features/dashboard/ReportPage.tsx`, `reportData.ts`). It uses the existing summary, progress (`GET /children/:id/progress`) and rewards endpoints, so there is no new API. It shows the child's name and age group, the date it was made, at-a-glance figures, categories explored (with words, not colour alone), a captioned table for each category (lesson, status, stars, completed on) and a table of badges earned with their dates. **Printing:** a "Print this report" button calls `window.print()`; with Tailwind `print:` variants the parent frame (header and menu), the back link and the button are hidden, the page uses the full width, and each table is kept together on a page. A missing child gets a friendly message; one failed request gives Try again.

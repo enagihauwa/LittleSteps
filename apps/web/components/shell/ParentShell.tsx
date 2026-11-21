@@ -34,7 +34,7 @@ export function ParentShell({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b-2 border-border bg-surface">
+      <header className="border-b-2 border-border bg-surface print:hidden">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2">
           <Logo />
           <div className="ml-auto flex items-center gap-2">
@@ -64,7 +64,7 @@ export function ParentShell({
           onClick={(event) => {
             if ((event.target as HTMLElement).closest("a")) setOpenAt(null);
           }}
-          className={`${menuOpen ? "block" : "hidden"} border-b-2 border-border bg-surface md:block md:w-56 md:shrink-0 md:border-r-2 md:border-b-0`}
+          className={`${menuOpen ? "block" : "hidden"} border-b-2 border-border bg-surface md:block md:w-56 md:shrink-0 md:border-r-2 md:border-b-0 print:hidden`}
         >
           <ul className="flex flex-col gap-1 p-2">
             {PARENT_NAV.map((item) => {

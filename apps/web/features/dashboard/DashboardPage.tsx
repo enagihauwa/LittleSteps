@@ -9,12 +9,8 @@ import { historyHref, reportHref, ROUTES } from "@/lib/routes";
 import { Avatar } from "../children/Avatar";
 import { type Child, useChildren } from "../children/useChildren";
 import { type DashboardSummary, useDashboardSummary } from "./dashboardData";
+import { dateOf } from "./format";
 import { useSelectedChild } from "./useSelectedChild";
-
-const dateOf = (iso: string) =>
-  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(
-    new Date(iso),
-  );
 
 /** One number with its label: a plain definition list item, readable by screen readers. */
 function Stat({ label, value, detail }: { label: string; value: string; detail?: string }) {

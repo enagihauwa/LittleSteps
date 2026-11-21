@@ -47,7 +47,7 @@ Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, n
 
 **TICKET ID:** TKT-067
 **TICKET TITLE:** Progress report page
-**EPIC:** 11 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-066
+**EPIC:** 11 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-066
 
 **DESCRIPTION / OBJECTIVE:** Detailed completed-lessons and rewards view.
 **SCOPE:** `/dashboard/[childId]/report`: lessons by category with status and stars, categories explored, rewards earned with dates, print-friendly stylesheet.
