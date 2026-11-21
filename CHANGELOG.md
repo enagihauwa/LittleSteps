@@ -78,6 +78,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Rewards: 11 gentle badges and milestones (first lesson, 5, 10 and 25 lessons, a star for each category, explorer, super game) are awarded by the server when a finished attempt earns them, exactly once; the attempt response lists what was just earned. No streaks, no time rules, nothing lost (TKT-061).
 - Reward shelf API: a child's rewards with when each was earned (or not yet), kept even if a reward is later switched off (TKT-062).
 - Badges for children: a joyful reveal when a badge is earned (shown once, one after another, tap to carry on), a "My badges" page with found badges in colour and the rest as gentle silhouettes, a row of badges on the child's home, and eleven original badge pictures (TKT-063).
+- Parent dashboard summary API: one child's total stars, lessons completed of the total, categories explored with their completion, badges earned, when they last played and their completed lessons; zeros for a child who has not played (TKT-064).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

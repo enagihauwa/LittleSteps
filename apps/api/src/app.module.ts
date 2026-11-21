@@ -16,6 +16,7 @@ import { MINUTE_MS, scaledLimit } from "./common/rate-limit";
 import type { Env } from "./config/env.schema";
 import { parseEnv } from "./config/env.schema";
 import { ConsentModule } from "./consent/consent.module";
+import { DashboardModule } from "./dashboard/dashboard.module";
 import { HealthModule } from "./health/health.module";
 import { MailModule } from "./mail/mail.module";
 import { PrismaModule } from "./prisma/prisma.module";
@@ -61,6 +62,7 @@ export class AppModule {
         ContentModule,
         ActivitiesModule,
         ProgressModule,
+        DashboardModule,
         ConsentModule,
         MailModule,
       ],

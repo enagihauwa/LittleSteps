@@ -80,11 +80,11 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 
 ## Parent dashboard (TKT-064–065)
 
-| Method | Path                                  | Purpose                                                |
-| ------ | ------------------------------------- | ------------------------------------------------------ |
-| GET    | /children/:childId/dashboard/summary  | Stars, lessons completed, categories explored, rewards |
-| GET    | /children/:childId/dashboard/history  | Paginated attempts                                     |
-| GET    | /children/:childId/dashboard/practice | Rule-based practice suggestions                        |
+| Method | Path                                  | Purpose                                                                           |
+| ------ | ------------------------------------- | --------------------------------------------------------------------------------- |
+| GET    | /children/:childId/dashboard/summary  | **Implemented (TKT-064).** Stars, lessons completed, categories explored, rewards |
+| GET    | /children/:childId/dashboard/history  | Paginated attempts                                                                |
+| GET    | /children/:childId/dashboard/practice | Rule-based practice suggestions                                                   |
 
 ### POST /auth/register (implemented, TKT-022)
 
@@ -245,3 +245,46 @@ Gentle badges and milestones for what a child has done. Rewards are **awarded on
 - **Ownership.** Another parent's child, a missing child and a malformed id are the same `404 NOT_FOUND`, and nothing about the catalogue is leaked in the error.
 - **Locked rewards** carry the same words as earned ones; the app decides how to show them (a silhouette and a gentle hint, never "you failed").
 - **With the attempt response.** `POST .../attempts/:id/complete` lists `newRewards` for the attempt just finished; a reward is reported as new only by the attempt that earned it (a later attempt reports nothing for it), and completing the same attempt again returns the same list, so a response lost to a network failure is not lost to the child. The shelf shows the same rewards afterwards.
+
+### Dashboard summary (implemented, TKT-064)
+
+`GET /children/:childId/dashboard/summary` (a parent's login; `Cache-Control: private, no-cache`) returns one child's progress at a glance:
+
+```json
+{
+  "totalStars": 6,
+  "lessons": { "completed": 2, "total": 22 },
+  "categories": [
+    {
+      "slug": "alphabet",
+      "title": "Alphabet",
+      "lessonCount": 9,
+      "completedCount": 2,
+      "stars": 6,
+      "explored": true
+    }
+  ],
+  "categoriesExplored": 1,
+  "rewards": { "earned": 2, "total": 11 },
+  "lastPlayedAt": "2026-11-21T08:50:31.316Z",
+  "completedLessons": [
+    {
+      "id": "...",
+      "title": "Letters D to F",
+      "categorySlug": "alphabet",
+      "categoryTitle": "Alphabet",
+      "bestStars": 3,
+      "completedAt": "..."
+    }
+  ]
+}
+```
+
+- **What is counted.** Only published lessons in published categories that **suit the child's age group** (the same lessons the child sees). `totalStars` is the total of the lessons' best stars (the stars on the child's lesson tiles); a category's `stars` is the same for that category. `lessons.total` is the number of those lessons, `completed` the ones with a completed progress row.
+- **Explored.** A category is explored once the child has **finished** at least one activity in it. A merely started or abandoned attempt does not count (the same meaning as the Explorer badge).
+- **Rewards.** `earned` is the badges this child has earned; `total` is the shelf size: the active rewards plus any switched off later that the child earned.
+- **Last played.** The completion time of the child's newest finished attempt, or `null`.
+- **Nothing is mixed between children.** Everything is filtered by this child's id, so a sibling's stars, play and badges never appear.
+- **A child who has not played** gets zeros, `lastPlayedAt: null` and an empty `completedLessons`, never an error; with no content at all, empty lists too. Every published category is always listed, in order.
+- **Efficiency.** Five queries whatever the amount of content (categories with their lessons and this child's progress in one query; distinct finished lessons; the newest finished attempt; two reward counts), all using the `childId` indexes; the lists are put together in memory (no query per lesson or category).
+- **Ownership.** Another parent's child, a missing child and a malformed id are the same `404 NOT_FOUND`.

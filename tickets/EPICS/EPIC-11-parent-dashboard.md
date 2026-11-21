@@ -6,7 +6,7 @@ Standard DoD: see [../README.md](../README.md). Wording must stay descriptive, n
 
 **TICKET ID:** TKT-064
 **TICKET TITLE:** Dashboard summary API
-**EPIC:** 11 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-058, TKT-062
+**EPIC:** 11 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-058, TKT-062
 
 **DESCRIPTION / OBJECTIVE:** Aggregated metrics for one child.
 **SCOPE:** `dashboard` module; `GET /children/:childId/dashboard/summary`: total stars, lessons completed/total, categories explored (≥ 1 attempt) with per-category completion, rewards earned, last played date, completed lesson list; efficient aggregate queries.
