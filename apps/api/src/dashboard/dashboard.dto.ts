@@ -1,4 +1,7 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ACTIVITY_TYPES, type ActivityType, LIMITS } from "@littlesteps/shared";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { Type } from "class-transformer";
+import { IsInt, IsOptional, Max, Min } from "class-validator";
 
 export class LessonCountsDto {
   @ApiProperty({ description: "Lessons the child has completed (of those suited to their age)." })
@@ -88,4 +91,118 @@ export class DashboardSummaryDto {
 
   @ApiProperty({ type: [CompletedLessonDto], description: "Completed lessons, newest first." })
   completedLessons!: CompletedLessonDto[];
+}
+
+/** `?page=1&pageSize=20` for the history list. */
+export class HistoryQueryDto {
+  @ApiPropertyOptional({ minimum: 1, default: 1 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt({ message: "page must be a whole number" })
+  @Min(1, { message: "page starts at 1" })
+  page: number = 1;
+
+  @ApiPropertyOptional({
+    minimum: 1,
+    maximum: LIMITS.PAGE_SIZE_MAX,
+    default: LIMITS.PAGE_SIZE_DEFAULT,
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt({ message: "pageSize must be a whole number" })
+  @Min(1, { message: "pageSize must be at least 1" })
+  @Max(LIMITS.PAGE_SIZE_MAX, { message: `pageSize is at most ${LIMITS.PAGE_SIZE_MAX}` })
+  pageSize: number = LIMITS.PAGE_SIZE_DEFAULT;
+}
+
+export class HistoryActivityDto {
+  @ApiProperty({ format: "uuid" })
+  id!: string;
+
+  @ApiProperty()
+  title!: string;
+
+  @ApiProperty({ enum: ACTIVITY_TYPES })
+  type!: ActivityType;
+}
+
+export class HistoryItemDto {
+  @ApiProperty({ format: "uuid" })
+  attemptId!: string;
+
+  @ApiProperty({ format: "date-time", description: "When the activity was finished." })
+  completedAt!: Date;
+
+  @ApiProperty({ minimum: 1, maximum: 3 })
+  stars!: number;
+
+  @ApiProperty()
+  hintsUsed!: number;
+
+  @ApiProperty({ description: "Wrong tries." })
+  retries!: number;
+
+  @ApiProperty({ type: HistoryActivityDto })
+  activity!: HistoryActivityDto;
+
+  @ApiProperty({ example: "Letters A to C" })
+  lessonTitle!: string;
+
+  @ApiProperty({ example: "alphabet" })
+  categorySlug!: string;
+
+  @ApiProperty({ example: "Alphabet" })
+  categoryTitle!: string;
+}
+
+export class HistoryPageDto {
+  @ApiProperty({ type: [HistoryItemDto], description: "Newest first." })
+  items!: HistoryItemDto[];
+
+  @ApiProperty()
+  page!: number;
+
+  @ApiProperty()
+  pageSize!: number;
+
+  @ApiProperty({ description: "All finished activities of this child." })
+  total!: number;
+}
+
+export class PracticeSuggestionDto {
+  @ApiProperty({ enum: ["PLAY_AGAIN", "FINISH_LESSON", "TRY_CATEGORY"] })
+  kind!: "PLAY_AGAIN" | "FINISH_LESSON" | "TRY_CATEGORY";
+
+  @ApiProperty({ example: "alphabet" })
+  categorySlug!: string;
+
+  @ApiProperty()
+  categoryTitle!: string;
+
+  @ApiProperty({ format: "uuid", nullable: true, type: String })
+  lessonId!: string | null;
+
+  @ApiProperty({ nullable: true, type: String })
+  lessonTitle!: string | null;
+
+  @ApiProperty({ description: "Neutral words for a parent." })
+  reason!: string;
+
+  @ApiProperty({
+    type: "object",
+    additionalProperties: { type: "number" },
+    description: "The counts the idea is based on, so it can be checked.",
+  })
+  basedOn!: Record<string, number>;
+}
+
+export class PracticeDto {
+  @ApiProperty({ description: "Always present: these ideas are not an assessment." })
+  disclaimer!: string;
+
+  @ApiProperty({
+    type: [PracticeSuggestionDto],
+    description: "Empty while there is too little play to suggest anything.",
+  })
+  suggestions!: PracticeSuggestionDto[];
 }

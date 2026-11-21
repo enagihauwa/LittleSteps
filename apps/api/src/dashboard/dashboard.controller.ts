@@ -1,5 +1,6 @@
-import { Controller, Get, Header, Param } from "@nestjs/common";
+import { Controller, Get, Header, Param, Query } from "@nestjs/common";
 import {
+  ApiBadRequestResponse,
   ApiCookieAuth,
   ApiNotFoundResponse,
   ApiOkResponse,
@@ -11,7 +12,7 @@ import {
 import { ACCESS_COOKIE } from "../auth/auth.constants";
 import { type AuthenticatedParent, CurrentParent } from "../auth/current-parent.decorator";
 import { API_TAGS } from "../openapi/openapi";
-import { DashboardSummaryDto } from "./dashboard.dto";
+import { DashboardSummaryDto, HistoryPageDto, HistoryQueryDto, PracticeDto } from "./dashboard.dto";
 import { DashboardService } from "./dashboard.service";
 
 @ApiTags(API_TAGS.DASHBOARD)
@@ -36,5 +37,39 @@ export class DashboardController {
     @Param("childId") childId: string,
   ): Promise<DashboardSummaryDto> {
     return this.dashboard.summary(parent.id, childId);
+  }
+
+  @Get("history")
+  @Header("Cache-Control", "private, no-cache")
+  @ApiOperation({
+    summary: "The activities a child has finished, newest first",
+    description:
+      "Paginated with `?page=1&pageSize=20` (up to 100): `{ items, page, pageSize, total }`. Each item has the date, stars, the activity, its lesson and category. Only finished activities are listed. A page past the end is an empty list.",
+  })
+  @ApiOkResponse({ type: HistoryPageDto })
+  @ApiBadRequestResponse({ description: "page or pageSize is not a whole number in range." })
+  @ApiNotFoundResponse({ description: "No such child, or it belongs to another parent." })
+  history(
+    @CurrentParent() parent: AuthenticatedParent,
+    @Param("childId") childId: string,
+    @Query() query: HistoryQueryDto,
+  ): Promise<HistoryPageDto> {
+    return this.dashboard.history(parent.id, childId, query.page, query.pageSize);
+  }
+
+  @Get("practice")
+  @Header("Cache-Control", "private, no-cache")
+  @ApiOperation({
+    summary: "Gentle ideas for what to play together",
+    description:
+      "Rule-based and transparent: each idea has a plain `reason` and the counts it is `basedOn`. Empty until the child has finished at least 3 activities. Always carries a fixed disclaimer: these ideas are not an assessment and say nothing about development.",
+  })
+  @ApiOkResponse({ type: PracticeDto })
+  @ApiNotFoundResponse({ description: "No such child, or it belongs to another parent." })
+  practice(
+    @CurrentParent() parent: AuthenticatedParent,
+    @Param("childId") childId: string,
+  ): Promise<PracticeDto> {
+    return this.dashboard.practice(parent.id, childId);
   }
 }
