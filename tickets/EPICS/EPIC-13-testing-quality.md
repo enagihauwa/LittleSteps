@@ -6,7 +6,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-073
 **TICKET TITLE:** Playwright setup and E2E environment
-**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-029, TKT-012
+**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-029, TKT-012
 
 **DESCRIPTION / OBJECTIVE:** Reproducible browser tests against a real API and DB.
 **SCOPE:** `e2e` workspace with Playwright (Chromium, WebKit, mobile viewport projects), global setup (migrate + seed e2e DB, start API/web), fixtures for registered parent and child, mailer access (Mailpit API) for reset tests, trace/screenshot on failure, CI job.
