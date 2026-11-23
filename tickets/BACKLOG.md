@@ -84,7 +84,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 77    | TKT-068 | History and practice panel UI                                                | 11   | P1  | M      | 065, 066                | DONE    |
 | 78    | TKT-098 | Parent controls and explanation for adaptive learning                        | 15   | P1  | M      | 066, 094                | BACKLOG |
 | 79    | TKT-069 | Privacy notice and terms pages                                               | 12   | P1  | M      | 017, 027                | DONE    |
-| 80    | TKT-071 | CSP, security headers, external-link guard                                   | 12   | P0  | M      | 017, 013                | BACKLOG |
+| 80    | TKT-071 | CSP, security headers, external-link guard                                   | 12   | P0  | M      | 017, 013                | DONE    |
 | 81    | TKT-070 | Data export and deletion verification                                        | 12   | P1  | M      | 058, 062, 031           | BACKLOG |
 | 82    | TKT-072 | DPIA and NDPA checklist                                                      | 12   | P1  | M      | 069                     | BACKLOG |
 | 83    | TKT-073 | Playwright setup and E2E environment                                         | 13   | P0  | M      | 029, 012                | BACKLOG |

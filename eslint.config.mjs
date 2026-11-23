@@ -19,6 +19,54 @@ const scopeToWeb = (config) => {
   return { ...config, files, ...(settings ? { settings } : {}) };
 };
 
+/** Code the child can reach: the child area, the games, the rewards and the break reminder. */
+export const CHILD_FILES = [
+  "apps/web/app/(child)/**/*.{ts,tsx}",
+  "apps/web/features/play/**/*.{ts,tsx}",
+  "apps/web/features/rewards/**/*.{ts,tsx}",
+  "apps/web/features/break/**/*.{ts,tsx}",
+  "apps/web/components/ui-child/**/*.{ts,tsx}",
+];
+// A regular expression written inside an ESLint selector, so each slash needs a backslash there
+// (and the backslash itself needs doubling in this string).
+const OFF_SITE = "/^(https?:|\\/\\/|mailto:|tel:|javascript:|data:)/i";
+const CHILD_RESTRICTIONS = [
+  {
+    selector: `JSXAttribute[name.name=/^(href|src|action)$/] > Literal[value=${OFF_SITE}]`,
+    message: "Child pages must not link to or load anything from another site.",
+  },
+  {
+    selector: `JSXAttribute[name.name=/^(href|src|action)$/] JSXExpressionContainer > Literal[value=${OFF_SITE}]`,
+    message: "Child pages must not link to or load anything from another site.",
+  },
+  {
+    selector: `JSXAttribute[name.name=/^(href|src|action)$/] TemplateLiteral > TemplateElement:first-child[value.raw=${OFF_SITE}]`,
+    message: "Child pages must not link to or load anything from another site.",
+  },
+  {
+    selector: "JSXOpeningElement[name.name=/^(iframe|frame|embed|object)$/]",
+    message: "Child pages must not embed other pages.",
+  },
+  {
+    selector: "JSXAttribute[name.name='target'][value.value='_blank']",
+    message: "Child pages must not open new windows.",
+  },
+  {
+    selector: "CallExpression[callee.object.name='window'][callee.property.name='open']",
+    message: "Child pages must not open new windows.",
+  },
+  {
+    selector: `CallExpression[callee.property.name=/^(push|replace|assign)$/] > Literal.arguments[value=${OFF_SITE}]`,
+    message: "Child pages must not navigate to another site.",
+  },
+  {
+    selector:
+      "AssignmentExpression[left.type='MemberExpression'][left.property.name='href'][left.object.property.name='location']",
+    message:
+      "Child pages must not navigate by setting the location. Use the router with our own routes.",
+  },
+];
+
 export default tseslint.config(
   {
     ignores: [
@@ -66,6 +114,13 @@ export default tseslint.config(
     // This rule's autofix would turn them into type-only imports and break DI.
     files: ["apps/api/**/*.ts"],
     rules: { "@typescript-eslint/consistent-type-imports": "off" },
+  },
+  {
+    // TKT-071: nothing a child can reach may lead off the site, open a window, or embed another
+    // page. Child code links only to our own routes (paths starting with a single slash).
+    // tests/lint-child-links.test.ts proves each selector fires.
+    files: CHILD_FILES,
+    rules: { "no-restricted-syntax": ["error", ...CHILD_RESTRICTIONS] },
   },
   prettier,
 );

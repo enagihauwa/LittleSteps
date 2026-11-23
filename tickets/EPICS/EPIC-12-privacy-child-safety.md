@@ -33,7 +33,7 @@ Standard DoD: see [../README.md](../README.md). Planning documents here are engi
 
 **TICKET ID:** TKT-071
 **TICKET TITLE:** CSP, security headers and external-link guard
-**EPIC:** 12 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-017, TKT-013
+**EPIC:** 12 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-017, TKT-013
 
 **DESCRIPTION / OBJECTIVE:** Technically prevent child exposure to external content.
 **NOTE (delight and adaptive learning, added 2026-11-16):** Animation and 3D must not weaken the CSP: no `unsafe-eval`; allow `wasm-unsafe-eval` only if the chosen Lottie player needs it and the owner has agreed (see TKT-090). Check WebGL and canvas work under the final policy.
