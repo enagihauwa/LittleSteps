@@ -47,7 +47,7 @@ Standard DoD: see [../README.md](../README.md). Planning documents here are engi
 
 **TICKET ID:** TKT-072
 **TICKET TITLE:** DPIA and NDPA compliance checklist
-**EPIC:** 12 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-069
+**EPIC:** 12 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-069
 
 **DESCRIPTION / OBJECTIVE:** Documented data-protection impact assessment for legal review.
 **NOTE (delight and adaptive learning, added 2026-11-16):** Include the adaptive learning engine in the DPIA: new child learning data (SkillMastery), purpose, minimisation, retention, parent controls (TKT-098), no profiling beyond learning, no third parties.
