@@ -20,6 +20,7 @@ import { DashboardModule } from "./dashboard/dashboard.module";
 import { HealthModule } from "./health/health.module";
 import { MailModule } from "./mail/mail.module";
 import { PrismaModule } from "./prisma/prisma.module";
+import { PrivacyModule } from "./privacy/privacy.module";
 import { ProgressModule } from "./progress/progress.module";
 import { UsersModule } from "./users/users.module";
 
@@ -63,6 +64,7 @@ export class AppModule {
         ActivitiesModule,
         ProgressModule,
         DashboardModule,
+        PrivacyModule,
         ConsentModule,
         MailModule,
       ],

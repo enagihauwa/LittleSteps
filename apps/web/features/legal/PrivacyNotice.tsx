@@ -130,8 +130,10 @@ export function PrivacyNotice() {
             dashboard and change a child&apos;s nickname, age group and avatar, and your own name.
           </li>
           <li>
-            <strong>Take a copy:</strong> write to us at the address below and we will send you your
-            information. A download button in your settings is planned.
+            <strong>Take a copy:</strong> in Settings you can download everything we keep about you
+            and your children as a file, and on the Children page you can download one child&apos;s
+            data. You will be asked for your password. If you need help, write to us at the address
+            below.
           </li>
           <li>
             <strong>Delete:</strong> you can delete a child, or your whole account, in Settings.

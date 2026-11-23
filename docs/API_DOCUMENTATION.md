@@ -42,18 +42,18 @@ Base path: `/api/v1`. JSON only. Auth via httpOnly cookies (`ls_at`, `ls_rt`). S
 | PATCH  | /me                 | **Implemented (TKT-025).** `{ displayName?, breakReminderMinutes? }` (5 to 120, or `null` = off); only what is sent changes |
 | POST   | /me/change-password | **Implemented (TKT-025).** `{ currentPassword, newPassword }` → `204`; ends the parent's other sessions, keeps this one     |
 | DELETE | /me                 | **Implemented (TKT-025).** `{ password }` → `204`; erases the parent and all their data, clears the cookies                 |
-| GET    | /me/export          | Export all data (JSON) — TKT-070                                                                                            |
+| POST   | /me/export          | **Implemented (TKT-070).** `{ password }` → a JSON file with all your data (see "Data export" below)                        |
 
 ## Children (TKT-032)
 
-| Method | Path                      | Purpose                                     |
-| ------ | ------------------------- | ------------------------------------------- |
-| GET    | /children                 | List own children                           |
-| POST   | /children                 | `{ nickname, ageGroup, avatarKey }` (max 6) |
-| GET    | /children/:childId        | Get one                                     |
-| PATCH  | /children/:childId        | Update                                      |
-| DELETE | /children/:childId        | Delete + cascade (`{ password }` required)  |
-| GET    | /children/:childId/export | Export child data — TKT-070                 |
+| Method | Path                      | Purpose                                                      |
+| ------ | ------------------------- | ------------------------------------------------------------ |
+| GET    | /children                 | List own children                                            |
+| POST   | /children                 | `{ nickname, ageGroup, avatarKey }` (max 6)                  |
+| GET    | /children/:childId        | Get one                                                      |
+| PATCH  | /children/:childId        | Update                                                       |
+| DELETE | /children/:childId        | Delete + cascade (`{ password }` required)                   |
+| POST   | /children/:childId/export | **Implemented (TKT-070).** `{ password }` → one child's data |
 
 ## Content (TKT-035–036)
 
@@ -302,3 +302,11 @@ Both need a parent's login, are `private, no-cache`, and give the same `404` for
   - The order is play again, finish, try; a lesson is never suggested twice; at most `MAX_SUGGESTIONS` (5) in all. Only lessons suited to the child's age group and published count.
   - **Wording.** Each idea has a plain `reason` for a parent ("Letters A to C has had a few hints and second tries. Playing it again together could be fun."): no scores, no comparison with other children, **no claim about development or ability**. A test scans every possible reason and the fixed `disclaimer` for banned words (delay, behind, weak, slow, struggle, problem, below, average, deficit, concern, ...) and for digits. The `disclaimer` says the ideas come from simple counts, are not an assessment and say nothing about how the child is developing.
   - Later, the adaptive learning skill data (TKT-094) may add friendlier skill words ("new", "practising", "going well"); that needs the owner's approval first.
+
+### Data export (implemented, TKT-070)
+
+- **`POST /me/export`** and **`POST /children/:childId/export`**, both with `{ password }`. They are `POST`, not `GET` as first planned, because the password must travel in the body and never in an address (addresses end up in logs, history and referrers). They only read.
+- **Answers:** `200` with `Cache-Control: no-store` and `Content-Disposition: attachment`. A missing password is `400`, a wrong one `403 INVALID_CREDENTIALS` (and shares the login backoff), no login is `401`. For the child route, **ownership is checked first**: another parent's child, a missing child and a malformed id are the same `404`, whatever password was sent. Limited to **5 a minute** per address, like the other password-protected actions.
+- **Full export** (`format: "littlesteps-export-v1"`): `{ format, exportedAt, parent, consents, children }`. `parent` is `{ id, email, displayName, breakReminderMinutes, createdAt }`; `consents` is `{ type, version, acceptedAt }` each; each child has `id, nickname, ageGroup, avatarKey, createdAt`, `lessonProgress` (lesson and category names, status, best stars, dates), `attempts` (id, activity and lesson names, type, status, stars, correct count, total questions, hints, second tries, the recorded answers, start and finish times) and `badges` (code, title, date earned). The child export is `{ format, exportedAt, child }` with the same child detail.
+- **Never in an export:** the password hash, login (refresh) tokens, password-reset tokens, internal keys such as `parentId`, anything of another parent, and the shared learning content itself (only the names of the lessons and activities used).
+- **Kept honest by tests:** the export is built from explicit field lists, and a test compares them with every column of every table that holds a parent's or child's data, so **a new column fails the test until it is either exported or listed as excluded with a reason**. When the adaptive learning data (TKT-094, `SkillMastery`) arrives it must be added to the export and the deletion test, which will fail until it is.

@@ -3,6 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import * as saveFile from "@/lib/save-file";
 import { ApiError } from "@/services/api-error";
 import { apiClient } from "@/services/apiClient";
 import { expectNoA11yViolations } from "@/test-utils/axe";
@@ -125,6 +126,25 @@ describe("SettingsPage", () => {
     await user.click(await screen.findByRole("button", { name: "Sign out" }));
     await waitFor(() => expect(push).toHaveBeenCalledWith("/login"));
     expect(post).toHaveBeenCalledWith("/auth/logout");
+  });
+
+  describe("downloading your data", () => {
+    it("asks for the password and requests the full export with it in the body", async () => {
+      const spy = vi.spyOn(saveFile, "saveJson").mockImplementation(() => undefined);
+      post.mockResolvedValue({ format: "littlesteps-export-v1" });
+      renderPage();
+      await userEvent.click(await screen.findByRole("button", { name: "Download my data" }));
+      const dialog = await screen.findByRole("dialog", { name: "Download your data" });
+      expect(within(dialog).getByRole("button", { name: "Download" })).toBeDisabled();
+      await userEvent.type(within(dialog).getByLabelText(/Your password/), "my-password-1");
+      await userEvent.click(within(dialog).getByRole("button", { name: "Download" }));
+      expect(await within(dialog).findByText("Your file has been saved")).toBeInTheDocument();
+      expect(post).toHaveBeenCalledWith("/me/export", { password: "my-password-1" });
+      expect(spy).toHaveBeenCalledWith(
+        { format: "littlesteps-export-v1" },
+        expect.stringMatching(/^littlesteps-data-\d{4}-\d{2}-\d{2}\.json$/),
+      );
+    });
   });
 
   describe("deleting the account", () => {

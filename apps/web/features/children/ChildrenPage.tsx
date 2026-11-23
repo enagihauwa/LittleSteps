@@ -15,8 +15,10 @@ import {
 } from "@/components/ui-parent";
 import { describeApiError } from "@/lib/api-error-messages";
 import { childHome } from "@/lib/routes";
+import { fileSafe, today } from "@/lib/save-file";
 import { isApiError } from "@/services/api-error";
 
+import { DownloadDataDialog } from "../privacy/DownloadDataDialog";
 import { Avatar } from "./Avatar";
 import { ChildFormDialog } from "./ChildFormDialog";
 import { type Child, useChildren, useDeleteChild } from "./useChildren";
@@ -67,10 +69,12 @@ function DeleteChildDialog({ child, onClose }: { child: Child; onClose: () => vo
 function ChildCard({
   child,
   onEdit,
+  onDownload,
   onDelete,
 }: {
   child: Child;
   onEdit: () => void;
+  onDownload: () => void;
   onDelete: () => void;
 }) {
   return (
@@ -89,6 +93,13 @@ function ChildCard({
             <Button variant="ghost" onClick={onEdit} aria-label={`Edit ${child.nickname}`}>
               Edit
             </Button>
+            <Button
+              variant="ghost"
+              onClick={onDownload}
+              aria-label={`Download ${child.nickname}'s data`}
+            >
+              Download data
+            </Button>
             <Button variant="ghost" onClick={onDelete} aria-label={`Delete ${child.nickname}`}>
               Delete
             </Button>
@@ -104,6 +115,7 @@ export function ChildrenPage() {
   const query = useChildren();
   const [editing, setEditing] = useState<Child | "new" | null>(null);
   const [deleting, setDeleting] = useState<Child | null>(null);
+  const [downloading, setDownloading] = useState<Child | null>(null);
 
   return (
     <>
@@ -128,6 +140,7 @@ export function ChildrenPage() {
                     key={child.id}
                     child={child}
                     onEdit={() => setEditing(child)}
+                    onDownload={() => setDownloading(child)}
                     onDelete={() => setDeleting(child)}
                   />
                 ))}
@@ -152,6 +165,16 @@ export function ChildrenPage() {
         child={editing === "new" || editing === null ? undefined : editing}
         onClose={() => setEditing(null)}
       />
+      {downloading ? (
+        <DownloadDataDialog
+          open
+          onClose={() => setDownloading(null)}
+          title={`Download ${downloading.nickname}'s data`}
+          description="Enter your password to confirm it is you."
+          path={`/children/${encodeURIComponent(downloading.id)}/export`}
+          filename={() => `littlesteps-${fileSafe(downloading.nickname)}-${today()}.json`}
+        />
+      ) : null}
       {deleting ? <DeleteChildDialog child={deleting} onClose={() => setDeleting(null)} /> : null}
     </>
   );

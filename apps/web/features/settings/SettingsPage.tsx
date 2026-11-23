@@ -22,11 +22,13 @@ import {
 } from "@/components/ui-parent";
 import { useLogout } from "@/features/auth/useLogout";
 import { type Parent, useParent } from "@/features/auth/useParent";
+import { DownloadDataDialog } from "@/features/privacy/DownloadDataDialog";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
 import { useZodForm } from "@/hooks/useZodForm";
 import { describeApiError } from "@/lib/api-error-messages";
 import { queryKeys } from "@/lib/query/query-keys";
 import { ROUTES } from "@/lib/routes";
+import { today } from "@/lib/save-file";
 import { isApiError } from "@/services/api-error";
 import { apiClient } from "@/services/apiClient";
 
@@ -186,6 +188,33 @@ function CalmModeToggle() {
   );
 }
 
+// --- download your data -------------------------------------------------------------------------
+
+function DownloadData() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <p className="text-fg-muted">
+        Save a copy of everything we keep about you and your children as a file: your details, what
+        you agreed to, and each child&apos;s profile, progress and badges.
+      </p>
+      <div>
+        <Button variant="secondary" onClick={() => setOpen(true)}>
+          Download my data
+        </Button>
+      </div>
+      <DownloadDataDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Download your data"
+        description="Enter your password to confirm it is you."
+        path="/me/export"
+        filename={() => `littlesteps-data-${today()}.json`}
+      />
+    </>
+  );
+}
+
 // --- delete account -----------------------------------------------------------------------------
 
 function DeleteAccount() {
@@ -274,6 +303,9 @@ export function SettingsPage() {
                 Sign out
               </Button>
             </div>
+          </Section>
+          <Section title="Your data">
+            <DownloadData />
           </Section>
           <Section title="Delete account">
             <DeleteAccount />

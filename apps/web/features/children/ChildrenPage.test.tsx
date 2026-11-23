@@ -3,6 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import * as saveFile from "@/lib/save-file";
 import { ApiError } from "@/services/api-error";
 import { apiClient } from "@/services/apiClient";
 import { expectNoA11yViolations } from "@/test-utils/axe";
@@ -143,6 +144,36 @@ describe("ChildrenPage", () => {
         avatarKey: "owl",
       }),
     );
+  });
+
+  describe("downloading a child's data", () => {
+    it("requests that child's export with the password and names the file after them", async () => {
+      const spy = vi.spyOn(saveFile, "saveJson").mockImplementation(() => undefined);
+      post.mockResolvedValue({ format: "littlesteps-export-v1" });
+      renderPage();
+      await userEvent.click(await screen.findByRole("button", { name: "Download Kid 2's data" }));
+      const dialog = await screen.findByRole("dialog", { name: "Download Kid 2's data" });
+      await userEvent.type(within(dialog).getByLabelText(/Your password/), "my-password-1");
+      await userEvent.click(within(dialog).getByRole("button", { name: "Download" }));
+      expect(await within(dialog).findByText("Your file has been saved")).toBeInTheDocument();
+      expect(post).toHaveBeenCalledWith("/children/id-2/export", { password: "my-password-1" });
+      expect(spy).toHaveBeenCalledWith(
+        { format: "littlesteps-export-v1" },
+        expect.stringMatching(/^littlesteps-kid-2-\d{4}-\d{2}-\d{2}\.json$/),
+      );
+    });
+
+    it("a wrong password is shown and nothing is saved", async () => {
+      const spy = vi.spyOn(saveFile, "saveJson").mockImplementation(() => undefined);
+      post.mockRejectedValue(wrongPassword());
+      renderPage();
+      await userEvent.click(await screen.findByRole("button", { name: "Download Kid 1's data" }));
+      const dialog = await screen.findByRole("dialog");
+      await userEvent.type(within(dialog).getByLabelText(/Your password/), "nope");
+      await userEvent.click(within(dialog).getByRole("button", { name: "Download" }));
+      expect(await within(dialog).findByText("Incorrect password")).toBeInTheDocument();
+      expect(spy).not.toHaveBeenCalled();
+    });
   });
 
   describe("deleting", () => {

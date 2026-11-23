@@ -19,7 +19,7 @@ Standard DoD: see [../README.md](../README.md). Planning documents here are engi
 
 **TICKET ID:** TKT-070
 **TICKET TITLE:** Data export and deletion verification
-**EPIC:** 12 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-058, TKT-062, TKT-031
+**EPIC:** 12 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-058, TKT-062, TKT-031
 
 **DESCRIPTION / OBJECTIVE:** Parent access and erasure rights.
 **NOTE (delight and adaptive learning, added 2026-11-16):** Export and deletion must also cover the adaptive learning data (SkillMastery, TKT-094).
