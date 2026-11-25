@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "tsup": "^9.0.0",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.1"
   },
   "description": "Enums, constants, schemas and API types shared by web and api",
   "main": "./dist/index.cjs",
