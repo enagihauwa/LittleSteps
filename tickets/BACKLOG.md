@@ -88,7 +88,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 81    | TKT-070 | Data export and deletion verification                                        | 12   | P1  | M      | 058, 062, 031           | DONE    |
 | 82    | TKT-072 | DPIA and NDPA checklist                                                      | 12   | P1  | M      | 069                     | DONE    |
 | 83    | TKT-073 | Playwright setup and E2E environment                                         | 13   | P0  | M      | 029, 012                | DONE    |
-| 84    | TKT-074 | E2E — complete parent and child journey                                      | 13   | P0  | L      | 073, 059, 063, 067      | BACKLOG |
+| 84    | TKT-074 | E2E — complete parent and child journey                                      | 13   | P0  | L      | 073, 059, 063, 067      | DONE    |
 | 85    | TKT-075 | E2E — edge cases, errors, games                                              | 13   | P1  | L      | 074, 056, 071           | BACKLOG |
 | 86    | TKT-076 | Authorisation and isolation suite                                            | 13   | P0  | M      | 065, 070                | BACKLOG |
 | 87    | TKT-077 | Accessibility audit and fixes                                                | 13   | P1  | L      | 075                     | BACKLOG |

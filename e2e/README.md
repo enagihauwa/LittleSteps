@@ -27,6 +27,16 @@ A run builds the API and the web app, so it takes a few minutes. The tests are *
 
 **If Playwright's browser download is slow or blocked**, run the Chromium projects in a browser you already have: `E2E_CHROMIUM_CHANNEL=msedge pnpm --filter @littlesteps/e2e e2e:chromium` (PowerShell: `$env:E2E_CHROMIUM_CHANNEL="msedge"`). The WebKit projects need the Playwright download (CI installs it).
 
+**Faster while you write a test.** A normal run rebuilds both apps (a few minutes). To build and start the servers once and keep them for later runs:
+
+```
+E2E_KEEP_SERVERS=1 pnpm --filter @littlesteps/e2e e2e     # builds, starts and leaves the servers running
+E2E_REUSE_SERVERS=1 pnpm --filter @littlesteps/e2e e2e    # runs in seconds against those servers
+pnpm --filter @littlesteps/e2e stop-servers               # stops exactly the two it started
+```
+
+Kept servers use the same ports (4810 and 4910) and are stopped only by their recorded process ids. After changing the app, stop them and start again so they run the new code.
+
 ## Projects
 
 | Project         | Browser engine | Viewport          |
@@ -49,10 +59,14 @@ Import `test` and `expect` from `../fixtures`, not from `@playwright/test`:
 
 Test passwords and addresses are fake (`@littlesteps.local`) and exist only for the throwaway database. Never put a real address or password in a test.
 
+## The journey test
+
+`tests/journey.spec.ts` is the main journey: register, log out, log in, add a child, open the dashboard, play the first alphabet lesson as the child (a flashcard, a picture quiz and a matching game: **dragged with the mouse on a desktop, tapped on a phone**), see three stars, earn the first-lesson badge, check the progress through the API as well as the screen, and read it all in the parent's progress report. It depends on the seeded lesson "Letters A to C": if that content changes, update the test with it.
+
 ## When a test fails
 
 Playwright keeps a **trace** (timeline, network, DOM snapshots), a **screenshot** and the HTML report in `test-results/` and `playwright-report/` (both ignored by git). Open a trace with `pnpm exec playwright show-trace <path>/trace.zip`. In CI they are uploaded as the `e2e-report` artifact.
 
 ## Settings (environment variables)
 
-`E2E_API_PORT`, `E2E_WEB_PORT`, `E2E_ADMIN_DATABASE_URL`, `E2E_DATABASE_NAME`, `E2E_MAIL_SMTP_PORT`, `E2E_MAILPIT_URL`, `E2E_CHROMIUM_CHANNEL`. The defaults match `docker-compose.yml`.
+`E2E_API_PORT`, `E2E_WEB_PORT`, `E2E_KEEP_SERVERS`, `E2E_REUSE_SERVERS`, `E2E_ADMIN_DATABASE_URL`, `E2E_DATABASE_NAME`, `E2E_MAIL_SMTP_PORT`, `E2E_MAILPIT_URL`, `E2E_CHROMIUM_CHANNEL`. The defaults match `docker-compose.yml`.

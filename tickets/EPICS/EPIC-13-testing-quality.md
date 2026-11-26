@@ -19,7 +19,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-074
 **TICKET TITLE:** E2E — complete parent and child journey
-**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-073, TKT-059, TKT-063, TKT-067
+**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-073, TKT-059, TKT-063, TKT-067
 
 **DESCRIPTION / OBJECTIVE:** Prove the eight critical journeys.
 **SCOPE:** One spec covering: register → login → create child → open child dashboard → complete an alphabet lesson → progress recorded (verified via UI and API) → reward earned (first-lesson badge) → parent views progress report.

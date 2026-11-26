@@ -14,6 +14,7 @@
     "e2e:chromium": "playwright test --project=chromium --project=mobile-chrome",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "install:browsers": "playwright install chromium webkit",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "stop-servers": "node stop-servers.mjs"
   }
 }

@@ -1,4 +1,5 @@
 import { type ChildProcess, execFileSync, spawn, spawnSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { connect } from "node:net";
 import { resolve } from "node:path";
@@ -97,14 +98,20 @@ function apiEnv(): NodeJS.ProcessEnv {
   };
 }
 
+const KEEP = process.env["E2E_KEEP_SERVERS"] === "1";
+const REUSE = process.env["E2E_REUSE_SERVERS"] === "1";
+export const SERVERS_FILE = resolve(__dirname, ".servers.json");
+
 function start(command: string, args: string[], cwd: string, env: NodeJS.ProcessEnv) {
   const child = spawn(command, args, {
     cwd,
     env: { ...process.env, ...env },
-    stdio: ["ignore", "inherit", "inherit"],
+    // Servers that are kept for the next run must not depend on this process's output.
+    stdio: KEEP ? "ignore" : ["ignore", "inherit", "inherit"],
     // On Linux and macOS a new process group lets us stop the whole tree afterwards.
-    detached: !IS_WINDOWS,
+    detached: KEEP || !IS_WINDOWS,
   });
+  if (KEEP) child.unref();
   started.push(child);
   return child;
 }
@@ -147,6 +154,23 @@ function stopAll(): void {
  * machine is touched.
  */
 export default async function globalSetup(): Promise<() => Promise<void>> {
+  if (REUSE) {
+    // Developer shortcut: use the servers an earlier run left behind with E2E_KEEP_SERVERS=1
+    // (on this run's own ports only). Nothing is built, prepared or stopped.
+    for (const url of [`${API_URL}/api/v1/health`, `${WEB_URL}/login`]) {
+      const ok = await fetch(url).then(
+        (r) => r.ok,
+        () => false,
+      );
+      if (!ok) {
+        throw new Error(
+          `E2E_REUSE_SERVERS=1 but ${url} does not answer. Run once with E2E_KEEP_SERVERS=1.`,
+        );
+      }
+    }
+    log("reusing the running e2e servers");
+    return async () => undefined;
+  }
   await assertPortsFree();
   try {
     log("preparing the e2e database");
@@ -171,12 +195,19 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
       { API_PROXY_TARGET: API_URL },
     );
     await waitFor(`${WEB_URL}/login`, web, "the web app");
+    if (KEEP) {
+      writeFileSync(SERVERS_FILE, JSON.stringify({ api: api.pid, web: web.pid }));
+      log(
+        `keeping the servers running (stop them with: pnpm --filter @littlesteps/e2e stop-servers)`,
+      );
+    }
     log("ready");
   } catch (error) {
     stopAll();
     throw error;
   }
   return async () => {
+    if (KEEP) return;
     log("stopping the servers this run started");
     stopAll();
   };

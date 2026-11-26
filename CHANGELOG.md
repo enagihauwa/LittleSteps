@@ -88,6 +88,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Parents can download a copy of their data: everything about themselves and their children from Settings, or one child's data from the Children page, as a file saved on their own device after re-entering their password; deleting a child or an account is now verified to leave no rows behind in any table (TKT-070).
 - A data protection impact assessment and a compliance checklist, written from what the app really stores and does, with the gaps and the questions for a lawyer listed openly (documents only, TKT-072).
 - Automated browser tests that start their own copy of the app and a fresh test database, with helpers for signed-in parents, child profiles and reading the emails the app sends; failed tests keep a trace and a screenshot; a first smoke test covers the landing page and registering an account (TKT-073).
+- An automated test of the whole journey in a real browser: a parent registers, logs out and in, adds a child, the child plays the first alphabet lesson (dragging and tapping), earns three stars and the first-lesson badge, and the parent sees it in the dashboard and progress report (TKT-074).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

@@ -48,3 +48,5 @@ apps/api/src/generated/
 
 # Next.js generated
 apps/web/next-env.d.ts
+
+e2e/.servers.json
