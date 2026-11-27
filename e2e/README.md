@@ -63,6 +63,17 @@ Test passwords and addresses are fake (`@littlesteps.local`) and exist only for 
 
 `tests/journey.spec.ts` is the main journey: register, log out, log in, add a child, open the dashboard, play the first alphabet lesson as the child (a flashcard, a picture quiz and a matching game: **dragged with the mouse on a desktop, tapped on a phone**), see three stars, earn the first-lesson badge, check the progress through the API as well as the screen, and read it all in the parent's progress report. It depends on the seeded lesson "Letters A to C": if that content changes, update the test with it.
 
+## What the other specs cover (by feature)
+
+| File                 | Scenarios                                                                                                                                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auth.spec.ts`       | Taken email, invalid inputs, wrong password, the pause after five wrong tries (429), an expired access token renewed quietly, a session that cannot be renewed, password reset through Mailpit (once only) |
+| `children.spec.ts`   | The limit of six children; another family's child cannot be opened, read, changed or deleted                                                                                                               |
+| `child-area.spec.ts` | Server unreachable, the grown-ups gate, the break reminder, reduced motion, and **no browser console or security-policy errors** on twelve core pages                                                      |
+| `games.spec.ts`      | Each of the eight game types finished by tap, keyboard and (where the game has it) mouse drag; `fixtures/games.ts` plays any seeded lesson using the API's data                                            |
+
+The game tests play whole lessons and are marked slow: WebKit takes up to about a minute each. A full run of all four projects takes about 15 minutes. If the computer sleeps during a run, tests fail with impossible durations: run it again.
+
 ## When a test fails
 
 Playwright keeps a **trace** (timeline, network, DOM snapshots), a **screenshot** and the HTML report in `test-results/` and `playwright-report/` (both ignored by git). Open a trace with `pnpm exec playwright show-trace <path>/trace.zip`. In CI they are uploaded as the `e2e-report` artifact.

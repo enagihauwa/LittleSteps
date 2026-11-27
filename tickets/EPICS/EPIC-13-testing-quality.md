@@ -32,7 +32,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-075
 **TICKET TITLE:** E2E — edge cases, error states and games
-**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-074, TKT-056, TKT-071
+**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-074, TKT-056, TKT-071
 
 **DESCRIPTION / OBJECTIVE:** Cover failure paths and each game type.
 **SCOPE:** Duplicate email, invalid inputs, wrong password and lockout/429, expired session and refresh, password reset via Mailpit, child limit (6), cross-parent URL access, API outage state in child UI, parent gate, break reminder, each game type completable by drag/tap/keyboard, CSP console violations = 0, reduced-motion emulation.

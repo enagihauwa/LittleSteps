@@ -29,7 +29,7 @@ export default defineConfig({
   forbidOnly: !!process.env["CI"],
   retries: process.env["CI"] ? 1 : 0,
   // Argon2 hashing and a shared database: a few workers are plenty.
-  workers: process.env["CI"] ? 2 : 3,
+  workers: 2,
   timeout: 45_000,
   expect: { timeout: 10_000 },
   reporter: process.env["CI"]

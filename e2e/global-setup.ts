@@ -15,6 +15,8 @@ const IS_WINDOWS = process.platform === "win32";
 const PNPM = IS_WINDOWS ? "pnpm.cmd" : "pnpm";
 
 const started: ChildProcess[] = [];
+/** When each was started, so a later stop can tell it apart from a reused process id. */
+const startTimes = new Map<ChildProcess, number>();
 
 const log = (message: string) => process.stdout.write(`[e2e] ${message}\n`);
 
@@ -113,6 +115,7 @@ function start(command: string, args: string[], cwd: string, env: NodeJS.Process
   });
   if (KEEP) child.unref();
   started.push(child);
+  startTimes.set(child, Date.now());
   return child;
 }
 
@@ -196,7 +199,11 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
     );
     await waitFor(`${WEB_URL}/login`, web, "the web app");
     if (KEEP) {
-      writeFileSync(SERVERS_FILE, JSON.stringify({ api: api.pid, web: web.pid }));
+      const record = (child: ChildProcess) => ({
+        pid: child.pid,
+        startedAt: startTimes.get(child),
+      });
+      writeFileSync(SERVERS_FILE, JSON.stringify({ api: record(api), web: record(web) }));
       log(
         `keeping the servers running (stop them with: pnpm --filter @littlesteps/e2e stop-servers)`,
       );
