@@ -119,7 +119,7 @@ Likelihood and severity are engineering judgements (low, medium, high) for couns
 
 ## 8. Safeguards summary (where each is implemented)
 
-Access control and isolation (child routes check ownership; the `isolation-a/b` tests exist, and the full suite is TKT-076), password and session security (TKT-022 to TKT-026), consent evidence (TKT-027), notices (TKT-069), export and deletion (TKT-070), security headers, CSP and external-link guard (TKT-071), server-side scoring so a client cannot forge results, neutral parent wording (TKT-065), no uploads. Details: SECURITY.md.
+Access control and isolation (child routes check ownership; a route-by-route isolation suite, TKT-076), password and session security (TKT-022 to TKT-026), consent evidence (TKT-027), notices (TKT-069), export and deletion (TKT-070), security headers, CSP and external-link guard (TKT-071), server-side scoring so a client cannot forge results, neutral parent wording (TKT-065), no uploads. Details: SECURITY.md.
 
 ## 9. Retention schedule (current behaviour)
 

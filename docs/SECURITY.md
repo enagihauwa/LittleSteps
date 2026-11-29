@@ -24,7 +24,7 @@ Parent-managed accounts · data minimisation · default-deny authorisation · no
 | 1   | Parent-managed accounts               | Children have no credentials (TKT-032, 034)                                                                                                              |
 | 2   | Secure auth and hashing               | Argon2id, JWT cookies (TKT-022–024)                                                                                                                      |
 | 3   | Strict authorisation                  | Global AuthGuard, ownership helper (TKT-024, 032, 076)                                                                                                   |
-| 4   | Parent–child isolation                | Isolation suite (TKT-076)                                                                                                                                |
+| 4   | Parent–child isolation                | Isolation suite, route by route (TKT-076, `apps/api/test/integration/authorisation-matrix.int-spec.ts`)                                                  |
 | 5   | Validation and sanitisation           | Global ValidationPipe (whitelist + reject unknown properties), 100 kB body limit, React escaping, no raw HTML rendering; API side implemented in TKT-008 |
 | 6   | Rate limiting                         | `@nestjs/throttler` on auth/reset/delete (TKT-024)                                                                                                       |
 | 7   | Secure API config                     | helmet, CORS allow-list, body size limits, disabled `x-powered-by` (TKT-008)                                                                             |

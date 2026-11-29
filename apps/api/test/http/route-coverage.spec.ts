@@ -1,15 +1,14 @@
-import { Controller, Get, Post, RequestMethod } from "@nestjs/common";
-import { METHOD_METADATA, PATH_METADATA } from "@nestjs/common/constants";
-import { ModulesContainer } from "@nestjs/core";
+import { Controller, Get, Post } from "@nestjs/common";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import { Test } from "@nestjs/testing";
 import request from "supertest";
 
 import { AppModule } from "../../src/app.module";
 import { configureApp } from "../../src/app.setup";
-import { IS_PUBLIC_KEY, Public } from "../../src/auth/public.decorator";
+import { Public } from "../../src/auth/public.decorator";
 import { PrismaService } from "../../src/prisma/prisma.service";
 import { fakePrisma } from "../helpers/fake-prisma";
+import { collectRoutes } from "../helpers/routes";
 import { TEST_ENV } from "../helpers/test-env";
 
 /**
@@ -28,61 +27,6 @@ const EXPECTED_PUBLIC_ROUTES = [
   "POST /api/v1/auth/refresh",
   "POST /api/v1/auth/register",
 ];
-
-interface RouteInfo {
-  key: string;
-  method: string;
-  path: string;
-  isPublic: boolean;
-  hasThrottleOverride: boolean;
-  skipsThrottle: boolean;
-}
-
-const METHOD_NAMES: Record<number, string> = {
-  [RequestMethod.GET]: "GET",
-  [RequestMethod.POST]: "POST",
-  [RequestMethod.PUT]: "PUT",
-  [RequestMethod.DELETE]: "DELETE",
-  [RequestMethod.PATCH]: "PATCH",
-  [RequestMethod.OPTIONS]: "OPTIONS",
-  [RequestMethod.HEAD]: "HEAD",
-  [RequestMethod.ALL]: "ALL",
-};
-
-/** Every route of every controller, with the decisions made about it. */
-function collectRoutes(app: NestExpressApplication): RouteInfo[] {
-  const routes: RouteInfo[] = [];
-  for (const module of app.get(ModulesContainer).values()) {
-    for (const wrapper of module.controllers.values()) {
-      const controller = wrapper.metatype as (new () => object) | null;
-      if (!controller) continue;
-      const base = String(Reflect.getMetadata(PATH_METADATA, controller) ?? "");
-      for (const name of Object.getOwnPropertyNames(controller.prototype)) {
-        const handler = (controller.prototype as Record<string, unknown>)[name];
-        if (typeof handler !== "function") continue;
-        const method = Reflect.getMetadata(METHOD_METADATA, handler) as number | undefined;
-        if (method === undefined) continue;
-        const sub = String(Reflect.getMetadata(PATH_METADATA, handler) ?? "");
-        const path = `/api/v1/${[base, sub].filter((p) => p && p !== "/").join("/")}`.replace(
-          /\/+$/,
-          "",
-        );
-        const meta = (key: string) =>
-          Reflect.getMetadata(key, handler) ?? Reflect.getMetadata(key, controller);
-        const methodName = METHOD_NAMES[method] ?? String(method);
-        routes.push({
-          key: `${methodName} ${path}`,
-          method: methodName,
-          path,
-          isPublic: meta(IS_PUBLIC_KEY) === true,
-          hasThrottleOverride: meta("THROTTLER:LIMITdefault") !== undefined,
-          skipsThrottle: meta("THROTTLER:SKIPdefault") === true,
-        });
-      }
-    }
-  }
-  return routes.sort((a, b) => a.key.localeCompare(b.key));
-}
 
 @Controller("probe")
 class ProbeController {

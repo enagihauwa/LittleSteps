@@ -65,7 +65,7 @@ Legend: **Done** = implemented and tested · **Partly** = some of it · **Gap** 
 | Password hashing with a modern algorithm                       | Done   | Argon2id, TKT-022                                                                                                              |
 | Session security (httpOnly cookies, rotation, reuse detection) | Done   | TKT-023                                                                                                                        |
 | Rate limiting and login backoff                                | Done   | TKT-024. Shared per-IP bucket until the client address is forwarded: **Gap**, TKT-100                                          |
-| Access control and isolation between families                  | Done   | Ownership on every child route; isolation tests. Full suite: TKT-076                                                           |
+| Access control and isolation between families                  | Done   | Ownership on every child route; route-by-route isolation suite (TKT-076)                                                       |
 | Re-authentication for sensitive actions                        | Done   | Change password, delete, export                                                                                                |
 | Transport encryption (HTTPS) and HSTS                          | Gap    | Depends on hosting. SECURITY.md section 10                                                                                     |
 | Browser protections (CSP, frame, referrer, permissions)        | Done   | TKT-071                                                                                                                        |

@@ -45,7 +45,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-076
 **TICKET TITLE:** Authorisation and tenant-isolation test suite
-**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-065, TKT-070
+**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-065, TKT-070
 
 **DESCRIPTION / OBJECTIVE:** Systematic proof that no endpoint leaks cross-parent data.
 **SCOPE:** Matrix test enumerating every route (from OpenAPI) and asserting: unauthenticated → 401 unless `@Public`; parent B accessing parent A's child resources → 404; mutation endpoints reject missing `X-LS-Client`; no public route returns child data; fails when a new route lacks an isolation case.

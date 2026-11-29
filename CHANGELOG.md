@@ -91,6 +91,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - An automated test of the whole journey in a real browser: a parent registers, logs out and in, adds a child, the child plays the first alphabet lesson (dragging and tapping), earns three stars and the first-lesson badge, and the parent sees it in the dashboard and progress report (TKT-074).
 - Browser tests for the things that go wrong (taken email, wrong password and the pause after too many tries, expired sessions, password reset by email, the six-child limit, another family's child, the server being unreachable, the grown-ups gate, the break reminder, reduced motion) and for finishing every game by tap, keyboard and drag, on Chromium and WebKit, desktop and phone (TKT-075).
 - Fixed: removed an out-of-date entry from a security header that made current Chrome and Edge print a warning on every page (found by the new console check, TKT-075).
+- A test of every address the API has, proving one family cannot see or change another's data; adding an address without saying who may use it now fails the tests (TKT-076).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.
