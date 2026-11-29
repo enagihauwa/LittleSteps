@@ -89,7 +89,7 @@ function ChildCard({
           <ButtonLink href={childHome(child.id)} className="w-full">
             Start playing
           </ButtonLink>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <Button variant="ghost" onClick={onEdit} aria-label={`Edit ${child.nickname}`}>
               Edit
             </Button>

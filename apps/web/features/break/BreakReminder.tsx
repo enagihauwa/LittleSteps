@@ -86,7 +86,7 @@ function RestScreen({ onCarryOn }: { onCarryOn: () => void }) {
       aria-modal="true"
       aria-labelledby="rest-title"
       data-rest="true"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 overflow-y-auto bg-page p-6 text-center"
+      className="fixed inset-0 z-50 flex flex-col items-center gap-6 overflow-y-auto bg-page p-6 text-center [&>:first-child]:mt-auto [&>:last-child]:mb-auto *:shrink-0"
     >
       <h2 id="rest-title" className="font-heading text-kid-heading font-bold text-fg">
         Time for a rest

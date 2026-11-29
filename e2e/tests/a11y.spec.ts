@@ -163,6 +163,7 @@ test.describe("accessibility scan", () => {
         await playActivity(page, activity, "tap");
       }
       await expect(page.getByRole("heading", { name: "Lesson complete!" })).toBeVisible();
+      await expect(page.getByText("Saving your stars...")).toBeHidden();
       const badge = page.getByRole("dialog");
       if (await badge.isVisible()) {
         await a11y.scan(`badge reveal after ${lesson.title}`);

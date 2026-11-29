@@ -74,6 +74,22 @@ Test passwords and addresses are fake (`@littlesteps.local`) and exist only for 
 
 The game tests play whole lessons and are marked slow: WebKit takes up to about a minute each. A full run of all four projects takes about 15 minutes. If the computer sleeps during a run, tests fail with impossible durations: run it again.
 
+## Layout checks
+
+`tests/layout.spec.ts` runs only in the `size-*` projects: 360×640, 390×844, 768×1024, 1024×768 and 1440×900 (Chromium with the window resized, touch below 1025 px wide; **not** real devices). On every screen: no sideways scrolling, no control off the screen or over another, nothing cut off above the top, no text box under 120 px, and child tap targets of at least 48 px. A picture of each screen is saved in `test-results/layout/<size>/`: look through them after a design change, because rules miss things that only look wrong.
+
+Run them with `pnpm --filter @littlesteps/e2e e2e --project="size-*"`.
+
+### By hand, on real devices
+
+None of this has been done yet.
+
+- [ ] A small phone and an older, slower tablet, held both ways.
+- [ ] iPhone Safari: nothing hidden behind the address bar or the home indicator, and full-screen screens (badge, break reminder) scroll.
+- [ ] The on-screen keyboard does not cover the field or button in sign-in, add child and delete dialogs.
+- [ ] Text size set to the largest in the device settings.
+- [ ] Drag and tap in matching, sorting and puzzle games with a child's fingers.
+
 ## When a test fails
 
 Playwright keeps a **trace** (timeline, network, DOM snapshots), a **screenshot** and the HTML report in `test-results/` and `playwright-report/` (both ignored by git). Open a trace with `pnpm exec playwright show-trace <path>/trace.zip`. In CI they are uploaded as the `e2e-report` artifact.

@@ -36,8 +36,10 @@ export function ChildHome() {
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 p-4 md:p-6">
       <header className="flex flex-wrap items-center justify-center gap-4 text-center">
         <Avatar avatarKey={child.avatarKey} size={96} />
-        <div className="flex flex-col items-center gap-2">
-          <h1 className="font-heading text-kid-heading font-bold">Hi, {child.nickname}!</h1>
+        <div className="flex min-w-0 max-w-full flex-col items-center gap-2">
+          <h1 className="max-w-full font-heading text-kid-heading font-bold wrap-anywhere">
+            Hi, {child.nickname}!
+          </h1>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <AudioButton
               caption="Say hello"

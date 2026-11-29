@@ -92,7 +92,7 @@ export function BadgeReveal({
       aria-labelledby="badge-title"
       data-reveal={reward.code}
       onClick={advance}
-      className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center gap-4 overflow-y-auto bg-page p-6 text-center"
+      className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center gap-4 overflow-y-auto bg-page p-6 text-center [&>:first-child]:mt-auto [&>:last-child]:mb-auto *:shrink-0"
     >
       <h2 id="badge-title" className="font-heading text-kid-heading font-bold text-fg">
         You earned a badge!

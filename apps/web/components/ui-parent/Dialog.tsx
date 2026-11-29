@@ -78,8 +78,8 @@ export function Dialog({
       className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-card bg-surface p-0 text-fg shadow-ui-md backdrop:bg-ink-900/60"
     >
       {open ? (
-        <div className="relative flex flex-col gap-4 p-6 pr-16">
-          <h2 id={titleId} className="text-ui-xl font-semibold">
+        <div className="relative flex flex-col gap-4 p-6">
+          <h2 id={titleId} className="pr-10 text-ui-xl font-semibold">
             {title}
           </h2>
           {description ? (

@@ -72,7 +72,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-078
 **TICKET TITLE:** Responsive layout checks
-**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-075
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-075
 
 **DESCRIPTION / OBJECTIVE:** Verify layouts across devices.
 **SCOPE:** Playwright projects at 360×640, 390×844, 768×1024, 1024×768, 1440×900; assertions for no horizontal scroll, tap targets ≥ 48 px in child UI, no overlapping controls on key screens; screenshots reviewed.
@@ -119,4 +119,17 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **ACCEPTANCE CRITERIA:** Notice, DPIA and implementation agree; inventory documented; gaps ticketed.
 **IMPLEMENTATION NOTES:** Evidence captured in `docs/PRIVACY_REVIEW.md`.
 **TESTING REQUIREMENTS:** Playwright assertion that all requests are same-origin in child flows.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+
+**TICKET ID:** TKT-101
+**TICKET TITLE:** Badge celebration fits small phones without scrolling
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-078
+
+**DESCRIPTION / OBJECTIVE:** At 360×640 the badge celebration is about 770 px tall: it scrolls to the focused button, so the title is above the window and "See my badges" below it (found in TKT-078; everything can be reached).
+**SCOPE:** Smaller art and spacing, or a side-by-side button row, on short screens.
+**ACCEPTANCE CRITERIA:** Title, badge and all buttons visible at 360×640 without scrolling; a layout check asserts it.
+**IMPLEMENTATION NOTES:** Check the break reminder screen at the same time.
+**TESTING REQUIREMENTS:** The layout check.
 **DEFINITION OF DONE:** Standard DoD.

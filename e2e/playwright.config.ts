@@ -21,6 +21,16 @@ import { WEB_URL } from "./config";
 const channel = process.env["E2E_CHROMIUM_CHANNEL"];
 const chromium = channel ? { channel } : {};
 
+/** The layout checks (TKT-078) run at these sizes only; the other projects leave them out. */
+const SIZES = [
+  { width: 360, height: 640 },
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1440, height: 900 },
+];
+const LAYOUT = /layout.spec.ts/;
+
 export default defineConfig({
   testDir: "./tests",
   outputDir: "./test-results",
@@ -42,9 +52,20 @@ export default defineConfig({
     video: "off",
   },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"], ...chromium } },
-    { name: "webkit", use: { ...devices["Desktop Safari"] } },
-    { name: "mobile-chrome", use: { ...devices["Pixel 7"], ...chromium } },
-    { name: "mobile-safari", use: { ...devices["iPhone 14"] } },
+    { name: "chromium", testIgnore: LAYOUT, use: { ...devices["Desktop Chrome"], ...chromium } },
+    { name: "webkit", testIgnore: LAYOUT, use: { ...devices["Desktop Safari"] } },
+    { name: "mobile-chrome", testIgnore: LAYOUT, use: { ...devices["Pixel 7"], ...chromium } },
+    { name: "mobile-safari", testIgnore: LAYOUT, use: { ...devices["iPhone 14"] } },
+    ...SIZES.map(({ width, height }) => ({
+      name: `size-${width}x${height}`,
+      testMatch: LAYOUT,
+      use: {
+        ...devices["Desktop Chrome"],
+        ...chromium,
+        viewport: { width, height },
+        // Phones and tablets are touched, not pointed at.
+        hasTouch: width < 1025,
+      },
+    })),
   ],
 });

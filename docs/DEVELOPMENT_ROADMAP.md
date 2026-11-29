@@ -15,7 +15,7 @@ Effort scale: **S** ≤ 2 h · **M** ~half day · **L** ~1 day (one focused engi
 | **M9 Deployment**                                                      | 14     | TKT-082–088 | Production environment live and verified; MVP sign-off                                                                                                                          |
 | **EPIC 15 Delight and Adaptive Learning** (added 2026-11-16, proposed) | 15     | TKT-089–099 | Richer colour and motion (Lottie, Framer Motion, Three.js) and the adaptive learning engine; scheduled inside M4 to M8 where each ticket is needed, not as a separate milestone |
 
-Total: 100 tickets (9 S, 69 M, 22 L — about 100 focused sessions, roughly 450 engineering hours). Priorities: 52 P0, 42 P1, 6 P2 (P0 is high because most work is foundational or on the critical path to the MVP journeys).
+Total: 101 tickets (10 S, 69 M, 22 L — about 100 focused sessions, roughly 450 engineering hours). Priorities: 52 P0, 42 P1, 7 P2 (P0 is high because most work is foundational or on the critical path to the MVP journeys).
 
 ## Implementation order (critical path)
 
