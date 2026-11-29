@@ -2,6 +2,7 @@
 
 import { RevealGroup, RevealItem } from "@/components/delight";
 import { QueryBoundary } from "@/components/shared/QueryBoundary";
+import { VisuallyHidden } from "@/components/shared/VisuallyHidden";
 import { useAudio } from "@/hooks/useAudio";
 
 import { useActiveChild } from "../children/ActiveChildProvider";
@@ -19,17 +20,17 @@ function BadgeCard({ reward }: { reward: ShelfReward }) {
     <button
       type="button"
       data-earned={earned ? "true" : "false"}
-      aria-label={earned ? `${reward.title}, earned` : "A badge to find"}
       onClick={() => void play({ text: words })}
       className="flex w-full cursor-pointer touch-manipulation flex-col items-center gap-2 rounded-card bg-surface p-4 text-center shadow-card"
     >
       <BadgeArt iconKey={reward.iconKey} size={104} locked={!earned} glow={earned} />
       <span className="font-heading text-kid-body font-bold text-fg">
         {earned ? reward.title : "A badge to find"}
-      </span>
+      </span>{" "}
       <span className="font-heading text-kid-body text-fg-muted">
         {earned ? reward.description : LOCKED_HINT}
       </span>
+      {earned ? <VisuallyHidden> Earned</VisuallyHidden> : null}
     </button>
   );
 }

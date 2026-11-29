@@ -92,6 +92,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Browser tests for the things that go wrong (taken email, wrong password and the pause after too many tries, expired sessions, password reset by email, the six-child limit, another family's child, the server being unreachable, the grown-ups gate, the break reminder, reduced motion) and for finishing every game by tap, keyboard and drag, on Chromium and WebKit, desktop and phone (TKT-075).
 - Fixed: removed an out-of-date entry from a security header that made current Chrome and Edge print a warning on every page (found by the new console check, TKT-075).
 - A test of every address the API has, proving one family cannot see or change another's data; adding an address without saying who may use it now fails the tests (TKT-076).
+- Accessibility audit: automated scans of every page and its dialogs and games, a keyboard-only journey and a check that child screens stay still when movement is switched off; results and gaps in docs/ACCESSIBILITY.md (TKT-077).
+- Fixed: badge cards and the "Download data" button now have spoken names that include their visible words; the keyboard no longer loses its place after answering in a game or at the grown-ups question (TKT-077).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

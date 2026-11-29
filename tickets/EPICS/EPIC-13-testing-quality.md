@@ -58,7 +58,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-077
 **TICKET TITLE:** Accessibility audit and fixes
-**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-075
+**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** DONE · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-075
 
 **DESCRIPTION / OBJECTIVE:** Verify NFR-3.
 **NOTE (delight and adaptive learning, added 2026-11-16):** Include the new motion, animation and 3D screens: calm mode, keyboard control of 3D scenes, text alternatives, and the photosensitivity checklist (TKT-099).

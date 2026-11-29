@@ -151,7 +151,7 @@ describe("ChildrenPage", () => {
       const spy = vi.spyOn(saveFile, "saveJson").mockImplementation(() => undefined);
       post.mockResolvedValue({ format: "littlesteps-export-v1" });
       renderPage();
-      await userEvent.click(await screen.findByRole("button", { name: "Download Kid 2's data" }));
+      await userEvent.click(await screen.findByRole("button", { name: "Download data for Kid 2" }));
       const dialog = await screen.findByRole("dialog", { name: "Download Kid 2's data" });
       await userEvent.type(within(dialog).getByLabelText(/Your password/), "my-password-1");
       await userEvent.click(within(dialog).getByRole("button", { name: "Download" }));
@@ -167,7 +167,7 @@ describe("ChildrenPage", () => {
       const spy = vi.spyOn(saveFile, "saveJson").mockImplementation(() => undefined);
       post.mockRejectedValue(wrongPassword());
       renderPage();
-      await userEvent.click(await screen.findByRole("button", { name: "Download Kid 1's data" }));
+      await userEvent.click(await screen.findByRole("button", { name: "Download data for Kid 1" }));
       const dialog = await screen.findByRole("dialog");
       await userEvent.type(within(dialog).getByLabelText(/Your password/), "nope");
       await userEvent.click(within(dialog).getByRole("button", { name: "Download" }));

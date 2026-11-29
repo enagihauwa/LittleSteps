@@ -8,9 +8,27 @@ import { activityOf, allLessons, METHODS, playActivity } from "../fixtures/games
  * replace a person with a keyboard or a screen reader: see docs/ACCESSIBILITY.md.
  */
 test.describe("accessibility scan", () => {
+  // Many pages, each waited for and scanned, in one test.
+  test.describe.configure({ timeout: 240_000 });
+
   test.beforeEach(async ({ page }) => {
     // Movement off, so nothing is measured half faded in.
     await page.emulateMedia({ reducedMotion: "reduce" });
+  });
+
+  test("the scanner notices faults (so a clean result means something)", async ({ page }) => {
+    const a11y = createScanner(page);
+    await page.goto("/");
+    await page.getByRole("main").evaluate((main) => {
+      main.insertAdjacentHTML(
+        "beforeend",
+        '<p style="color:#bbb;background:#fff">Faint words</p><button type="button"></button>',
+      );
+    });
+    await a11y.scan("a page with two planted faults");
+    expect(a11y.findings.map((f) => f.rule)).toEqual(
+      expect.arrayContaining(["color-contrast", "button-name"]),
+    );
   });
 
   test("public pages and account forms", async ({ page }, testInfo) => {
@@ -82,7 +100,7 @@ test.describe("accessibility scan", () => {
     await a11y.scan("add child dialog");
     await page.getByRole("dialog").getByRole("button", { name: "Add child" }).click();
     await a11y.scan("add child dialog with errors");
-    for (const name of ["Edit Mia", "Download Mia's data", "Delete Mia"]) {
+    for (const name of ["Edit Mia", "Download data for Mia", "Delete Mia"]) {
       await page.goto("/children");
       await page.getByRole("button", { name }).click();
       await expect(page.getByRole("dialog")).toBeVisible();
@@ -130,8 +148,6 @@ test.describe("accessibility scan", () => {
     parent,
   }, testInfo) => {
     void parent;
-    test.slow();
-    test.setTimeout(240_000);
     const a11y = createScanner(page);
     const child = await createChild(context.request, "Max", "AGE_5");
     const lessons = await allLessons(context.request, child.id);

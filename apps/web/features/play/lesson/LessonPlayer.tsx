@@ -3,7 +3,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { Celebration, PageTransition } from "@/components/delight";
 import { AudioButton } from "@/components/shared/AudioButton";
@@ -14,6 +14,7 @@ import { useBreakReminder } from "@/features/break/BreakReminder";
 import { BadgeReveal } from "@/features/rewards/BadgeReveal";
 import type { Reward } from "@/features/rewards/rewardsData";
 import { useCelebration } from "@/hooks/useCelebration";
+import { useKeepFocus } from "@/hooks/useKeepFocus";
 import { queryKeys } from "@/lib/query/query-keys";
 import { categoryHref, childHome, rewardsHref } from "@/lib/routes";
 import { isApiError } from "@/services/api-error";
@@ -117,6 +118,7 @@ function Player({
   const { celebration, celebrate, clear } = useCelebration();
   const queryClient = useQueryClient();
   const { atBoundary } = useBreakReminder();
+  const keepFocus = useKeepFocus<HTMLDivElement>();
   // One recorder for this play of the lesson: it keeps results that could not be saved yet.
   const [recorder] = useState(
     () =>
@@ -203,8 +205,21 @@ function Player({
     setDone(false);
   }
 
+  // One box that stays while its contents change, so the keyboard's place is not lost.
+  const inBox = (children: ReactNode) => (
+    <div
+      ref={keepFocus}
+      tabIndex={-1}
+      role="group"
+      aria-label={lesson.title}
+      className="flex flex-col gap-5"
+    >
+      {children}
+    </div>
+  );
+
   if (done) {
-    return (
+    return inBox(
       <div className="flex flex-col items-center gap-5 text-center">
         <h1 className="font-heading text-kid-heading font-bold">Lesson complete!</h1>
         {reveal.length > 0 ? (
@@ -263,12 +278,12 @@ function Player({
             Back to lessons
           </Link>
         </div>
-      </div>
+      </div>,
     );
   }
 
   if (!current) return null;
-  return (
+  return inBox(
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-heading text-kid-title font-bold">{lesson.title}</h1>
@@ -295,7 +310,7 @@ function Player({
           Stop for now
         </Link>
       </div>
-    </>
+    </>,
   );
 }
 

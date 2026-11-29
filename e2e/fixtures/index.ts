@@ -78,6 +78,21 @@ interface Fixtures {
 }
 
 export const test = base.extend<Fixtures>({
+  // The test browsers stay quiet: the app's own "sound off" setting is switched on, so a run does
+  // not talk and chime from the developer's speakers. E2E_SOUND=1 lets it be heard.
+  context: async ({ context }, use) => {
+    if (!process.env["E2E_SOUND"]) {
+      await context.addInitScript(() => {
+        try {
+          window.localStorage.setItem("ls.soundMuted", "true");
+        } catch {
+          // A blank page has no storage; there is nothing to play there either.
+        }
+      });
+    }
+    await use(context);
+  },
+
   newParent: async ({ request }, use) => {
     const parent = uniqueParent();
     await use(parent);

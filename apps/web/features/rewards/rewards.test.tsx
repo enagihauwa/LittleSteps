@@ -118,9 +118,9 @@ describe("the rewards shelf", () => {
     renderWithChild(<RewardsShelf />);
     expect(await screen.findByRole("heading", { name: "My badges" })).toBeInTheDocument();
     expect(screen.getByText(`You found 2 of ${SEED_REWARDS.length} badges!`)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "First lesson!, earned" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^First lesson!.*Earned$/ })).toBeInTheDocument();
     expect(screen.getByText("You finished your very first lesson.")).toBeInTheDocument();
-    const locked = screen.getAllByRole("button", { name: "A badge to find" });
+    const locked = screen.getAllByRole("button", { name: /^A badge to find Keep playing/ });
     expect(locked).toHaveLength(SEED_REWARDS.length - 2);
     expect(screen.getAllByText(LOCKED_HINT).length).toBe(locked.length);
   });
@@ -138,11 +138,11 @@ describe("the rewards shelf", () => {
     const user = userEvent.setup();
     shelf = shelfOf(["first-lesson"]);
     renderWithChild(<RewardsShelf />);
-    await user.click(await screen.findByRole("button", { name: "First lesson!, earned" }));
+    await user.click(await screen.findByRole("button", { name: /^First lesson!.*Earned$/ }));
     expect(play).toHaveBeenLastCalledWith({
       text: "First lesson!. You finished your very first lesson.",
     });
-    await user.click(screen.getAllByRole("button", { name: "A badge to find" })[0]!);
+    await user.click(screen.getAllByRole("button", { name: /^A badge to find Keep playing/ })[0]!);
     expect(play).toHaveBeenLastCalledWith({ text: LOCKED_HINT });
   });
 

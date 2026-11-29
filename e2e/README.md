@@ -80,4 +80,6 @@ Playwright keeps a **trace** (timeline, network, DOM snapshots), a **screenshot*
 
 ## Settings (environment variables)
 
-`E2E_API_PORT`, `E2E_WEB_PORT`, `E2E_KEEP_SERVERS`, `E2E_REUSE_SERVERS`, `E2E_ADMIN_DATABASE_URL`, `E2E_DATABASE_NAME`, `E2E_MAIL_SMTP_PORT`, `E2E_MAILPIT_URL`, `E2E_CHROMIUM_CHANNEL`. The defaults match `docker-compose.yml`.
+`E2E_API_PORT`, `E2E_WEB_PORT`, `E2E_KEEP_SERVERS`, `E2E_REUSE_SERVERS`, `E2E_ADMIN_DATABASE_URL`, `E2E_DATABASE_NAME`, `E2E_MAIL_SMTP_PORT`, `E2E_MAILPIT_URL`, `E2E_CHROMIUM_CHANNEL`, `E2E_SOUND`. The defaults match `docker-compose.yml`.
+
+The test browsers are **silent** (the app's own "sound off" setting is switched on); set `E2E_SOUND=1` to hear a run.

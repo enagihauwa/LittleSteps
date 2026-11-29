@@ -96,7 +96,7 @@ function ChildCard({
             <Button
               variant="ghost"
               onClick={onDownload}
-              aria-label={`Download ${child.nickname}'s data`}
+              aria-label={`Download data for ${child.nickname}`}
             >
               Download data
             </Button>

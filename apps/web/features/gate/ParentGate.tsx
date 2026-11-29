@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 
 import { Alert, Button } from "@/components/ui-parent";
+import { useKeepFocus } from "@/hooks/useKeepFocus";
 import { createChallenge } from "@/lib/parent-gate";
 import { ROUTES } from "@/lib/routes";
 
@@ -28,20 +29,28 @@ export function ParentGate({
   const [challenge, setChallenge] = useState(() => createChallenge());
   const [solved, setSolved] = useState(false);
   const [wrong, setWrong] = useState(false);
+  const keepFocus = useKeepFocus<HTMLDivElement>();
+
+  // The outer box stays while the question gives way to the button (the keyboard's place).
+  const inBox = (children: ReactNode) => (
+    <div ref={keepFocus} tabIndex={-1}>
+      {children}
+    </div>
+  );
 
   if (solved) {
-    return (
+    return inBox(
       <div className="flex flex-col gap-4">
         <p>{passedMessage}</p>
         <GateButton
           label={holdLabel}
           onDone={() => (onPassed ? onPassed() : router.push(ROUTES.settings))}
         />
-      </div>
+      </div>,
     );
   }
 
-  return (
+  return inBox(
     <form
       aria-label="Grown-ups only"
       onSubmit={(event) => event.preventDefault()}
@@ -73,6 +82,6 @@ export function ParentGate({
           ))}
         </div>
       </fieldset>
-    </form>
+    </form>,
   );
 }

@@ -24,6 +24,8 @@ export interface Finding {
 export function createScanner(page: Page) {
   const findings: Finding[] = [];
   const scanned: string[] = [];
+  /** Rules axe could not decide by itself: a person has to look. */
+  const needsReview = new Map<string, Set<string>>();
 
   /** Entrance animations change opacity, which would make contrast readings meaningless. */
   async function settle() {
@@ -40,6 +42,13 @@ export function createScanner(page: Page) {
     await settle();
     const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
     scanned.push(where);
+    for (const { id, nodes } of result.incomplete) {
+      for (const node of nodes) {
+        const why = [...node.any, ...node.all, ...node.none].map((c) => c.message).join("; ");
+        const key = `${id} | ${node.target.join(" ")} | ${why}`;
+        needsReview.set(key, (needsReview.get(key) ?? new Set()).add(where));
+      }
+    }
     for (const violation of result.violations) {
       findings.push({
         where,
@@ -55,10 +64,21 @@ export function createScanner(page: Page) {
     const dir = join(testInfo.config.rootDir, "..", "test-results", "a11y");
     mkdirSync(dir, { recursive: true });
     const name = `${testInfo.project.name}-${testInfo.title.replace(/[^a-z0-9]+/gi, "-")}.json`;
-    writeFileSync(join(dir, name), JSON.stringify({ scanned, findings }, null, 2));
+    writeFileSync(
+      join(dir, name),
+      JSON.stringify(
+        {
+          scanned,
+          findings,
+          needsReview: Object.fromEntries([...needsReview].map(([k, v]) => [k, [...v]])),
+        },
+        null,
+        2,
+      ),
+    );
     const blocking = findings.filter((f) => f.impact === "serious" || f.impact === "critical");
     expect(blocking, "serious or critical accessibility violations").toEqual([]);
   }
 
-  return { scan, report };
+  return { scan, report, findings };
 }
