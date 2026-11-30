@@ -141,7 +141,7 @@ describe("LoginForm", () => {
       renderForm();
       expect(screen.getByText("Checking your session")).toBeInTheDocument();
       await waitFor(() => expect(replace).toHaveBeenCalledWith("/settings"));
-      expect(post).toHaveBeenCalledWith("/auth/refresh");
+      expect(post).toHaveBeenCalledWith("/auth/refresh", undefined, { timeoutMs: 3000 });
     });
 
     it("shows the form when the session cannot be renewed", async () => {

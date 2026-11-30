@@ -41,10 +41,13 @@ export function LoginForm() {
   useEffect(() => {
     if (returnTo === null || refreshStarted.current) return;
     refreshStarted.current = true;
+    const safetyTimer = setTimeout(() => setChecking(false), 3000);
     apiClient
-      .post("/auth/refresh")
+      .post("/auth/refresh", undefined, { timeoutMs: 3000 })
       .then(() => router.replace(destination))
-      .catch(() => setChecking(false));
+      .catch(() => setChecking(false))
+      .finally(() => clearTimeout(safetyTimer));
+    return () => clearTimeout(safetyTimer);
   }, [returnTo, destination, router]);
 
   const login = useMutation({
