@@ -174,11 +174,7 @@ describe("password reset (real PostgreSQL)", () => {
         .set("X-LS-Client", "web")
         .set("Cookie", `${REFRESH_COOKIE}=${signedIn[REFRESH_COOKIE]?.value}`);
       expect(refresh.status).toBe(401);
-      expect(
-        (await db.prisma.refreshSession.findMany({ where: { parentId: parent.id } })).every(
-          (s) => s.revokedAt,
-        ),
-      ).toBe(true);
+      expect(await db.prisma.refreshSession.count({ where: { parentId: parent.id } })).toBe(0);
     });
 
     it("lifts a sign-in pause (the parent is not locked out of their own reset)", async () => {

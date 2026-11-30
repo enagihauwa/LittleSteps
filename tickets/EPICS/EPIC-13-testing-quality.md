@@ -112,7 +112,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-081
 **TICKET TITLE:** Privacy review
-**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-070, TKT-072
+**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-070, TKT-072
 
 **DESCRIPTION / OBJECTIVE:** Verify privacy claims match behaviour.
 **SCOPE:** Inspect network traffic (no third parties), cookies and storage inventory, logs for PII, DB fields vs notice, export/deletion behaviour, child UI for external links/tracking; update DPIA; list items requiring counsel.
@@ -171,4 +171,17 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **ACCEPTANCE CRITERIA:** Each finding fixed or accepted with a reason in the review.
 **IMPLEMENTATION NOTES:** Split if large.
 **TESTING REQUIREMENTS:** A regression test for each code change.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+
+**TICKET ID:** TKT-105
+**TICKET TITLE:** Privacy gaps found in review
+**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-081, TKT-082
+
+**DESCRIPTION / OBJECTIVE:** Close the gaps listed in docs/PRIVACY_REVIEW.md before real families use the app.
+**SCOPE:** Re-consent on a new notice version; change of email address; deletion of long-inactive accounts; retention for logs and backups; real contact address, hosting location and controller; notice wording for host access logs and the export; server error details in logs.
+**ACCEPTANCE CRITERIA:** Each gap built, or accepted by the owner with counsel's view recorded.
+**IMPLEMENTATION NOTES:** Split when planned. Notice changes need a new `POLICY_VERSIONS` entry and the owner's approval.
+**TESTING REQUIREMENTS:** Tests for each behaviour added.
 **DEFINITION OF DONE:** Standard DoD.

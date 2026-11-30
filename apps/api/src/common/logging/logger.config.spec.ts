@@ -55,7 +55,40 @@ describe("logger configuration", () => {
     }
   }
 
-  it("redacts credentials in request and response headers", async () => {
+  // Privacy review (TKT-081): the owner chose to keep nothing that identifies a family or device.
+  it("keeps only the action, the path with ids blanked, the result, the time and a request id", async () => {
+    const child = "7c1b0c4e-2f6a-4d0b-9a55-0b9d3f1e2a10";
+    const lines = await requestWithLogging(
+      `/api/v1/children/${child}/attempts/${child.toUpperCase()}/complete?x=1`,
+      {
+        "User-Agent": "Zorblax tablet",
+        "Accept-Language": "yo-NG",
+        "X-Forwarded-For": "203.0.113.77",
+        Referer: "http://localhost/children?note=private",
+      },
+    );
+    const raw = JSON.stringify(lines);
+
+    expect(lines[0]?.req).toEqual({
+      id: expect.any(String),
+      method: "GET",
+      url: "/api/v1/children/:id/attempts/:id/complete",
+    });
+    expect(lines[0]?.res).toEqual({ statusCode: 200 });
+    expect(lines[0]).toHaveProperty("responseTime");
+    for (const secret of [
+      child,
+      child.toUpperCase(),
+      "Zorblax",
+      "yo-NG",
+      "203.0.113.77",
+      "private",
+    ]) {
+      expect(raw).not.toContain(secret);
+    }
+  });
+
+  it("never writes credentials from request or response headers", async () => {
     const lines = await requestWithLogging("/api/v1/me", {
       Authorization: "Bearer top-secret-token",
       Cookie: "ls_at=secret-access; ls_rt=secret-refresh",
@@ -67,7 +100,6 @@ describe("logger configuration", () => {
     expect(raw).not.toContain("secret-access");
     expect(raw).not.toContain("secret-refresh");
     expect(raw).not.toContain("super-secret-refresh");
-    expect(raw).toContain("[redacted]");
   });
 
   it("logs the path without its query string", async () => {

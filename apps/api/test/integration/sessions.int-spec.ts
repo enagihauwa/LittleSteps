@@ -431,8 +431,7 @@ describe("sessions: login, refresh, logout (real PostgreSQL)", () => {
 
       // Now the legitimate newest token is dead too: everyone must log in again.
       expect((await bare("/api/v1/auth/refresh", { [REFRESH_COOKIE]: legit })).status).toBe(401);
-      const all = await rows(parent.id);
-      expect(all.every((row) => row.revokedAt !== null)).toBe(true);
+      expect(await rows(parent.id)).toEqual([]);
     });
 
     it("reuse in one family does not affect the parent's other sessions", async () => {
@@ -519,7 +518,7 @@ describe("sessions: login, refresh, logout (real PostgreSQL)", () => {
       expect(attribute(cleared[REFRESH_COOKIE], "Path")).toBe("/api/v1/auth");
       expect(attribute(cleared[ACCESS_COOKIE], "Path")).toBe("/");
 
-      expect((await rows(parent.id)).every((row) => row.revokedAt !== null)).toBe(true);
+      expect(await rows(parent.id)).toEqual([]);
       expect((await bare("/api/v1/auth/refresh", { [REFRESH_COOKIE]: refresh })).status).toBe(401);
     });
 
@@ -529,7 +528,7 @@ describe("sessions: login, refresh, logout (real PostgreSQL)", () => {
       await agent.post("/api/v1/auth/refresh");
       await agent.post("/api/v1/auth/refresh");
       expect((await agent.post("/api/v1/auth/logout")).status).toBe(204);
-      expect((await rows(parent.id)).every((row) => row.revokedAt !== null)).toBe(true);
+      expect(await rows(parent.id)).toEqual([]);
       expect((await agent.post("/api/v1/auth/refresh")).status).toBe(401);
     });
 

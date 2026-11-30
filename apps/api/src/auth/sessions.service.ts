@@ -18,7 +18,7 @@ export type RotationResult =
   | { status: "ok"; parentId: string; familyId: string; refresh: IssuedRefreshToken }
   /** Unknown token, or expired. */
   | { status: "invalid" }
-  /** An already-used (or logged-out) token came back: the whole family was revoked. */
+  /** An already-used token came back: the whole family was revoked. */
   | { status: "reused" };
 
 /**
@@ -98,30 +98,29 @@ export class SessionsService {
 
   /** Ends every session of a parent (password change, account deletion). */
   async revokeAllForParent(parentId: string): Promise<void> {
-    await this.prisma.refreshSession.updateMany({
-      where: { parentId, revokedAt: null },
-      data: { revokedAt: new Date() },
-    });
+    await this.prisma.refreshSession.deleteMany({ where: { parentId } });
   }
 
   /** Ends every session of a parent except one family (password change keeps the current login). */
   async revokeOthers(parentId: string, keepFamilyId: string): Promise<void> {
-    await this.prisma.refreshSession.updateMany({
-      where: { parentId, revokedAt: null, familyId: { not: keepFamilyId } },
-      data: { revokedAt: new Date() },
-    });
-  }
-
-  private async revokeFamily(familyId: string): Promise<void> {
-    await this.prisma.refreshSession.updateMany({
-      where: { familyId, revokedAt: null },
-      data: { revokedAt: new Date() },
+    await this.prisma.refreshSession.deleteMany({
+      where: { parentId, familyId: { not: keepFamilyId } },
     });
   }
 
   /**
-   * Deletes sessions whose 30 days are over. Revoked-but-not-yet-expired rows are KEPT: they are
-   * how a stolen, already-used token is recognised. Returns how many rows were removed.
+   * Ending a session removes its rows (the privacy notice says sign-in details are removed on
+   * logout, TKT-081). A token from a removed session is then simply unknown, which is refused
+   * just the same.
+   */
+  private async revokeFamily(familyId: string): Promise<void> {
+    await this.prisma.refreshSession.deleteMany({ where: { familyId } });
+  }
+
+  /**
+   * Deletes sessions whose 30 days are over. A retired token of a session still in use is KEPT
+   * until then: it is how a stolen, already-used token is recognised. Returns how many rows were
+   * removed.
    */
   async deleteExpired(now: Date = new Date()): Promise<number> {
     const result = await this.prisma.refreshSession.deleteMany({

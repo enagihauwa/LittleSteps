@@ -29,19 +29,19 @@ Legend: **Done** = implemented and tested · **Partly** = some of it · **Gap** 
 
 ## 3. Transparency (notice content)
 
-| The notice should say                                     | Where                                                      | Status                                                                                                                                               |
-| --------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| What is collected, about the parent and the child         | `/privacy` sections "What we keep about you / your child"  | Done (draft)                                                                                                                                         |
-| Why, and the basis                                        | "Why we use it" (consent)                                  | Done (draft); **Counsel** on the basis                                                                                                               |
-| Who receives it                                           | "No adverts, no tracking, no sharing"; the hosting service | Partly: **no provider is named yet**                                                                                                                 |
-| Where it is stored, and transfers abroad                  | "Where it is stored" (from configuration)                  | Gap: the hosting location is a placeholder until chosen (Q6)                                                                                         |
-| How long it is kept                                       | "How long we keep it"                                      | Partly: log and backup periods undefined (Q8)                                                                                                        |
-| The parent's rights and how to use them                   | "Your choices"                                             | Done (draft)                                                                                                                                         |
-| Who the controller is and how to contact them             | "Contact us" (address from configuration)                  | Gap: the controller is not named; the contact address is a fake placeholder (Q2)                                                                     |
-| Right to complain to the regulator                        | "Your choices"                                             | Done (draft)                                                                                                                                         |
-| Cookies and browser storage                               | "Cookies and this device"                                  | Done (draft)                                                                                                                                         |
-| Technical request logs (paths with child ids, user-agent) | **Not mentioned** in the notice                            | **Gap:** the notice should say what the server logs hold and for how long; fixing it means changing the text and bumping its version (not done here) |
-| Changes to the notice                                     | "Changes to this notice"                                   | Done (draft); see re-consent gap                                                                                                                     |
+| The notice should say                             | Where                                                      | Status                                                                                             |
+| ------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| What is collected, about the parent and the child | `/privacy` sections "What we keep about you / your child"  | Done (draft)                                                                                       |
+| Why, and the basis                                | "Why we use it" (consent)                                  | Done (draft); **Counsel** on the basis                                                             |
+| Who receives it                                   | "No adverts, no tracking, no sharing"; the hosting service | Partly: **no provider is named yet**                                                               |
+| Where it is stored, and transfers abroad          | "Where it is stored" (from configuration)                  | Gap: the hosting location is a placeholder until chosen (Q6)                                       |
+| How long it is kept                               | "How long we keep it"                                      | Partly: log and backup periods undefined (Q8)                                                      |
+| The parent's rights and how to use them           | "Your choices"                                             | Done (draft)                                                                                       |
+| Who the controller is and how to contact them     | "Contact us" (address from configuration)                  | Gap: the controller is not named; the contact address is a fake placeholder (Q2)                   |
+| Right to complain to the regulator                | "Your choices"                                             | Done (draft)                                                                                       |
+| Cookies and browser storage                       | "Cookies and this device"                                  | Done (draft)                                                                                       |
+| Technical request logs                            | Not mentioned; they hold no identifiers (TKT-081)          | Partly: the **host's** access logs (IP addresses) will need a sentence once hosting is chosen (Q8) |
+| Changes to the notice                             | "Changes to this notice"                                   | Done (draft); see re-consent gap                                                                   |
 
 ## 4. Rights of the parent (and, through them, the child)
 
@@ -60,22 +60,22 @@ Legend: **Done** = implemented and tested · **Partly** = some of it · **Gap** 
 
 ## 5. Security measures (technical and organisational)
 
-| Measure                                                        | Status | Where                                                                                                                          |
-| -------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Password hashing with a modern algorithm                       | Done   | Argon2id, TKT-022                                                                                                              |
-| Session security (httpOnly cookies, rotation, reuse detection) | Done   | TKT-023                                                                                                                        |
-| Rate limiting and login backoff                                | Done   | TKT-024. Shared per-IP bucket until the client address is forwarded: **Gap**, TKT-100                                          |
-| Access control and isolation between families                  | Done   | Ownership on every child route; route-by-route isolation suite (TKT-076)                                                       |
-| Re-authentication for sensitive actions                        | Done   | Change password, delete, export                                                                                                |
-| Transport encryption (HTTPS) and HSTS                          | Gap    | Depends on hosting. SECURITY.md section 10                                                                                     |
-| Browser protections (CSP, frame, referrer, permissions)        | Done   | TKT-071                                                                                                                        |
-| Input validation, no injection                                 | Done   | Global validation pipe; Prisma parameterised queries                                                                           |
-| Secrets management, no secrets in code or logs                 | Done   | Environment only; pino redaction                                                                                               |
-| Logging without credentials                                    | Partly | Credentials and `*.email` redacted; **logs do hold child ids in paths and user-agent headers** (DPIA 3.3). Retention undefined |
-| Encrypted backups, restore tested                              | Gap    | Host decision; TKT-088 verifies                                                                                                |
-| Multi-factor authentication                                    | Gap    | Not planned; counsel/owner to judge for the risk                                                                               |
-| Dependency and secret scanning                                 | Partly | CI work in the testing epic                                                                                                    |
-| Staff access control and confidentiality                       | Gap    | No staff beyond the owner yet; procedure needed if that changes                                                                |
+| Measure                                                        | Status | Where                                                                                                                      |
+| -------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Password hashing with a modern algorithm                       | Done   | Argon2id, TKT-022                                                                                                          |
+| Session security (httpOnly cookies, rotation, reuse detection) | Done   | TKT-023                                                                                                                    |
+| Rate limiting and login backoff                                | Done   | TKT-024. Shared per-IP bucket until the client address is forwarded: **Gap**, TKT-100                                      |
+| Access control and isolation between families                  | Done   | Ownership on every child route; route-by-route isolation suite (TKT-076)                                                   |
+| Re-authentication for sensitive actions                        | Done   | Change password, delete, export                                                                                            |
+| Transport encryption (HTTPS) and HSTS                          | Gap    | Depends on hosting. SECURITY.md section 10                                                                                 |
+| Browser protections (CSP, frame, referrer, permissions)        | Done   | TKT-071                                                                                                                    |
+| Input validation, no injection                                 | Done   | Global validation pipe; Prisma parameterised queries                                                                       |
+| Secrets management, no secrets in code or logs                 | Done   | Environment only; pino redaction                                                                                           |
+| Logging without credentials                                    | Done   | No headers, query strings or ids in request logs (TKT-081, tested). Server error details and retention are open (DPIA 3.3) |
+| Encrypted backups, restore tested                              | Gap    | Host decision; TKT-088 verifies                                                                                            |
+| Multi-factor authentication                                    | Gap    | Not planned; counsel/owner to judge for the risk                                                                           |
+| Dependency and secret scanning                                 | Partly | CI work in the testing epic                                                                                                |
+| Staff access control and confidentiality                       | Gap    | No staff beyond the owner yet; procedure needed if that changes                                                            |
 
 ## 6. Organisational and regulatory
 

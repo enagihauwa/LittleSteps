@@ -109,10 +109,7 @@ export class PasswordResetService {
       });
       if (won.count !== 1) return false;
       await tx.parent.update({ where: { id: row.parentId }, data: { passwordHash } });
-      await tx.refreshSession.updateMany({
-        where: { parentId: row.parentId, revokedAt: null },
-        data: { revokedAt: new Date() },
-      });
+      await tx.refreshSession.deleteMany({ where: { parentId: row.parentId } });
       await tx.passwordResetToken.deleteMany({ where: { parentId: row.parentId, usedAt: null } });
       return true;
     });

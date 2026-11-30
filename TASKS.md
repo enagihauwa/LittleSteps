@@ -2,7 +2,7 @@
 
 Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-11-30.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–079 and TKT-089–093 DONE (Epics 01–12 complete); TKT-080 BLOCKED on one open finding (tickets/BLOCKED.md); next: TKT-081.**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–079 and TKT-089–093 DONE (Epics 01–12 complete); TKT-080 BLOCKED on one open finding (tickets/BLOCKED.md); TKT-081 DONE; next: TKT-082 (needs your hosting decision).**
 
 | Milestone     | Epic                                   | Tickets               | Done   | Status      |
 | ------------- | -------------------------------------- | --------------------- | ------ | ----------- |
@@ -18,10 +18,10 @@ Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`
 | M6            | 10 Rewards                             | 061–063 (3)           | 3      | Done        |
 | M7            | 11 Parent Dashboard                    | 064–068 (5)           | 5      | Done        |
 | M8            | 12 Privacy & Child Safety              | 069–072 (4)           | 4      | Done        |
-| M8            | 13 Testing & Quality                   | 073–081, 101–104 (13) | 7      | In progress |
+| M8            | 13 Testing & Quality                   | 073–081, 101–105 (14) | 8      | In progress |
 | M9            | 14 Deployment                          | 082–088 (7)           | 0      | Backlog     |
 | M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11)          | 5      | In progress |
-|               | **Total**                              | **104**               | **84** |             |
+|               | **Total**                              | **105**               | **85** |             |
 
 ## Planning deliverables
 
@@ -32,6 +32,6 @@ Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`
 - [x] Design system requirements — `docs/DESIGN_SYSTEM.md`
 - [x] Security/privacy plan — `docs/SECURITY.md`
 - [x] Roadmap — `docs/DEVELOPMENT_ROADMAP.md`
-- [x] Ticket backlog (104 tickets, including EPIC 15 added 2026-11-16) — `tickets/`
+- [x] Ticket backlog (105 tickets, including EPIC 15 added 2026-11-16) — `tickets/`
 - [x] README, AGENTS, CLAUDE, CHANGELOG
 - [x] User approval of plan (2026-11-13); open questions Q1–Q7 proceed on proposed defaults until answered

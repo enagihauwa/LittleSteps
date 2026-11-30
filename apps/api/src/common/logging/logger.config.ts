@@ -22,6 +22,13 @@ export const REDACT_PATHS = [
   "*.email",
 ];
 
+const ID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+
+/** The path without its query string and with every id replaced by ":id". */
+export function loggablePath(url: string): string {
+  return (url.split("?")[0] ?? "").replace(ID, ":id");
+}
+
 export interface LoggerSettings {
   level: string;
   pretty: boolean;
@@ -33,18 +40,16 @@ export function buildPinoHttpOptions(settings: LoggerSettings): PinoHttpOptions 
     level: settings.level,
     genReqId: (req: IncomingMessage, res: ServerResponse) => resolveRequestId(req, res),
     redact: { paths: REDACT_PATHS, censor: "[redacted]" },
+    // A request is logged as what was done and how it went, and nothing about who did it
+    // (TKT-081, the owner's decision): no headers, so no device, language, referrer or client
+    // address; no query string; and ids in the path are blanked, so no child can be picked out.
     serializers: {
-      // Log the path only: query strings can carry tokens or identifiers.
-      req: (req: { id: unknown; method: string; url: string; headers: unknown }) => ({
+      req: (req: { id: unknown; method: string; url: string }) => ({
         id: req.id,
         method: req.method,
-        url: req.url.split("?")[0],
-        headers: req.headers,
+        url: loggablePath(req.url),
       }),
-      res: (res: { statusCode: number; headers?: unknown }) => ({
-        statusCode: res.statusCode,
-        headers: res.headers,
-      }),
+      res: (res: { statusCode: number }) => ({ statusCode: res.statusCode }),
     },
     customLogLevel: (_req, res, err) => {
       if (err || res.statusCode >= 500) return "error";
