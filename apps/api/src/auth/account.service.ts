@@ -6,6 +6,7 @@ import type { ParentDto } from "../users/parent.dto";
 import { UsersService } from "../users/users.service";
 import { LoginBackoff } from "./login-backoff.service";
 import { PasswordHasher } from "./password-hasher.service";
+import { PasswordResetService } from "./password-reset.service";
 import { SessionsService } from "./sessions.service";
 
 /** Wrong password on a sensitive action. 403, not 401: a 401 would make the web app try to refresh. */
@@ -19,6 +20,7 @@ export class AccountService {
     private readonly hasher: PasswordHasher,
     private readonly sessions: SessionsService,
     private readonly backoff: LoginBackoff,
+    private readonly passwordReset: PasswordResetService,
   ) {}
 
   /** A valid token can outlive its account for up to 15 minutes; treat that as logged out. */
@@ -60,7 +62,10 @@ export class AccountService {
     return parent;
   }
 
-  /** Changes the password and ends every other session; the current one stays signed in. */
+  /**
+   * Changes the password and ends every other session; the current one stays signed in. A reset
+   * link asked for earlier stops working too: whoever holds it must not undo this change.
+   */
   async changePassword(
     parentId: string,
     input: { currentPassword: string; newPassword: string },
@@ -77,6 +82,7 @@ export class AccountService {
     if (problem) throw new ValidationFailedException([{ field: "newPassword", message: problem }]);
 
     await this.users.updatePasswordHash(parentId, await this.hasher.hash(input.newPassword));
+    await this.passwordReset.cancelLinks(parentId);
     await this.sessions.revokeOthers(parentId, currentSessionId);
   }
 

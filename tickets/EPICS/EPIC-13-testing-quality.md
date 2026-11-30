@@ -99,7 +99,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-080
 **TICKET TITLE:** Security review
-**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-076, TKT-071
+**EPIC:** 13 · **PRIORITY:** P0 · **STATUS:** BLOCKED · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-076, TKT-071
 
 **DESCRIPTION / OBJECTIVE:** Pre-launch security assessment.
 **SCOPE:** OWASP ASVS L1 checklist walk-through; auth/session/cookie review; dependency audit (`pnpm audit`) and fixes; secret scan across history; rate-limit verification; header scan; error leakage review; injection and XSS review; run the `/security-review` skill; findings table in `docs/SECURITY_REVIEW.md`.
@@ -158,4 +158,17 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **ACCEPTANCE CRITERIA:** Child routes within 200 KB, or the budget in NFR-4 revised with the owner.
 **IMPLEMENTATION NOTES:** Measure before and after with the scripts in `e2e/perf/`; see docs/PERFORMANCE.md.
 **TESTING REQUIREMENTS:** The measurements, and the existing browser tests.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+
+**TICKET ID:** TKT-104
+**TICKET TITLE:** Security review follow-ups
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-080
+
+**DESCRIPTION / OBJECTIVE:** Close the low findings of docs/SECURITY_REVIEW.md (F-07, F-08, F-11, F-12, F-14, F-15, F-16).
+**SCOPE:** Upgrade or override the flagged packages (with the development servers stopped); email on password change and reset; consider a breached-password check (needs the owner's approval if it calls an outside service); generic message for a bad request body and no values in logged database errors; development API on this computer only; pin CI actions to commits and decide whether the audit should fail the build.
+**ACCEPTANCE CRITERIA:** Each finding fixed or accepted with a reason in the review.
+**IMPLEMENTATION NOTES:** Split if large.
+**TESTING REQUIREMENTS:** A regression test for each code change.
 **DEFINITION OF DONE:** Standard DoD.

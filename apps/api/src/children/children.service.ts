@@ -1,5 +1,10 @@
 import { LIMITS } from "@littlesteps/shared";
-import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from "@nestjs/common";
 
 import { Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
@@ -53,7 +58,13 @@ export class ChildrenService {
     return this.nicknameConflictAware(() =>
       this.prisma.$transaction(async (tx) => {
         // Lock the parent row so two simultaneous requests cannot both pass the limit check.
-        await tx.$queryRaw`SELECT id FROM "Parent" WHERE id = ${parentId}::uuid FOR UPDATE`;
+        const locked = await tx.$queryRaw<
+          unknown[]
+        >`SELECT id FROM "Parent" WHERE id = ${parentId}::uuid FOR UPDATE`;
+        // An access token can outlive its account by up to 15 minutes: that is logged out.
+        if (locked.length === 0) {
+          throw new UnauthorizedException({ message: "Please log in", code: "UNAUTHENTICATED" });
+        }
         const count = await tx.child.count({ where: { parentId } });
         if (count >= LIMITS.MAX_CHILDREN_PER_PARENT) {
           throw new ConflictException({ message: CHILD_LIMIT_MESSAGE, code: "CONFLICT" });

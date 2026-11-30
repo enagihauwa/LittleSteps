@@ -1,6 +1,7 @@
 import { ConfigService } from "@nestjs/config";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import cookieParser from "cookie-parser";
+import type { NextFunction, Request, Response } from "express";
 import helmet from "helmet";
 import { Logger } from "nestjs-pino";
 
@@ -32,6 +33,12 @@ export function configureApp(app: NestExpressApplication): void {
       referrerPolicy: { policy: "no-referrer" },
     }),
   );
+  // Answers carry family data, so nothing may keep them. Routes whose content is the same for
+  // everyone say otherwise with their own header.
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader("Cache-Control", "no-store");
+    next();
+  });
   app.use(cookieParser());
   app.useBodyParser("json", { limit: MAX_BODY_SIZE });
 

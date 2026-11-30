@@ -120,6 +120,11 @@ export class PasswordResetService {
     this.backoff.succeeded(row.parent.email);
   }
 
+  /** Throws away the parent's unused links (the password was changed another way). */
+  async cancelLinks(parentId: string): Promise<void> {
+    await this.prisma.passwordResetToken.deleteMany({ where: { parentId, usedAt: null } });
+  }
+
   /** Housekeeping: removes links that have expired. Returns how many. */
   async deleteExpired(now: Date = new Date()): Promise<number> {
     const result = await this.prisma.passwordResetToken.deleteMany({

@@ -97,6 +97,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Layout checks of every screen at five sizes from a small phone to a desktop, with a checklist for real devices (TKT-078).
 - Fixed: long nicknames no longer push the child home sideways; child card buttons no longer spill over the next card on tablets; the delete-profile password box is wide enough on phones; the badge and break-reminder screens can be scrolled to their top on small phones (TKT-078).
 - Performance measured, with scripts to repeat it and a report in docs/PERFORMANCE.md: the API meets its target, child screens miss theirs (TKT-102, TKT-103); each game's code is now loaded only when a lesson needs it (TKT-079).
+- Security review written up in docs/SECURITY_REVIEW.md, with one high finding still open (the shared rate limit, TKT-100) (TKT-080).
+- Fixed: changing the password now cancels earlier reset links; reset emails require an encrypted connection in production; API answers are marked not to be stored; adding a child after the account was deleted asks to log in instead of failing (TKT-080).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

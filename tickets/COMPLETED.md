@@ -788,3 +788,10 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Results:** web 1642 tests passed; lint, typecheck and formatting clean. Full browser run (all 9 projects): 174 passed, 9 skipped, **30 failed**. 27 were my change exposing a race in the tests, which counted a game's pieces before its code had arrived (fixed: the helpers wait for "Loading" to go); the other 3 were timeouts on an overloaded machine (the run took 46 minutes against about 22). All 30 then **passed**, one at a time. The full run was not repeated after that test fix.
 - **Honest limits:** one busy laptop with little free memory, no real phone or network; front-end timings moved by a second or more between identical runs. "Expected load" (10 at once) is my assumption. No Lighthouse job in CI (the ticket says Lighthouse CI): timings on shared runners would be too noisy to gate on. A chunk that fails to load shows the child's general error screen; that path has no test.
 - **Next:** TKT-080 (security review).
+
+## TKT-080 — Security review (2026-11-30): written, ticket BLOCKED
+
+- **Not completed:** the acceptance criterion "no open critical or high findings" is **not met**. F-01 (all visitors share one rate limit behind the web proxy) is high and waits for the hosting decision (TKT-082, TKT-100). Recorded in tickets/BLOCKED.md for the owner.
+- **Done:** docs/SECURITY_REVIEW.md (16 findings and what was checked); fixed F-02 (reset link survived a password change), F-03 (reset email could be sent unencrypted in production), F-05 (no Cache-Control on API answers), F-06 (500 for a deleted account's token), each with a test seen to fail first. Follow-ups: TKT-104.
+- **Results:** API 46 suites, 717 tests passed; typecheck and lint clean; 19 account, journey and child-area browser tests passed on Chromium.
+- **Honest limits:** reviewed by the assistant that wrote much of the code, by area rather than ASVS item by item; not a penetration test; the /security-review command could not run (no git remote); gitleaks has never run (no CI run yet).

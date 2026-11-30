@@ -1,6 +1,6 @@
 # Blocked
 
-_No tickets blocked._
+TKT-080 — the review is written and its other findings fixed, but one **high** finding is open (F-01: all visitors share one rate limit behind the web proxy), and the ticket requires none — 2026-11-30 — either build TKT-100 after the hosting decision (TKT-082), or the owner accepts F-01 as a tracked launch blocker and TKT-080 is closed — owner
 
 ## Known upcoming decision dependencies (not yet blockers)
 

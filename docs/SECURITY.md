@@ -75,6 +75,8 @@ No passwords, tokens, cookies or email addresses in logs (pino redaction). Child
 
 Dependency audit and secret scanning in CI; Dependabot or equivalent; code review checklist in AGENTS.md; security review (TKT-080) and privacy review (TKT-081) before MVP sign-off.
 
+The review of November 2026 and its open findings are in [SECURITY_REVIEW.md](SECURITY_REVIEW.md).
+
 ## 9. Incident response (outline)
 
 Detect → contain (revoke sessions, rotate secrets) → assess scope → notify affected parents and regulator as required → remediate → post-incident review. Full runbook in TKT-088.

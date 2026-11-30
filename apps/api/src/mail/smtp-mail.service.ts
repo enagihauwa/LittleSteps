@@ -16,10 +16,15 @@ export class SmtpMailService extends MailService {
     const user = config.get("MAIL_USER", { infer: true });
     const pass = config.get("MAIL_PASSWORD", { infer: true });
     this.from = config.get("MAIL_FROM", { infer: true });
+    const secure = config.get("MAIL_SECURE", { infer: true });
+    // Reset links must never cross the network in clear text: in production a server that is not
+    // already speaking TLS has to switch to it (STARTTLS), or nothing is sent.
+    const requireTLS = !secure && config.get("NODE_ENV", { infer: true }) === "production";
     this.transport = createTransport({
       host: config.get("MAIL_HOST", { infer: true }),
       port: config.get("MAIL_PORT", { infer: true }),
-      secure: config.get("MAIL_SECURE", { infer: true }),
+      secure,
+      ...(requireTLS ? { requireTLS } : {}),
       ...(user && pass ? { auth: { user, pass } } : {}),
       connectionTimeout: 5000,
       socketTimeout: 10_000,

@@ -286,4 +286,22 @@ describe("password reset (real PostgreSQL)", () => {
       await strict.close();
     }
   });
+
+  // Security review (TKT-080).
+  it("a link asked for before the password was changed no longer works", async () => {
+    const parent = await db.make.parent();
+    const token = await linkFor(parent.email);
+    const signedIn = await t.loginAs(parent);
+    const changed = await signedIn
+      .post("/api/v1/me/change-password")
+      .send({ currentPassword: TEST_PASSWORD, newPassword: "otters-juggle-green-apples-7" });
+    expect(changed.status).toBe(204);
+
+    const res = await confirm(token);
+
+    expect(res.status).toBe(400);
+    expect(res.body.details[0].field).toBe("token");
+    expect((await login(parent.email, "otters-juggle-green-apples-7")).status).toBe(200);
+    expect((await login(parent.email, NEW_PASSWORD)).status).toBe(401);
+  });
 });

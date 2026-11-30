@@ -1,4 +1,4 @@
-# Backlog — ordered index (103 tickets)
+# Backlog — ordered index (104 tickets)
 
 Full ticket text: `tickets/EPICS/`. Order = recommended implementation order (dependencies first). Status here mirrors the epic files; only TKT-001 is READY until the plan is approved.
 Effort: S/M/L · Priority: P0–P3.
@@ -95,7 +95,7 @@ Effort: S/M/L · Priority: P0–P3.
 | 88    | TKT-078 | Responsive layout checks                                                     | 13   | P2  | M      | 075                     | DONE    |
 | 89    | TKT-079 | Performance checks                                                           | 13   | P2  | M      | 075                     | DONE    |
 | 90    | TKT-099 | Motion, 3D and animation QA (performance, low-end devices, photosensitivity) | 15   | P1  | M      | 079, 092, 097           | BACKLOG |
-| 91    | TKT-080 | Security review                                                              | 13   | P0  | L      | 076, 071                | BACKLOG |
+| 91    | TKT-080 | Security review                                                              | 13   | P0  | L      | 076, 071                | BLOCKED |
 | 92    | TKT-081 | Privacy review                                                               | 13   | P0  | M      | 070, 072                | BACKLOG |
 | 93    | TKT-082 | Hosting decision and production config                                       | 14   | P0  | M      | 005 + **user decision** | BACKLOG |
 | 94    | TKT-100 | Trusted client-address forwarding (web proxy to API)                         | 04   | P0  | M      | 024, 082                | BACKLOG |
@@ -108,5 +108,6 @@ Effort: S/M/L · Priority: P0–P3.
 | 101   | TKT-101 | Badge celebration fits small phones without scrolling                        | 13   | P2  | S      | 078                     | BACKLOG |
 | 102   | TKT-102 | Child screens show their content and answer taps sooner                      | 13   | P1  | L      | 079                     | BACKLOG |
 | 103   | TKT-103 | Smaller JavaScript on child screens                                          | 13   | P2  | M      | 079                     | BACKLOG |
+| 104   | TKT-104 | Security review follow-ups                                                   | 13   | P2  | M      | 080                     | BACKLOG |
 
 Notes: **EPIC 15 (TKT-089 to TKT-099, added 2026-11-16)** adds motion, Lottie, Three.js and the adaptive learning engine; its tickets are placed where they are needed (after TKT-034, TKT-041, TKT-043, TKT-059, TKT-068 and TKT-079) and are PROPOSED until the owner confirms; TKT-094 has an approval gate (new child learning data). Parallelisable work (e.g. 037–041 with renderers, 069–072 with feature work, 082 decision gathering) is described in DEVELOPMENT_ROADMAP.md.

@@ -74,6 +74,16 @@ describe("SmtpMailService", () => {
     expect(mockedCreate.mock.calls[1]?.[0]).not.toHaveProperty("auth");
   });
 
+  // Security review (TKT-080): a reset link must never cross the network unencrypted.
+  it("in production, refuses to send without TLS (STARTTLS required when not already TLS)", () => {
+    new SmtpMailService(config({ ...base, NODE_ENV: "production" }));
+    expect(mockedCreate.mock.calls[0]?.[0]).toMatchObject({ secure: false, requireTLS: true });
+    new SmtpMailService(config({ ...base, NODE_ENV: "production", MAIL_SECURE: true }));
+    expect(mockedCreate.mock.calls[1]?.[0]).toMatchObject({ secure: true });
+    new SmtpMailService(config({ ...base, NODE_ENV: "development" }));
+    expect(mockedCreate.mock.calls[2]?.[0]).not.toHaveProperty("requireTLS");
+  });
+
   it("sends from the configured address with text and optional HTML", async () => {
     const service = new SmtpMailService(config(base));
     await service.send({ to: "a@b.test", subject: "S", text: "T", html: "<p>T</p>" });
