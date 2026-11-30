@@ -6,7 +6,7 @@ Standard DoD: see [../README.md](../README.md). **Hosting providers, region and 
 
 **TICKET ID:** TKT-082
 **TICKET TITLE:** Hosting decision and production configuration
-**EPIC:** 14 · **PRIORITY:** P0 · **STATUS:** IN PROGRESS · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-005 (decision input needed from user)
+**EPIC:** 14 · **PRIORITY:** P0 · **STATUS:** BLOCKED · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-005 (decision input needed from user)
 
 **DESCRIPTION / OBJECTIVE:** Choose providers and define config.
 **SCOPE:** Options memo (web, API, Postgres, email; cost, region/latency for Nigeria, data-residency implications), user approval, production env var inventory in `docs/DEPLOYMENT.md`, secret generation procedure, domain/TLS plan, cookie domain and rewrite target decisions.
