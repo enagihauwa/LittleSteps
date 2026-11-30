@@ -1,5 +1,6 @@
 import { ACTIVITY_TYPES, validateContent } from "@littlesteps/shared";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
+import { Suspense } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { SEED_CONTENT } from "../../../../../prisma/seed-data";
@@ -111,14 +112,19 @@ describe("the seeded content and the renderers (the integration pass)", () => {
 
   it.each(activities.map((a, i) => [a.name, a.activity, i] as const))(
     "%s renders through the registry with real content and no placeholder",
-    (_name, seeded, index) => {
+    async (_name, seeded, index) => {
       const Renderer = RENDERERS[seeded.type]!;
       const { container } = render(
-        <Renderer activity={served(seeded, index)} onComplete={vi.fn()} onHint={vi.fn()} />,
+        <Suspense fallback={null}>
+          <Renderer activity={served(seeded, index)} onComplete={vi.fn()} onHint={vi.fn()} />
+        </Suspense>,
       );
+      // The game's code is loaded when first needed, which can be slow the first time.
+      await waitFor(() => expect(container.textContent).not.toBe(""), { timeout: 20_000 });
       expect(container.textContent?.trim().length).toBeGreaterThan(3);
       expect(screen.queryByText(/coming soon|let us skip|nothing to/i)).not.toBeInTheDocument();
       expect(container.querySelectorAll("button").length).toBeGreaterThan(0);
     },
+    30_000,
   );
 });

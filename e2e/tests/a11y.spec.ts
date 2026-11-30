@@ -1,6 +1,6 @@
 import { createChild, expect, test } from "../fixtures";
 import { createScanner } from "../fixtures/a11y";
-import { activityOf, allLessons, METHODS, playActivity } from "../fixtures/games";
+import { activityOf, allLessons, gameReady, METHODS, playActivity } from "../fixtures/games";
 
 /**
  * Automated accessibility scan of every route and the states a person can put it in (TKT-077).
@@ -159,7 +159,10 @@ test.describe("accessibility scan", () => {
       for (const summary of lesson.activities) {
         const activity = await activityOf(context.request, summary.id);
         await expect(page.getByText(activity.title, { exact: true }).first()).toBeVisible();
-        if (wanted.delete(activity.type)) await a11y.scan(`game ${activity.type}`);
+        if (wanted.delete(activity.type)) {
+          await gameReady(page);
+          await a11y.scan(`game ${activity.type}`);
+        }
         await playActivity(page, activity, "tap");
       }
       await expect(page.getByRole("heading", { name: "Lesson complete!" })).toBeVisible();

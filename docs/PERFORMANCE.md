@@ -1,0 +1,87 @@
+# Performance
+
+Measured for TKT-079, 30 November 2026, against NFR-4 in [PRD.md](PRD.md).
+
+**Read the numbers as indications, not guarantees.** Everything ran on one Windows development laptop (16 GB, little of it free, development servers also running) against a production build on `localhost`. Front-end timings moved by a second or more between runs of the same page. No real phone and no real network were used.
+
+## Result
+
+| Target (NFR-4)                                                | Result                                                      | Verdict               |
+| ------------------------------------------------------------- | ----------------------------------------------------------- | --------------------- |
+| API reads: p95 at most 300 ms                                 | 39 to 158 ms                                                | **Met**               |
+| Child screens: LCP at most 2.5 s on a mid-range phone over 4G | 4.3 to 6.8 s (simulated)                                    | **Not met** (TKT-102) |
+| Interaction response at most 100 ms                           | typically 104 to 184 ms, worst 360 ms (processor slowed 4×) | **Not met** (TKT-102) |
+| JavaScript per child route at most 200 KB gzip                | 258 to 264 KB to start                                      | **Not met** (TKT-103) |
+
+## How to measure again
+
+Start the e2e servers, keep them, then run the scripts from the `e2e` folder:
+
+```
+E2E_KEEP_SERVERS=1 pnpm exec playwright test smoke -g "landing page" --project=chromium
+node perf/js-size.mjs       # JavaScript per page
+node perf/lighthouse.mjs    # LCP and friends (downloads Lighthouse 13.6.0 once, with pnpm dlx)
+node perf/interaction.mjs   # tap to next paint
+node perf/api-load.mjs      # API timings
+node perf/db-plans.mjs      # the database's plans (needs the development PostgreSQL container)
+pnpm stop-servers
+```
+
+## JavaScript per page
+
+First visit, gzip. "Start" is what the page's HTML asks for; "all" adds code fetched afterwards, mostly the celebration player, loaded ahead so it is ready when a child finishes.
+
+| Page           | Start KB      | All KB        |
+| -------------- | ------------- | ------------- |
+| Landing        | 193           | 193           |
+| Log in         | 259           | 259           |
+| Dashboard      | 258           | 258           |
+| Children       | 270           | 270           |
+| Child home     | 261           | 261           |
+| Child category | 258           | 303           |
+| Child lesson   | 264 (was 286) | 313 (was 331) |
+| Child badges   | 259           | 259           |
+
+What is in a child page: React and Next.js are roughly 150 to 160 KB of it, the animation library (framer-motion) 47 KB, validation and data fetching (zod, TanStack Query) about 39 KB. The 200 KB budget leaves little room above the framework.
+
+**Done in this ticket:** each game's code (and the drag-and-drop library) is now loaded only when a lesson needs it.
+
+## Lighthouse (mobile profile, simulated slow 4G and 4× slower processor)
+
+| Page         | FCP          | LCP          | Total blocking time | Layout shift |
+| ------------ | ------------ | ------------ | ------------------- | ------------ |
+| Landing      | 0.8 to 0.9 s | 0.8 to 0.9 s | 600 to 1300 ms      | 0.000        |
+| Child home   | 0.8 s        | 4.3 to 4.9 s | 1850 to 2340 ms     | 0.001        |
+| Child lesson | 0.8 s        | 5.6 to 6.8 s | 1300 to 3200 ms     | 0.066        |
+
+Why child screens are late: they are built in the browser. The phone downloads and runs the JavaScript, then asks for the child, then for the content, and only then draws the main heading or card. Without the simulated slow network and processor the same elements appear in about 1 s.
+
+Splitting the game code did not measurably change the lesson's LCP: back to back, five runs each, 6.5 s (6.4 to 7.0) with it and 7.6 s (5.6 to 7.9) without; the ranges overlap. It first made the page shift more (0.103), fixed by holding the game's space while its code arrives (0.066, against 0.075 before).
+
+## API
+
+Ten requests at a time, 300 per endpoint, through the web app's proxy, for a child with 400 finished activities. No failures.
+
+| Endpoint                          | p50 ms   | p95 ms     |
+| --------------------------------- | -------- | ---------- |
+| me, children                      | 24 to 29 | 39 to 45   |
+| categories, lessons of a category | 54 to 61 | 76 to 81   |
+| one lesson, one activity          | 36 to 37 | 53 to 57   |
+| progress, rewards                 | 43 to 63 | 64 to 103  |
+| dashboard summary                 | 86       | 158        |
+| dashboard history, practice       | 64 to 78 | 115 to 125 |
+
+"Expected load" is not defined anywhere; ten at once is an assumption for a small first release.
+
+## Database
+
+With 80,409 finished activities, 4,824 progress rows and 206 children, the queries for the dashboard, progress and categories use indexes on the two tables that grow with play (`ActivityAttempt`, `Progress`). The whole-table reads left are on small tables (content, rewards, and at this size `Child`). Each page's queries took under 5 ms in total, except one 48 ms reading for the practice ideas that did not repeat (the same query took 0.3 to 1 ms five times afterwards). No index was added.
+
+The summary and practice queries read all of one child's finished attempts, so their cost grows with that child's history. Fine at hundreds; look again at many thousands.
+
+## Not done
+
+- No Lighthouse job in CI: timings on shared runners would be too noisy to fail a build on. The size and photosensitivity budgets enforced after a build belong to TKT-099.
+- Memory use, frame rates, 3D and animation costs (TKT-099).
+- Real devices and real networks. Try the child screens on the oldest phone or tablet available.
+- Parent pages were measured for size only.

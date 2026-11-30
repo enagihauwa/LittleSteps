@@ -3,10 +3,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, Suspense, useEffect, useRef, useState } from "react";
 
 import { Celebration, PageTransition } from "@/components/delight";
 import { AudioButton } from "@/components/shared/AudioButton";
+import { LoadingState } from "@/components/shared/LoadingState";
 import { QueryBoundary } from "@/components/shared/QueryBoundary";
 import { BigButton, ProgressDots, StarMeter } from "@/components/ui-child";
 import { BIG_BUTTON_SIZES, BIG_BUTTON_VARIANTS } from "@/components/ui-child/BigButton";
@@ -24,7 +25,7 @@ import { attemptApi, AttemptRecorder, type LessonProgress } from "./attemptRecor
 import type { ActivityData, ActivityRenderer, PlayedActivity, RendererRegistry } from "./contract";
 import { type LessonData, useActivity, useLesson } from "./lessonData";
 import { lessonProgress } from "./progressStore";
-import { RENDERERS } from "./renderers";
+import { preloadRenderer, RENDERERS } from "./renderers";
 
 interface PlayerProps {
   lessonId: string;
@@ -357,6 +358,8 @@ function KnownStep({
   onHint: () => void;
 }) {
   const activity = useActivity(summary.id);
+  // The game's code comes at the same time as the activity, not after it.
+  useEffect(() => preloadRenderer(summary.type), [summary.type]);
   return (
     <QueryBoundary query={activity} variant="child">
       {(data) => <Frame activity={data} Renderer={Renderer} onDone={onDone} onHint={onHint} />}
@@ -393,11 +396,20 @@ function Frame({
           </div>
         ) : null}
       </div>
-      <Renderer
-        activity={activity}
-        onComplete={(result) => onDone(result.misses)}
-        onHint={onHint}
-      />
+      {/* The space the game will take is held while its code arrives, so nothing jumps. */}
+      <Suspense
+        fallback={
+          <div className="min-h-96">
+            <LoadingState variant="child" />
+          </div>
+        }
+      >
+        <Renderer
+          activity={activity}
+          onComplete={(result) => onDone(result.misses)}
+          onHint={onHint}
+        />
+      </Suspense>
     </section>
   );
 }

@@ -6,7 +6,7 @@ import { expectNoA11yViolations } from "@/test-utils/axe";
 
 import { SEED_CONTENT } from "../../../../../../prisma/seed-data";
 import type { ActivityData, ActivityOption, ActivityQuestion } from "../contract";
-import { RENDERERS } from "../renderers";
+import { SortingRenderer } from "./SortingRenderer";
 import { binIcon, binsOf, itemsOf } from "./SortingRenderer";
 
 const play = vi.fn((_arg?: { text?: string }) =>
@@ -19,7 +19,7 @@ vi.mock("@/hooks/useMotionPreference", () => ({
   useMotionPreference: () => ({ level: "full", reduced: false }),
 }));
 
-const Sorting = RENDERERS.SORTING!;
+const Sorting = SortingRenderer;
 beforeEach(() => {
   play.mockClear();
   vi.spyOn(Math, "random").mockReturnValue(0.3);

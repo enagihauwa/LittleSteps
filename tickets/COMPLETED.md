@@ -779,3 +779,12 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Not verified:** no real device was used; the sizes are a resized desktop Chromium (no Safari layout check, no on-screen keyboard, no large text settings, no landscape phone).
 - **Also fixed in a test:** the accessibility scan could look for the badge before it appeared; it now waits for the result to be saved. That spec was changed after its last full pass and ran again in the full run above.
 - **Next:** TKT-079 (performance checks).
+
+## TKT-079 — Performance checks (2026-11-30)
+
+- **Implemented** (`e2e/perf/{session,js-size,lighthouse,interaction,api-load,db-plans}.mjs`, `docs/PERFORMANCE.md`; each game's code now loads only when a lesson needs it, in `renderers.ts` and `LessonPlayer.tsx`). No dependency added: Lighthouse 13.6.0 runs through `pnpm dlx` with its error reporting off.
+- **Against NFR-4:** API p95 39 to 158 ms (target 300): **met**. Child LCP 4.3 to 6.8 s simulated (target 2.5): **not met**. Tap response typically 104 to 184 ms, worst 360 (target 100): **not met**. Child-route JavaScript 258 to 264 KB (target 200): **not met**. Ticketed: TKT-102 (P1) and TKT-103 (P2). Database: the queries use indexes on the tables that grow; no index added.
+- **Effect of the code splitting:** a lesson starts with 264 KB instead of 286. No measurable change in LCP (ranges overlap). It first increased layout shift (0.103), fixed by holding the game's space (0.066, was 0.075 before).
+- **Results:** web 1642 tests passed; lint, typecheck and formatting clean. Full browser run (all 9 projects): 174 passed, 9 skipped, **30 failed**. 28 or so were my change exposing a race in the tests, which counted a game's pieces before its code had arrived (fixed: the helpers wait for "Loading" to go); the others were timeouts on an overloaded machine (the run took 46 minutes against about 22). All 30 then **passed**, one at a time. The full run was not repeated after that test fix.
+- **Honest limits:** one busy laptop with little free memory, no real phone or network; front-end timings moved by a second or more between identical runs. "Expected load" (10 at once) is my assumption. No Lighthouse job in CI (the ticket says Lighthouse CI): timings on shared runners would be too noisy to gate on. A chunk that fails to load shows the child's general error screen; that path has no test.
+- **Next:** TKT-080 (security review).

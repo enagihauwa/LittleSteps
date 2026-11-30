@@ -1,5 +1,5 @@
 import { createChild, expect, test } from "../fixtures";
-import { activityOf, allLessons, METHODS, playActivity } from "../fixtures/games";
+import { activityOf, allLessons, gameReady, METHODS, playActivity } from "../fixtures/games";
 import { createLayoutChecker } from "../fixtures/layout";
 
 /**
@@ -129,6 +129,7 @@ test.describe("layout", () => {
         const activity = await activityOf(context.request, summary.id);
         await expect(page.getByText(activity.title, { exact: true }).first()).toBeVisible();
         if (wanted.delete(activity.type)) {
+          await gameReady(page);
           await layout.check(`game ${activity.type}`, { child: true });
         }
         await playActivity(page, activity, "tap");

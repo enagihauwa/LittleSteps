@@ -29,13 +29,16 @@ The player already shows the activity title, the instruction in words with a "He
 
 ## The registry
 
-`renderers.ts` exports `RENDERERS`, a map from `ActivityType` to renderer:
+`renderers.ts` exports `RENDERERS`, a map from `ActivityType` to renderer. Each game's code is loaded only when needed (TKT-079): add a loader there, render inside `<Suspense>`, and test a game by importing its component directly. The registry:
 
 ```ts
-export const RENDERERS: CompleteRendererRegistry = {
-  FLASHCARD: Flashcards,
-  MULTIPLE_CHOICE: ChoiceRenderer,
+const loaders: Record<ActivityType, () => Promise<ActivityRenderer>> = {
+  FLASHCARD: () => import("./renderers/Flashcards").then((m) => m.Flashcards),
   // ... one entry for every ActivityType
+};
+export const RENDERERS: CompleteRendererRegistry = {
+  FLASHCARD: lazyRenderer("FLASHCARD"),
+  // ...
 };
 ```
 

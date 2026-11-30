@@ -96,6 +96,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Fixed: badge cards and the "Download data" button now have spoken names that include their visible words; the keyboard no longer loses its place after answering in a game or at the grown-ups question (TKT-077).
 - Layout checks of every screen at five sizes from a small phone to a desktop, with a checklist for real devices (TKT-078).
 - Fixed: long nicknames no longer push the child home sideways; child card buttons no longer spill over the next card on tablets; the delete-profile password box is wide enough on phones; the badge and break-reminder screens can be scrolled to their top on small phones (TKT-078).
+- Performance measured, with scripts to repeat it and a report in docs/PERFORMANCE.md: the API meets its target, child screens miss theirs (TKT-102, TKT-103); each game's code is now loaded only when a lesson needs it (TKT-079).
 - Plan update (docs only): EPIC 15, Delight, Motion and Adaptive Learning (TKT-089 to TKT-099): richer child colour and motion direction, Lottie, Three.js, a delight kit, a rule-based adaptive learning engine with parent controls, and animation QA. Proposed; the new child learning data (TKT-094) needs the owner's approval.
 
 No application code yet.

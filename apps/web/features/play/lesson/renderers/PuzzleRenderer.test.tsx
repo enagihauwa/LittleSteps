@@ -6,7 +6,6 @@ import { expectNoA11yViolations } from "@/test-utils/axe";
 
 import { SEED_CONTENT } from "../../../../../../prisma/seed-data";
 import type { ActivityData } from "../contract";
-import { RENDERERS } from "../renderers";
 import {
   gridFor,
   isPieceCount,
@@ -15,6 +14,7 @@ import {
   type PieceCount,
   positionName,
 } from "./puzzleGeometry";
+import { PuzzleRenderer } from "./PuzzleRenderer";
 
 const play = vi.fn((_arg?: { text?: string }) =>
   Promise.resolve({ kind: "speech", ended: Promise.resolve() }),
@@ -26,7 +26,7 @@ vi.mock("@/hooks/useMotionPreference", () => ({
   useMotionPreference: () => ({ level: "full", reduced: false }),
 }));
 
-const Puzzle = RENDERERS.PUZZLE!;
+const Puzzle = PuzzleRenderer;
 beforeEach(() => {
   play.mockClear();
   vi.spyOn(Math, "random").mockReturnValue(0.3);

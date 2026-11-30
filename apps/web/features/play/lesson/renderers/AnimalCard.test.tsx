@@ -8,8 +8,8 @@ import { expectNoA11yViolations } from "@/test-utils/axe";
 
 import { SEED_CONTENT } from "../../../../../../prisma/seed-data";
 import type { ActivityData } from "../contract";
-import { RENDERERS } from "../renderers";
 import { animalOf } from "./AnimalCard";
+import { Flashcards } from "./Flashcards";
 
 const play = vi.fn((_arg?: { text?: string }) =>
   Promise.resolve({ kind: "speech", ended: Promise.resolve() }),
@@ -23,7 +23,6 @@ vi.mock("@/hooks/useMotionPreference", () => ({
   useMotionPreference: () => ({ level, reduced: level !== "full" }),
 }));
 
-const Flashcards = RENDERERS.FLASHCARD!;
 beforeEach(() => {
   play.mockClear();
   muted = false;

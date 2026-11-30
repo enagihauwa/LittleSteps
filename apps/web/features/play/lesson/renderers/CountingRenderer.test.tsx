@@ -8,8 +8,9 @@ import { expectNoA11yViolations } from "@/test-utils/axe";
 
 import { SEED_CONTENT } from "../../../../../../prisma/seed-data";
 import type { ActivityData, ActivityQuestion } from "../contract";
-import { RENDERERS } from "../renderers";
+import { CountingRenderer } from "./CountingRenderer";
 import { countOf } from "./CountingRenderer";
+import { Flashcards } from "./Flashcards";
 import { NumberCard, numberOf } from "./NumberCard";
 
 const play = vi.fn((_arg?: { text?: string }) =>
@@ -23,8 +24,7 @@ vi.mock("@/hooks/useMotionPreference", () => ({
   useMotionPreference: () => ({ level, reduced: level !== "full" }),
 }));
 
-const Counting = RENDERERS.COUNTING!;
-const Flashcards = RENDERERS.FLASHCARD!;
+const Counting = CountingRenderer;
 
 const countingQuestion = (n: number, id = "q"): ActivityQuestion => ({
   id,

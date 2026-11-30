@@ -7,8 +7,8 @@ import { expectNoA11yViolations } from "@/test-utils/axe";
 
 import { SEED_CONTENT } from "../../../../../../prisma/seed-data";
 import type { ActivityData } from "../contract";
-import { RENDERERS } from "../renderers";
 import { colourOf, shapeOf } from "./ColourShapeCard";
+import { Flashcards } from "./Flashcards";
 import { SHAPE_PATHS } from "./ShapeIcon";
 
 const play = vi.fn((_arg?: { text?: string }) =>
@@ -21,7 +21,6 @@ vi.mock("@/hooks/useMotionPreference", () => ({
   useMotionPreference: () => ({ level: "full", reduced: false }),
 }));
 
-const Flashcards = RENDERERS.FLASHCARD!;
 beforeEach(() => play.mockClear());
 
 const dataOf = (questions: { prompt?: string; mediaKey?: string }[]): ActivityData => ({

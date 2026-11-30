@@ -7,8 +7,8 @@ import { expectNoA11yViolations } from "@/test-utils/axe";
 
 import { SEED_CONTENT } from "../../../../../../prisma/seed-data";
 import type { ActivityData, ActivityOption, ActivityQuestion } from "../contract";
-import { RENDERERS } from "../renderers";
 import { seededShuffle } from "./ChoiceRenderer";
+import { MemoryRenderer } from "./MemoryRenderer";
 import { cardsOf, TURN_BACK_MS } from "./MemoryRenderer";
 
 const play = vi.fn((_arg?: { text?: string }) =>
@@ -22,7 +22,7 @@ vi.mock("@/hooks/useMotionPreference", () => ({
   useMotionPreference: () => ({ level, reduced: level !== "full" }),
 }));
 
-const Memory = RENDERERS.MEMORY!;
+const Memory = MemoryRenderer;
 
 beforeEach(() => {
   play.mockClear();

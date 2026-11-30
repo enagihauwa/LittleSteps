@@ -6,7 +6,7 @@ import { expectNoA11yViolations } from "@/test-utils/axe";
 
 import { SEED_CONTENT } from "../../../../../../prisma/seed-data";
 import type { ActivityData, ActivityOption, ActivityQuestion } from "../contract";
-import { RENDERERS } from "../renderers";
+import { MatchingRenderer } from "./MatchingRenderer";
 import { pairsOf } from "./MatchingRenderer";
 
 const play = vi.fn((_arg?: { text?: string }) =>
@@ -19,7 +19,7 @@ vi.mock("@/hooks/useMotionPreference", () => ({
   useMotionPreference: () => ({ level: "full", reduced: false }),
 }));
 
-const Matching = RENDERERS.MATCHING!;
+const Matching = MatchingRenderer;
 beforeEach(() => {
   play.mockClear();
   vi.spyOn(Math, "random").mockReturnValue(0.3);

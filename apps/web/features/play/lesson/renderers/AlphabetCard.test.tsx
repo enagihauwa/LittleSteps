@@ -8,8 +8,8 @@ import { expectNoA11yViolations } from "@/test-utils/axe";
 
 import { SEED_CONTENT } from "../../../../../../prisma/seed-data";
 import type { ActivityData, ActivityQuestion } from "../contract";
-import { RENDERERS } from "../renderers";
 import { AlphabetCard, letterOf } from "./AlphabetCard";
+import { Flashcards } from "./Flashcards";
 
 const play = vi.fn(() => Promise.resolve({ kind: "speech", ended: Promise.resolve() }));
 vi.mock("@/hooks/useAudio", () => ({
@@ -117,7 +117,6 @@ describe("how each letter is said", () => {
 });
 
 describe("the real alphabet lessons through the flashcard registry", () => {
-  const Flashcards = RENDERERS.FLASHCARD as NonNullable<typeof RENDERERS.FLASHCARD>;
   const alphabet = SEED_CONTENT.categories.find((c) => c.slug === "alphabet");
   const flashcards = (alphabet?.lessons ?? []).flatMap((l) =>
     l.activities.filter((a) => a.type === "FLASHCARD"),

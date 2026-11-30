@@ -257,8 +257,17 @@ export const METHODS: Record<string, Method[]> = {
   COUNTING: ["tap", "keyboard"],
 };
 
+/**
+ * A game's code arrives when it is first needed (TKT-079), so its title can show before it does.
+ * Wait before counting or looking at anything in the game.
+ */
+export async function gameReady(page: Page) {
+  await expect(page.getByText("Loading", { exact: true })).toHaveCount(0);
+}
+
 /** Plays one activity that is on screen, to the end. `method` applies to `onlyType` (others tap). */
 export async function playActivity(page: Page, activity: ApiActivity, method: Method) {
+  await gameReady(page);
   switch (activity.type) {
     case "FLASHCARD":
       return playFlashcards(page, activity, method);

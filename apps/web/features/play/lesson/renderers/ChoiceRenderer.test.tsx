@@ -6,7 +6,7 @@ import { expectNoA11yViolations } from "@/test-utils/axe";
 
 import { SEED_CONTENT } from "../../../../../../prisma/seed-data";
 import type { ActivityData, ActivityQuestion } from "../contract";
-import { RENDERERS } from "../renderers";
+import { ChoiceRenderer } from "./ChoiceRenderer";
 import { isPlayable, seededShuffle } from "./ChoiceRenderer";
 
 const play = vi.fn((_arg?: { text?: string }) =>
@@ -19,7 +19,7 @@ vi.mock("@/hooks/useMotionPreference", () => ({
   useMotionPreference: () => ({ level: "full", reduced: false }),
 }));
 
-const Choice = RENDERERS.PICTURE_RECOGNITION!;
+const Choice = ChoiceRenderer;
 
 beforeEach(() => {
   play.mockClear();
@@ -279,7 +279,7 @@ describe("every seeded multiple-choice and picture-recognition activity", () => 
       };
       for (const q of data.questions) expect(isPlayable(q)).toBe(true);
       const onComplete = vi.fn();
-      const Renderer = RENDERERS[seeded.type]!;
+      const Renderer = ChoiceRenderer;
       render(<Renderer activity={data} onComplete={onComplete} onHint={vi.fn()} />);
       for (const q of data.questions) {
         const right = q.options.find((o) => o.isCorrect)!;

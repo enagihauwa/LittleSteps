@@ -85,7 +85,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-079
 **TICKET TITLE:** Performance checks
-**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-075
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-075
 
 **DESCRIPTION / OBJECTIVE:** Validate NFR-4.
 **NOTE (delight and adaptive learning, added 2026-11-16):** Performance checks must include the animation and 3D budgets; the detailed work is TKT-099.
@@ -132,4 +132,30 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **ACCEPTANCE CRITERIA:** Title, badge and all buttons visible at 360×640 without scrolling; a layout check asserts it.
 **IMPLEMENTATION NOTES:** Check the break reminder screen at the same time.
 **TESTING REQUIREMENTS:** The layout check.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+
+**TICKET ID:** TKT-102
+**TICKET TITLE:** Child screens show their content and answer taps sooner
+**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-079
+
+**DESCRIPTION / OBJECTIVE:** NFR-4 is missed (found in TKT-079): LCP 4.3 to 6.8 s against 2.5 s, tap response up to 360 ms against 100 ms, on a simulated mid-range phone.
+**SCOPE:** Shorten the chain of requests before the main content (render or prefetch the child and content with the page), make sure entrance effects do not delay it, and find what keeps the main thread busy on a tap.
+**ACCEPTANCE CRITERIA:** Child home and lesson LCP at most 2.5 s and taps at most 100 ms in the measurements, or an agreed new target.
+**IMPLEMENTATION NOTES:** Measure before and after with the scripts in `e2e/perf/`; see docs/PERFORMANCE.md.
+**TESTING REQUIREMENTS:** The measurements, and the existing browser tests.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+
+**TICKET ID:** TKT-103
+**TICKET TITLE:** Smaller JavaScript on child screens
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-079
+
+**DESCRIPTION / OBJECTIVE:** Child routes need 258 to 264 KB gzip against a 200 KB target (TKT-079); the framework alone is about 150 to 160 KB.
+**SCOPE:** Load only the animation features used (framer-motion), keep the validation library out of child pages where possible, review what every page shares.
+**ACCEPTANCE CRITERIA:** Child routes within 200 KB, or the budget in NFR-4 revised with the owner.
+**IMPLEMENTATION NOTES:** Measure before and after with the scripts in `e2e/perf/`; see docs/PERFORMANCE.md.
+**TESTING REQUIREMENTS:** The measurements, and the existing browser tests.
 **DEFINITION OF DONE:** Standard DoD.
