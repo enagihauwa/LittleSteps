@@ -1,0 +1,5 @@
+# Findings the secret scan reports that are not secrets (one fingerprint per line). Each is a
+# made-up password used only against throwaway test databases. Add a line only after looking.
+c70c1a117871b7299d8dba15e52ef0508c8e8314:apps/api/test/integration/privacy-review.int-spec.ts:generic-api-key:69
+7fef69fe846d73ce66a6197ed198f9727e1c3109:e2e/perf/session.mjs:generic-api-key:8
+f8ec35e2807c4cd6eed0e6112d3771c24ed06a0f:e2e/fixtures/index.ts:generic-api-key:8

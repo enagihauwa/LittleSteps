@@ -7,8 +7,8 @@ Real browsers (Playwright) against a **real API, web app and PostgreSQL database
 `global-setup.ts` does all of this, then the tests run, then it stops only what it started:
 
 1. Checks ports **4810** (API) and **4910** (web) are free. If something is using them it stops with a message and **never stops anyone else's server**. (Development uses 4800 and 4900.)
-2. Makes a **fresh database** `littlesteps_e2e` on the development PostgreSQL server (dropped and re-created every run; the name must end in `_e2e`, and the server must be this machine or CI), applies every migration and seeds the learning content.
-3. Builds the shared package and the API and starts the API.
+2. Builds the shared package (a fresh checkout has none), then makes a **fresh database** `littlesteps_e2e` on the development PostgreSQL server (dropped and re-created every run; the name must end in `_e2e`, and the server must be this machine or CI), applies every migration and seeds the learning content.
+3. Builds the API and starts it.
 4. Builds the web app for that API and starts it. It is a **production build**, so the strict security headers (CSP) are really on.
 5. Waits until both answer.
 

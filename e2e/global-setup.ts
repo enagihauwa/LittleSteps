@@ -176,11 +176,15 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
   }
   await assertPortsFree();
   try {
+    // First of all: seeding the database and building the API both need the shared package, and a
+    // fresh checkout (CI) has never built it.
+    log("building the shared package");
+    run(PNPM, ["--filter", "@littlesteps/shared", "build"], ROOT);
+
     log("preparing the e2e database");
     await prepareDatabase();
 
-    log("building the shared package and the API");
-    run(PNPM, ["--filter", "@littlesteps/shared", "build"], ROOT);
+    log("building the API");
     run(PNPM, ["--filter", "@littlesteps/api", "build"], ROOT);
     log(`starting the API on ${API_URL}`);
     const api = start(process.execPath, ["dist/main.js"], API_DIR, apiEnv());
