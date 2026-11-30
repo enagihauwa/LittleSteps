@@ -22,6 +22,21 @@ const LINK = [
   BIG_BUTTON_SIZES.md,
 ].join(" ");
 
+/*
+ * Phones (windows up to 860 px tall) must show the whole celebration without scrolling (TKT-101):
+ * less space around things, a smaller picture and star, and shorter words on the buttons. The
+ * buttons keep their full touch height. Written out in full so Tailwind finds each class.
+ */
+const SHORT = {
+  panel: "[@media(max-height:860px)]:gap-2 [@media(max-height:860px)]:p-3",
+  heading: "[@media(max-height:860px)]:text-kid-title",
+  // The star area is the box inside the celebration; its size is set inline, hence "!".
+  celebration:
+    "[@media(max-height:860px)]:[&>[role=status]>div]:!h-16 [@media(max-height:860px)]:[&>[role=status]>div]:!w-16",
+  art: "[@media(max-height:860px)]:[&_svg]:size-28",
+  button: "[@media(max-height:860px)]:px-4 [@media(max-height:860px)]:text-kid-body",
+} as const;
+
 /**
  * The moment a badge is earned: a full-screen reveal with the badge, its name and words, a
  * celebration (full: pieces fly out; calm: a soft fade; off: still) and a button to hear it. Each
@@ -92,13 +107,21 @@ export function BadgeReveal({
       aria-labelledby="badge-title"
       data-reveal={reward.code}
       onClick={advance}
-      className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center gap-4 overflow-y-auto bg-page p-6 text-center [&>:first-child]:mt-auto [&>:last-child]:mb-auto *:shrink-0"
+      className={
+        "fixed inset-0 z-50 flex cursor-pointer flex-col items-center gap-4 overflow-y-auto bg-page p-6 text-center [&>:first-child]:mt-auto [&>:last-child]:mb-auto *:shrink-0 " +
+        SHORT.panel
+      }
     >
-      <h2 id="badge-title" className="font-heading text-kid-heading font-bold text-fg">
+      <h2
+        id="badge-title"
+        className={`font-heading text-kid-heading font-bold text-fg ${SHORT.heading}`}
+      >
         You earned a badge!
       </h2>
-      <Celebration key={reward.code} level={3} caption="Hooray!" size={120} />
-      <motion.div key={`badge-${reward.code}`} {...pop} data-motion={level}>
+      <div className={SHORT.celebration}>
+        <Celebration key={reward.code} level={3} caption="Hooray!" size={120} />
+      </div>
+      <motion.div key={`badge-${reward.code}`} {...pop} data-motion={level} className={SHORT.art}>
         <BadgeArt iconKey={reward.iconKey} size={160} glow />
       </motion.div>
       <p className="font-heading text-kid-title font-bold text-fg">{reward.title}</p>
@@ -115,11 +138,17 @@ export function BadgeReveal({
         <AudioButton
           caption="Hear it"
           text={`Hooray! You earned ${reward.title}. ${reward.description}`}
+          className={SHORT.button}
         />
-        <BigButton data-primary="true" variant="positive" onClick={advance}>
+        <BigButton
+          data-primary="true"
+          variant="positive"
+          className={SHORT.button}
+          onClick={advance}
+        >
           {last ? "Hooray!" : "Next badge"}
         </BigButton>
-        <Link href={shelfHref} className={LINK}>
+        <Link href={shelfHref} className={`${LINK} ${SHORT.button}`}>
           See my badges
         </Link>
       </div>

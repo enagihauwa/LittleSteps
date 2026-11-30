@@ -125,7 +125,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-101
 **TICKET TITLE:** Badge celebration fits small phones without scrolling
-**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-078
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-078
 
 **DESCRIPTION / OBJECTIVE:** At 360×640 the badge celebration is about 770 px tall: it scrolls to the focused button, so the title is above the window and "See my badges" below it (found in TKT-078; everything can be reached).
 **SCOPE:** Smaller art and spacing, or a side-by-side button row, on short screens.

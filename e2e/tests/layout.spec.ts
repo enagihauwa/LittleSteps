@@ -138,7 +138,7 @@ test.describe("layout", () => {
       await expect(page.getByText("Saving your stars...")).toBeHidden();
       const badge = page.getByRole("dialog");
       if (await badge.isVisible()) {
-        await layout.check("badge reveal", { child: true });
+        await layout.check("badge reveal", { child: true, fits: true });
         badgeSeen = true;
         for (let i = 0; i < 6 && (await badge.isVisible()); i += 1) {
           await badge.locator('[data-primary="true"]').click();
@@ -178,7 +178,7 @@ test.describe("layout", () => {
     );
     await page.getByRole("link", { name: /^Alphabet/ }).click();
     await expect(page.getByRole("heading", { name: "Time for a rest" })).toBeVisible();
-    await layout.check("break reminder", { child: true });
+    await layout.check("break reminder", { child: true, fits: true });
     await page.getByRole("button", { name: "I am a grown-up" }).click();
     await layout.check("break reminder grown-up question");
     layout.report();

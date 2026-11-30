@@ -29,7 +29,8 @@ export function createLayoutChecker(page: Page, testInfo: TestInfo) {
     await page.waitForTimeout(300);
   }
 
-  async function check(name: string, options: { child?: boolean } = {}) {
+  /** `fits`: a full-screen panel that must show everything at once, without scrolling (TKT-101). */
+  async function check(name: string, options: { child?: boolean; fits?: boolean } = {}) {
     await settle();
     // Everything is judged from the top: a screen may have scrolled to the control it focused,
     // which is fine as long as what is above can still be scrolled back to.
@@ -110,6 +111,12 @@ export function createLayoutChecker(page: Page, testInfo: TestInfo) {
       },
       { minTarget: options.child ? CHILD_TARGET_PX : 0 },
     );
+    if (options.fits) {
+      const over = await page
+        .getByRole("dialog")
+        .evaluate((el) => el.scrollHeight - el.clientHeight);
+      if (over > 1) found.push(`needs scrolling (${over} px more than the screen)`);
+    }
     problems.push(...found.map((problem) => `${name}: ${problem}`));
     await page.screenshot({
       path: join(dir, `${name.replace(/[^a-z0-9]+/gi, "-")}.png`),

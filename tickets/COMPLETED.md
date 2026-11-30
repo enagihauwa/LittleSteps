@@ -803,3 +803,10 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Results:** API 47 suites, 722 tests passed; privacy browser tests 12 of 12 on all four browser setups; a run of the real API found none of the personal values in its log; the account and journey browser tests were **not** rerun after the session and logging changes (the run was cut off, and rerunning would have disturbed the owner's running dev server).
 - **Honest limits:** not legal advice or an independent review; nothing about hosting, backups, mail provider or host access logs could be checked; server error details can still reach logs (TKT-104, TKT-105). The question dialog did not work for the owner, so the decision was taken as a typed reply.
 - **Next:** TKT-082 (hosting) needs the owner's decision. TKT-080 stays blocked.
+
+## TKT-101 — Badge celebration fits small phones (2026-11-30)
+
+- **Done:** on windows up to 860 px tall the celebration uses less spacing, a smaller badge picture and star, and shorter button text, so "Hear it" and "Next badge" share a row; buttons keep their full touch height (`BadgeReveal.tsx`). The break reminder already fitted. The layout checks now require both screens to fit without scrolling.
+- **Failed first:** 260 px too tall at 360×640, and also 56 px at 390×844 (not known before).
+- **Results:** child-area layout checks passed at all five sizes; web 1642 passed; lint and formatting clean; journey, keyboard and accessibility browser tests 13 passed, 1 skipped (Chromium, desktop and phone). The picture at 360×640 was looked at.
+- **Not verified:** a real phone (the address bar takes some height there); larger text settings.
