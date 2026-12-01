@@ -3,3 +3,5 @@
 c70c1a117871b7299d8dba15e52ef0508c8e8314:apps/api/test/integration/privacy-review.int-spec.ts:generic-api-key:69
 7fef69fe846d73ce66a6197ed198f9727e1c3109:e2e/perf/session.mjs:generic-api-key:8
 f8ec35e2807c4cd6eed0e6112d3771c24ed06a0f:e2e/fixtures/index.ts:generic-api-key:8
+# Not a password: the made-up address http://api.internal:4800 in a test.
+2f6543fab56ad5588358e29b84ae7d8941f00e0b:apps/web/lib/server/prefetch.test.tsx:generic-api-key:44

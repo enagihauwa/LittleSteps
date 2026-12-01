@@ -30,6 +30,9 @@ export function createScanner(page: Page) {
   /** Entrance animations change opacity, which would make contrast readings meaningless. */
   async function settle() {
     await page.waitForLoadState("networkidle");
+    // Until the app has started, some buttons are greyed out and then fade in (it marks the page
+    // when it has): a scan in that instant reads a half-faded button.
+    await page.locator("html[data-motion]").waitFor({ state: "attached" });
     await page.waitForFunction(() =>
       document
         .getAnimations()
