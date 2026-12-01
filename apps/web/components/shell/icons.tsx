@@ -56,10 +56,29 @@ export const ChevronDownIcon = () => (
   </Icon>
 );
 
-export function StarMark() {
+/** A baby's footprint around (0,0): a soft sole with an arch, and five toes. */
+function Footprint({ transform }: { transform: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 shrink-0 fill-accent">
-      <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" />
+    <g transform={transform}>
+      <path d="M0-7C6-7 9-3.5 8 1.5C7.3 4.5 4.5 5.5 4.5 9C4.5 15 2 18-1.5 18C-5 18-7 15-7 11C-7 6-8.5 3-8-1.5C-7.5-5.5-4.5-7 0-7Z" />
+      <circle cx="5.2" cy="-12.8" r="3.7" />
+      <circle cx="-0.6" cy="-13.6" r="2.5" />
+      <circle cx="-4.8" cy="-12" r="2.2" />
+      <circle cx="-8" cy="-9.2" r="1.9" />
+      <circle cx="-10" cy="-5.6" r="1.6" />
+    </g>
+  );
+}
+
+/**
+ * The LittleSteps mark: two little footprints, one a step ahead of the other (original drawing,
+ * docs/ASSET_LICENSES.md). `app/icon.svg` is the same drawing for the browser tab.
+ */
+export function FeetMark() {
+  return (
+    <svg aria-hidden="true" viewBox="5 6 54 54" className="size-8 shrink-0 fill-accent">
+      <Footprint transform="translate(20 39) rotate(-12)" />
+      <Footprint transform="translate(44 26) rotate(12) scale(-1 1)" />
     </svg>
   );
 }

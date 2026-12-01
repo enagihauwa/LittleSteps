@@ -31,6 +31,8 @@ The three sample sound effects are **original to this project**: plain sine tone
 
 ## Illustrations
 
+The LittleSteps mark (two baby footprints, in `components/shell/icons.tsx` and `app/icon.svg`) is original to this project, drawn from simple shapes (1 December 2026); the project owner's own, like the rest.
+
 No illustration files yet (PRD Q2). The child avatars (TKT-033) are original SVG drawn in code (`features/children/Avatar.tsx`).
 
 **Alphabet, number, colour, shape, animal and everyday-object pictures (TKT-037 to TKT-041) use emoji as a documented fallback.** Each picture key in `packages/shared/src/media.ts` is an emoji that the device draws with its own system font, so no image file is bundled and there is no file licence to track. Looks differ a little by device. Approximations: `alphabet.yam` is the roasted sweet potato emoji; `alphabet.x-ray` and `alphabet.goat` need a recent operating system (Unicode 14 and 5). `body.tummy` is a shirt emoji (no neutral tummy emoji exists). They are replaced by original SVG artwork by changing the manifest, without touching the content.
