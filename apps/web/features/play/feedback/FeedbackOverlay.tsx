@@ -1,5 +1,7 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
+
 import { Celebration, MascotReaction } from "@/components/delight";
 
 import type { ActivityFeedback } from "./useActivityFeedback";
@@ -10,12 +12,25 @@ import type { ActivityFeedback } from "./useActivityFeedback";
  * announced as well as shown (sound and motion are never the only way a message arrives). Never
  * a red cross, a score or negative words. With reduced motion Pip only fades; with motion off
  * Pip stays still (MascotReaction handles that).
+ *
+ * The area grows to fit what it shows and never shrinks again while the game is open (TKT-106).
+ * If it did, a screen scrolled to the bottom would slide as the praise left, and a tap that was
+ * under way would land on nothing.
  */
 export function FeedbackOverlay({ feedback }: { feedback: ActivityFeedback }) {
   const missed =
     feedback.status === "retry" || feedback.status === "hint" || feedback.status === "reveal";
+  const area = useRef<HTMLDivElement>(null);
+  const tallest = useRef(0);
+  useLayoutEffect(() => {
+    const box = area.current;
+    if (!box || box.offsetHeight <= tallest.current) return;
+    tallest.current = box.offsetHeight;
+    box.style.minHeight = `${tallest.current}px`;
+  });
+
   return (
-    <div className="flex min-h-[1.5rem] flex-col items-center gap-2">
+    <div ref={area} className="flex min-h-[1.5rem] flex-col items-center gap-2">
       <p
         role="status"
         aria-live="polite"

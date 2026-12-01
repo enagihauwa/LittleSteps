@@ -2,7 +2,7 @@
 
 Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`. Last updated: 2026-12-01.
 
-**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–079 and TKT-089–093 DONE (Epics 01–12 complete); TKT-080 BLOCKED on one open finding (tickets/BLOCKED.md); TKT-081 and TKT-101 DONE; TKT-082 on hold (no hosting for now); TKT-102 built, waiting for you to accept its figures; next: TKT-104 or TKT-106.**
+**Phase: IMPLEMENTATION — plan approved 2026-11-13. TKT-001–079 and TKT-089–093 DONE (Epics 01–12 complete); TKT-080 BLOCKED on one open finding (tickets/BLOCKED.md); TKT-081 and TKT-101 DONE; TKT-082 on hold (no hosting for now); TKT-102 built, waiting for you to accept its figures; TKT-106 DONE; next: TKT-104.**
 
 | Milestone     | Epic                                   | Tickets               | Done   | Status      |
 | ------------- | -------------------------------------- | --------------------- | ------ | ----------- |
@@ -18,10 +18,10 @@ Source of truth for ticket detail: `tickets/EPICS/`. Index: `tickets/BACKLOG.md`
 | M6            | 10 Rewards                             | 061–063 (3)           | 3      | Done        |
 | M7            | 11 Parent Dashboard                    | 064–068 (5)           | 5      | Done        |
 | M8            | 12 Privacy & Child Safety              | 069–072 (4)           | 4      | Done        |
-| M8            | 13 Testing & Quality                   | 073–081, 101–106 (15) | 9      | In progress |
+| M8            | 13 Testing & Quality                   | 073–081, 101–106 (15) | 10     | In progress |
 | M9            | 14 Deployment                          | 082–088 (7)           | 0      | Backlog     |
 | M4–M8 (added) | 15 Delight, Motion & Adaptive Learning | 089–099 (11)          | 5      | In progress |
-|               | **Total**                              | **106**               | **86** |             |
+|               | **Total**                              | **106**               | **87** |             |
 
 ## Planning deliverables
 

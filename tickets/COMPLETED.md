@@ -820,3 +820,10 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **That failure is not caused by this change:** without it the same test failed 1 time in 20 in the same way (with it: 2 in 15). Ticketed as TKT-106.
 - **Also seen once, cause unproven:** a timing script found "Next" still disabled after 30 s, in a run during which the computer appears to have slept; 40 repeat loads showed none stuck.
 - **For hosting:** the web app now needs `API_PROXY_TARGET` while running, not only at build (DEPLOYMENT.md). Each child page view adds server-to-API requests that replace the browser's own.
+
+## TKT-106 — A tap lost in the sorting game (2026-12-01)
+
+- **Cause (recorded in the browser):** the celebration after a right answer sat in the page below the game and vanished about a second later; with the screen scrolled to the bottom the page then shrank (148 px) and slid between finger down and finger up, so the press landed on nothing. It was a real fault for a child, in any game using the shared feedback.
+- **Fix:** the feedback area grows to fit and never shrinks while the game is open (`FeedbackOverlay.tsx`), with a unit test seen to fail first.
+- **Results:** sorting by tap **50 of 50** on WebKit (it failed 1 in 20 without the TKT-102 change and 2 in 15 with it); the game component tests passed (477).
+- **Not verified:** a real iPhone or iPad; the puzzle-drag and counting tests that needed a retry on CI use the same feedback but were not repeated here.

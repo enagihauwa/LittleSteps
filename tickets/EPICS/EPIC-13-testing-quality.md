@@ -190,7 +190,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-106
 **TICKET TITLE:** A tap is sometimes lost in the sorting game on Safari's engine
-**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-056
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** DONE · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-056
 
 **DESCRIPTION / OBJECTIVE:** In WebKit, the browser test "SORTING can be completed by tap" now and then loses a tap on an item, so the next tap selects an empty box (found in TKT-102; it happens without that change too: 1 failure in 20 runs). Related, unconfirmed: matching and puzzle tiles reported "not stable" on WebKit (TKT-078, TKT-102).
 **SCOPE:** Find why the tap is not registered (layout moving as items leave, drag detection) and fix it; check on a real iPhone or iPad.
