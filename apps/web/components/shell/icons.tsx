@@ -71,14 +71,18 @@ function Footprint({ transform }: { transform: string }) {
 }
 
 /**
- * The LittleSteps mark: two little footprints, one a step ahead of the other (original drawing,
- * docs/ASSET_LICENSES.md). `app/icon.svg` is the same drawing for the browser tab.
+ * The LittleSteps mark: two little footprints, one a step ahead of the other, on a rounded blue
+ * square (original drawing, docs/ASSET_LICENSES.md). `app/icon.svg` is the same picture for the
+ * browser tab: change them together.
  */
 export function FeetMark() {
   return (
-    <svg aria-hidden="true" viewBox="5 6 54 54" className="size-8 shrink-0 fill-accent">
-      <Footprint transform="translate(20 39) rotate(-12)" />
-      <Footprint transform="translate(44 26) rotate(12) scale(-1 1)" />
+    <svg aria-hidden="true" viewBox="0 0 64 64" className="size-10 shrink-0">
+      <rect width="64" height="64" rx="14" className="fill-logo-square" />
+      <g className="fill-logo-feet">
+        <Footprint transform="translate(20 39) rotate(-12)" />
+        <Footprint transform="translate(44 26) rotate(12) scale(-1 1)" />
+      </g>
     </svg>
   );
 }

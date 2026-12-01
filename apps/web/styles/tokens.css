@@ -66,6 +66,10 @@
   --color-secondary-500: #ff8a3d;
   --color-secondary-700: #a63f00;
 
+  /* The logo (header and browser tab, app/icon.svg): the same in every theme. */
+  --color-logo-square: #1d4ed8;
+  --color-logo-feet: #fbbf24;
+
   /* Sun: yellow (stars, rewards, "objects" category) */
   --color-sun-100: #fff5cc;
   --color-sun-400: #ffcf33;
