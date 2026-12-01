@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { createContext, type ReactNode, useContext } from "react";
 
+import { useHydrated } from "@/hooks/useHydrated";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
 import type { MotionLevel } from "@/lib/motion-level";
 import { motionVariants } from "@/lib/motion-variants";
@@ -30,13 +31,15 @@ export function PageTransition({
   previewLevel?: MotionLevel;
 }) {
   const level = useLevel(previewLevel);
+  // What arrived with the page shows at once; screens opened later animate in (TKT-102).
+  const hydrated = useHydrated();
   if (level === "off") return <div data-motion={level}>{children}</div>;
   return (
     <motion.div
       key={transitionKey}
       data-motion={level}
       variants={motionVariants("enter", level !== "full")}
-      initial="rest"
+      initial={hydrated ? "rest" : false}
       animate="play"
     >
       {children}
@@ -55,6 +58,7 @@ export function RevealGroup({
   previewLevel?: MotionLevel;
 }) {
   const level = useLevel(previewLevel);
+  const hydrated = useHydrated();
   return (
     <LevelContext.Provider value={level}>
       {level === "off" ? (
@@ -66,7 +70,7 @@ export function RevealGroup({
           data-motion={level}
           className={className}
           variants={{ rest: {}, play: { transition: { staggerChildren: 0.06 } } }}
-          initial="rest"
+          initial={hydrated ? "rest" : false}
           animate="play"
         >
           {children}

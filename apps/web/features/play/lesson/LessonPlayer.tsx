@@ -15,6 +15,7 @@ import { useBreakReminder } from "@/features/break/BreakReminder";
 import { BadgeReveal } from "@/features/rewards/BadgeReveal";
 import type { Reward } from "@/features/rewards/rewardsData";
 import { useCelebration } from "@/hooks/useCelebration";
+import { useHydrated } from "@/hooks/useHydrated";
 import { useKeepFocus } from "@/hooks/useKeepFocus";
 import { queryKeys } from "@/lib/query/query-keys";
 import { categoryHref, childHome, rewardsHref } from "@/lib/routes";
@@ -358,12 +359,32 @@ function KnownStep({
   onHint: () => void;
 }) {
   const activity = useActivity(summary.id);
+  // Games shuffle things by chance, so they are drawn in the browser only. Flashcards do not, so
+  // they come in the server's HTML and are seen at once (their buttons wake with the app).
+  const hydrated = useHydrated();
   // The game's code comes at the same time as the activity, not after it.
   useEffect(() => preloadRenderer(summary.type), [summary.type]);
   return (
     <QueryBoundary query={activity} variant="child">
-      {(data) => <Frame activity={data} Renderer={Renderer} onDone={onDone} onHint={onHint} />}
+      {(data) => (
+        <Frame
+          activity={data}
+          Renderer={Renderer}
+          ready={hydrated || data.type === "FLASHCARD"}
+          onDone={onDone}
+          onHint={onHint}
+        />
+      )}
     </QueryBoundary>
+  );
+}
+
+/** The game's place while it is on its way: held open so nothing jumps. */
+function GameLoading() {
+  return (
+    <div className="min-h-96">
+      <LoadingState variant="child" />
+    </div>
   );
 }
 
@@ -371,11 +392,14 @@ function KnownStep({
 function Frame({
   activity,
   Renderer,
+  ready,
   onDone,
   onHint,
 }: {
   activity: ActivityData;
   Renderer: ActivityRenderer;
+  /** False while a game that cannot be drawn on the server waits for the browser. */
+  ready: boolean;
   onDone: (misses: number) => void;
   onHint: () => void;
 }) {
@@ -397,18 +421,16 @@ function Frame({
         ) : null}
       </div>
       {/* The space the game will take is held while its code arrives, so nothing jumps. */}
-      <Suspense
-        fallback={
-          <div className="min-h-96">
-            <LoadingState variant="child" />
-          </div>
-        }
-      >
-        <Renderer
-          activity={activity}
-          onComplete={(result) => onDone(result.misses)}
-          onHint={onHint}
-        />
+      <Suspense fallback={<GameLoading />}>
+        {ready ? (
+          <Renderer
+            activity={activity}
+            onComplete={(result) => onDone(result.misses)}
+            onHint={onHint}
+          />
+        ) : (
+          <GameLoading />
+        )}
       </Suspense>
     </section>
   );

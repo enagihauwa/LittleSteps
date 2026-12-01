@@ -810,3 +810,13 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Failed first:** 260 px too tall at 360×640, and also 56 px at 390×844 (not known before).
 - **Results:** child-area layout checks passed at all five sizes; web 1642 passed; lint and formatting clean; journey, keyboard and accessibility browser tests 13 passed, 1 skipped (Chromium, desktop and phone). The picture at 360×640 was looked at.
 - **Not verified:** a real phone (the address bar takes some height there); larger text settings.
+
+## TKT-102 — Child screens show sooner (2026-12-01): built, ticket waiting on the owner
+
+- **Not marked done:** targets only partly met (tickets/BLOCKED.md).
+- **Done:** the web server fetches the child, categories, a category's lessons, and a lesson with its first activity, and sends them with the page (`lib/server/prefetch.tsx`: the access cookie only, real ids only, 2 s limit, a new cache per request, any failure leaves the old behaviour); what arrives with the page is not faded in; flashcards are drawn by the server and are no longer loaded separately; buttons that need the app stay greyed until it has started. A flicker found on a throttled connection (card shown, gone, shown) was fixed.
+- **Figures (this laptop, no real phone):** LCP home 5.3 to 0.8 s simulated (3.1 s throttled); lesson 6.2 to 0.8 s simulated (2.8 s throttled; 8.4 s before the flicker fix). Taps: flashcards about 90 ms (104 worst), child home about 190 ms. Next usable after 1.1 s typically, 2.7 s worst (40 loads). Lesson JavaScript +3 KB.
+- **Tests:** server fetch rules (6), a child's page is `no-store` and shows nothing to another family or a signed-out visitor; the "server unreachable" browser tests now use the badge shelf, since the home screen's data comes with the page. Web 1649 of 1650 with the known slow lint test timing out; it passed alone (24 of 24). Full browser run: 219 passed, 9 skipped, **1 failed** (sorting by tap, WebKit).
+- **That failure is not caused by this change:** without it the same test failed 1 time in 20 in the same way (with it: 2 in 15). Ticketed as TKT-106.
+- **Also seen once, cause unproven:** a timing script found "Next" still disabled after 30 s, in a run during which the computer appears to have slept; 40 repeat loads showed none stuck.
+- **For hosting:** the web app now needs `API_PROXY_TARGET` while running, not only at build (DEPLOYMENT.md). Each child page view adds server-to-API requests that replace the browser's own.

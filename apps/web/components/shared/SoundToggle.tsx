@@ -2,6 +2,7 @@
 
 import { BigButton } from "@/components/ui-child";
 import { useAudio } from "@/hooks/useAudio";
+import { useHydrated } from "@/hooks/useHydrated";
 
 import { SpeakerIcon, SpeakerOffIcon } from "./audio-icons";
 
@@ -12,10 +13,13 @@ import { SpeakerIcon, SpeakerOffIcon } from "./audio-icons";
  */
 export function SoundToggle() {
   const { muted, setMuted } = useAudio();
+  // The server does not know this device's choice and could not answer a tap.
+  const hydrated = useHydrated();
   return (
     <BigButton
       variant="quiet"
       role="switch"
+      disabled={!hydrated}
       aria-checked={!muted}
       icon={muted ? <SpeakerOffIcon /> : <SpeakerIcon />}
       onClick={() => setMuted(!muted)}

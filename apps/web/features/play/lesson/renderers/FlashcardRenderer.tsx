@@ -7,6 +7,7 @@ import { PageTransition } from "@/components/delight";
 import { AudioButton } from "@/components/shared/AudioButton";
 import { BigButton, ProgressDots } from "@/components/ui-child";
 import { useAudio } from "@/hooks/useAudio";
+import { useHydrated } from "@/hooks/useHydrated";
 
 import type { ActivityQuestion, ActivityRendererProps } from "../contract";
 
@@ -73,6 +74,8 @@ export function FlashcardRenderer({
   const cards = activity.questions;
   const total = cards.length;
   const { play } = useAudio();
+  // The cards can arrive in the page before the app has started (TKT-102).
+  const hydrated = useHydrated();
   const [index, setIndex] = useState(0);
   const viewed = useRef(new Set([0]));
   const finished = useRef(false);
@@ -160,15 +163,15 @@ export function FlashcardRenderer({
         text={caption}
       />
       <div className="flex w-full max-w-xl items-center justify-between gap-4">
-        <BigButton variant="quiet" disabled={index === 0} onClick={() => go(-1)}>
+        <BigButton variant="quiet" disabled={!hydrated || index === 0} onClick={() => go(-1)}>
           Previous
         </BigButton>
         {last ? (
-          <BigButton variant="positive" onClick={finish}>
+          <BigButton variant="positive" disabled={!hydrated} onClick={finish}>
             All done
           </BigButton>
         ) : (
-          <BigButton variant="primary" onClick={() => go(1)}>
+          <BigButton variant="primary" disabled={!hydrated} onClick={() => go(1)}>
             Next
           </BigButton>
         )}

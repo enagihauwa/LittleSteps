@@ -85,3 +85,20 @@ The summary and practice queries read all of one child's finished attempts, so t
 - Memory use, frame rates, 3D and animation costs (TKT-099).
 - Real devices and real networks. Try the child screens on the oldest phone or tablet available.
 - Parent pages were measured for size only.
+
+## Update: child screens show sooner (TKT-102, 1 December 2026)
+
+The web server now fetches a child screen's first data itself and sends it with the page (child home, a category, a lesson and its first activity), what arrives is not faded in from nothing, and flashcards (which open every lesson) are drawn by the server and are in the main code again. Buttons that need the app wait, greyed, until it has started (about 1 s here, 2.7 s at worst in 40 loads with half of them slowed).
+
+LCP, five runs each, same laptop. "Simulated" is Lighthouse's usual estimate; "throttled" really slows the network and processor (`PERF_THROTTLING=devtools`).
+
+| Page         | Simulated, before | Simulated, after | Throttled, after |
+| ------------ | ----------------- | ---------------- | ---------------- |
+| Child home   | 5.3 s             | 0.8 s            | 3.1 s            |
+| Child lesson | 6.2 s             | 0.8 s            | 2.8 s            |
+
+**Against NFR-4:** met on the simulated test, **slightly missed when throttled for real** (target 2.5 s). Taps are **still over** 100 ms (flashcards about 90 ms, 104 at worst; child home about 190 ms). Total blocking time is unchanged: the JavaScript still has to run (TKT-103). Throttled figures were not taken before the change. No real phone was used.
+
+A flicker was found and fixed on the way: with the flashcard code loaded separately, the card appeared, vanished and came back on a slow connection.
+
+If the API is slow (over 2 s), down or refuses the session, the page loads as before and the browser asks for itself.

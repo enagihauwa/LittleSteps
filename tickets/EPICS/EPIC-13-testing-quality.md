@@ -138,7 +138,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-102
 **TICKET TITLE:** Child screens show their content and answer taps sooner
-**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-079
+**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BLOCKED · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-079
 
 **DESCRIPTION / OBJECTIVE:** NFR-4 is missed (found in TKT-079): LCP 4.3 to 6.8 s against 2.5 s, tap response up to 360 ms against 100 ms, on a simulated mid-range phone.
 **SCOPE:** Shorten the chain of requests before the main content (render or prefetch the child and content with the page), make sure entrance effects do not delay it, and find what keeps the main thread busy on a tap.
@@ -184,4 +184,17 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 **ACCEPTANCE CRITERIA:** Each gap built, or accepted by the owner with counsel's view recorded.
 **IMPLEMENTATION NOTES:** Split when planned. Notice changes need a new `POLICY_VERSIONS` entry and the owner's approval.
 **TESTING REQUIREMENTS:** Tests for each behaviour added.
+**DEFINITION OF DONE:** Standard DoD.
+
+---
+
+**TICKET ID:** TKT-106
+**TICKET TITLE:** A tap is sometimes lost in the sorting game on Safari's engine
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** S · **DEPENDENCIES:** TKT-056
+
+**DESCRIPTION / OBJECTIVE:** In WebKit, the browser test "SORTING can be completed by tap" now and then loses a tap on an item, so the next tap selects an empty box (found in TKT-102; it happens without that change too: 1 failure in 20 runs). Related, unconfirmed: matching and puzzle tiles reported "not stable" on WebKit (TKT-078, TKT-102).
+**SCOPE:** Find why the tap is not registered (layout moving as items leave, drag detection) and fix it; check on a real iPhone or iPad.
+**ACCEPTANCE CRITERIA:** 50 repeats in a row pass on WebKit; a child's tap is never ignored.
+**IMPLEMENTATION NOTES:** A person can recover by tapping the item again.
+**TESTING REQUIREMENTS:** The repeated browser test.
 **DEFINITION OF DONE:** Standard DoD.

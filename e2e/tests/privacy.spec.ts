@@ -1,7 +1,14 @@
 import { type BrowserContext, type Page } from "@playwright/test";
 
 import { WEB_URL } from "../config";
-import { createChild, expect, test } from "../fixtures";
+import {
+  createChild,
+  deleteAccount,
+  expect,
+  registerThroughApi,
+  test,
+  uniqueParent,
+} from "../fixtures";
 import { activityOf, allLessons, METHODS, playActivity } from "../fixtures/games";
 
 /**
@@ -135,4 +142,34 @@ test("cookies and browser storage are the ones the privacy notice describes", as
     workers: 0,
   });
   expect(requests.elsewhere).toEqual([]);
+});
+
+// TKT-102: the server now puts a child's data into the page, so the page itself needs guarding.
+test("a child's page is never stored, and shows nothing of another family's child", async ({
+  context,
+  browser,
+  parent,
+}) => {
+  void parent;
+  const child = await createChild(context.request, "Zebedeequill");
+  const own = await context.request.get(`/play/${child.id}`);
+  expect(own.headers()["cache-control"]).toContain("no-store");
+  expect(await own.text()).toContain("Zebedeequill"); // it did come with the page
+
+  const other = await browser.newContext();
+  const stranger = uniqueParent();
+  await registerThroughApi(other.request, stranger);
+  for (const path of ["", "/categories/alphabet"]) {
+    const response = await other.request.get(`/play/${child.id}${path}`);
+    expect(await response.text(), `/play/:childId${path}`).not.toContain("Zebedeequill");
+  }
+  // Signed out altogether: sent to log in, with nothing of the child.
+  const anonymous = await browser.newContext();
+  const away = await anonymous.request.get(`${WEB_URL}/play/${child.id}`, { maxRedirects: 0 });
+  expect(away.status()).toBeGreaterThanOrEqual(300);
+  expect(await away.text()).not.toContain("Zebedeequill");
+
+  await deleteAccount(other.request, stranger);
+  await other.close();
+  await anonymous.close();
 });

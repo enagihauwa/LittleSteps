@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { BigButton, type BigButtonSize, type BigButtonVariant } from "@/components/ui-child";
 import { useAudio } from "@/hooks/useAudio";
+import { useHydrated } from "@/hooks/useHydrated";
 
 import { SpeakerIcon, SpeakerOffIcon, SpeakerWavesIcon } from "./audio-icons";
 
@@ -34,6 +35,8 @@ export function AudioButton({
   className?: string;
 }) {
   const { play, muted } = useAudio();
+  // In the server's HTML a tap would be lost, so the button waits until it can answer.
+  const hydrated = useHydrated();
   const [active, setActive] = useState(false);
   const mounted = useRef(true);
 
@@ -59,6 +62,7 @@ export function AudioButton({
       variant={variant}
       size={size}
       icon={icon}
+      disabled={!hydrated}
       className={className}
       data-state={muted ? "muted" : active ? "playing" : "idle"}
       onClick={() => void onClick()}

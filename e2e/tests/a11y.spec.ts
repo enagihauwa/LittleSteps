@@ -134,10 +134,10 @@ test.describe("accessibility scan", () => {
       await a11y.scan(`/play/:childId${path}`);
     }
 
-    await page.route("**/api/v1/children/*/categories", (route) => route.abort());
-    await page.goto(`/play/${child.id}`);
+    await page.route("**/api/v1/children/*/rewards", (route) => route.abort());
+    await page.goto(`/play/${child.id}/rewards`);
     await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
-    await a11y.scan("child home when the server cannot be reached");
+    await a11y.scan("a child screen when the server cannot be reached");
 
     a11y.report(testInfo);
   });

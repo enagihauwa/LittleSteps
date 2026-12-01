@@ -23,7 +23,7 @@ Frankfurt is the closest Render region to Nigeria, and keeping all parts there a
 
 ## How the parts connect
 
-The browser talks only to the web app. The web app forwards `/api/*` to the API (`API_PROXY_TARGET`, fixed **at build time**), so cookies stay first-party and no cross-origin setup is needed. No cookie domain is set. No custom domain: the free `*.vercel.app` and `*.onrender.com` addresses come with HTTPS.
+The browser talks only to the web app. The web app forwards `/api/*` to the API (`API_PROXY_TARGET`, fixed **at build time** for forwarding, and **also needed while running**: the server fetches child screens' data from it, TKT-102), so cookies stay first-party and no cross-origin setup is needed. No cookie domain is set. No custom domain: the free `*.vercel.app` and `*.onrender.com` addresses come with HTTPS.
 
 ## Settings
 

@@ -45,6 +45,10 @@ for (const [name, path, signedIn] of pages.filter(([n]) => !only || n === only))
       "--quiet",
       "--no-enable-error-reporting",
       "--only-categories=performance",
+      // PERF_THROTTLING=devtools really slows the network and processor, instead of estimating.
+      ...(process.env["PERF_THROTTLING"]
+        ? [`--throttling-method=${process.env["PERF_THROTTLING"]}`]
+        : []),
       "--output=json",
       `--output-path=${report}`,
       '--chrome-flags="--headless=new --mute-audio"',

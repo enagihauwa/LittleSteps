@@ -1,4 +1,4 @@
-# Backlog — ordered index (105 tickets)
+# Backlog — ordered index (106 tickets)
 
 Full ticket text: `tickets/EPICS/`. Order = recommended implementation order (dependencies first). Status here mirrors the epic files; only TKT-001 is READY until the plan is approved.
 Effort: S/M/L · Priority: P0–P3.
@@ -106,9 +106,10 @@ Effort: S/M/L · Priority: P0–P3.
 | 99    | TKT-087 | Monitoring, error handling, housekeeping                                     | 14   | P1  | M      | 085                     | BACKLOG |
 | 100   | TKT-088 | Production verification, runbook, MVP sign-off                               | 14   | P0  | M      | 086, 087, 077, 080      | BACKLOG |
 | 101   | TKT-101 | Badge celebration fits small phones without scrolling                        | 13   | P2  | S      | 078                     | DONE    |
-| 102   | TKT-102 | Child screens show their content and answer taps sooner                      | 13   | P1  | L      | 079                     | BACKLOG |
+| 102   | TKT-102 | Child screens show their content and answer taps sooner                      | 13   | P1  | L      | 079                     | BLOCKED |
 | 103   | TKT-103 | Smaller JavaScript on child screens                                          | 13   | P2  | M      | 079                     | BACKLOG |
 | 104   | TKT-104 | Security review follow-ups                                                   | 13   | P2  | M      | 080                     | BACKLOG |
 | 105   | TKT-105 | Privacy gaps found in review                                                 | 13   | P1  | L      | 081, 082                | BACKLOG |
+| 106   | TKT-106 | A tap is sometimes lost in the sorting game on Safari's engine               | 13   | P2  | S      | 056                     | BACKLOG |
 
 Notes: **EPIC 15 (TKT-089 to TKT-099, added 2026-11-16)** adds motion, Lottie, Three.js and the adaptive learning engine; its tickets are placed where they are needed (after TKT-034, TKT-041, TKT-043, TKT-059, TKT-068 and TKT-079) and are PROPOSED until the owner confirms; TKT-094 has an approval gate (new child learning data). Parallelisable work (e.g. 037–041 with renderers, 069–072 with feature work, 082 decision gathering) is described in DEVELOPMENT_ROADMAP.md.

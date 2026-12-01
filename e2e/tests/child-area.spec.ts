@@ -32,18 +32,17 @@ test.describe("the child's area", () => {
     page,
     child,
   }) => {
-    await page.route("**/api/v1/children/*/categories", (route) =>
-      route.abort("connectionrefused"),
-    );
-    await page.goto(`/play/${child.id}`);
+    // The badge shelf: the browser fetches it itself (the home screen's data comes with the page).
+    await page.route("**/api/v1/children/*/rewards", (route) => route.abort("connectionrefused"));
+    await page.goto(`/play/${child.id}/rewards`);
     await expect(page.getByText("Oops! Let's try again")).toBeVisible();
     // Nothing alarming and no technical words.
     await expect(page.getByText(/error|exception|stack|500|network/i)).toHaveCount(0);
 
-    // The server comes back: trying again shows the games.
-    await page.unroute("**/api/v1/children/*/categories");
+    // The server comes back: trying again shows the badges.
+    await page.unroute("**/api/v1/children/*/rewards");
     await page.getByRole("button", { name: "Try again" }).click();
-    await expect(page.getByRole("link", { name: /^Alphabet/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "My badges" })).toBeVisible();
   });
 
   test("the grown-ups gate: a wrong answer gets a new question, the right one and a hold lets through", async ({
@@ -95,6 +94,8 @@ test.describe("the child's area", () => {
     });
     await page.goto(`/play/${child.id}`);
     await expect(page.getByRole("link", { name: /^Alphabet/ })).toBeVisible();
+    // Wait for the app to start (it marks the page then).
+    await expect(page.locator("html[data-motion]")).toBeAttached();
     await expect(page.getByText("Time for a rest")).toHaveCount(0);
 
     await page.evaluate(() =>

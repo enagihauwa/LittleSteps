@@ -173,6 +173,8 @@ test.describe("layout", () => {
     });
     await page.goto(`/play/${child.id}`);
     await expect(page.getByRole("link", { name: /^Alphabet/ })).toBeVisible();
+    // Wait for the app to start (it marks the page then).
+    await expect(page.locator("html[data-motion]")).toBeAttached();
     await page.evaluate(() =>
       (window as unknown as { skewClock: (ms: number) => void }).skewClock(6 * 60_000),
     );
