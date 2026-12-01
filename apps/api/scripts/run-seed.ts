@@ -8,6 +8,13 @@ import { seedRewards } from "../src/seed/seed-rewards";
 
 /** `pnpm db:seed`: puts the learning content into the database named by DATABASE_URL. */
 async function main(): Promise<void> {
+  // The same settings file the API and the other database commands read. A value already in the
+  // environment (CI, production, the browser tests) wins over the file.
+  try {
+    process.loadEnvFile(".env");
+  } catch {
+    // No apps/api/.env: rely on the real environment.
+  }
   const url = process.env["DATABASE_URL"];
   if (!url) throw new Error("DATABASE_URL is not set");
   const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });

@@ -1,146 +1,116 @@
 # LittleSteps
 
-Interactive, play-based learning web app for toddlers (ages 2–5), with a parent-managed account and a separate parent dashboard. Working name.
+Play-based learning for children aged 2 to 5, run through a parent's account. A child plays short, calm games; the parent sees how it is going. Built as a web app for phones, tablets and computers.
 
-> **Status: planning complete, implementation not started.** Everything below describing commands or services is the _target_ setup and becomes accurate as tickets land (see `TASKS.md`).
+> **Status (December 2026): a working app that runs locally. It is not hosted, and not ready for real families** (see [Limitations](#limitations)).
+
+## What it does
+
+**For a child**
+
+- A home screen with five topics: alphabet, numbers, colours and shapes, animals, everyday objects (24 lessons, 84 activities).
+- Eight kinds of activity: flashcards, multiple choice, picture recognition, matching, memory, puzzles, sorting and counting. Each works by tap and keyboard; matching, puzzles and sorting also by drag.
+- Kind feedback (no red crosses, scores or timers), stars and 11 badges.
+- Spoken words using the device's voice, always written on screen too.
+- A calm mode, and no movement for devices set to reduce motion.
+
+**For a parent**
+
+- Register, log in and reset a forgotten password.
+- Up to six child profiles: a nickname, an age group and a picture. Nothing else about a child is asked for.
+- A dashboard, a printable progress report, activity history and gentle ideas for what to play next.
+- A break reminder, and a "grown-ups" question that keeps little fingers out of the parent area.
+- Download all your data, or delete a child or the whole account.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 24, [pnpm](https://pnpm.io) 10, [Docker](https://www.docker.com) (running) and Git.
+
+```bash
+git clone https://github.com/enagihauwa/LittleSteps.git
+cd LittleSteps
+pnpm install
+
+cp apps/api/.env.example apps/api/.env          # settings; the examples work as they are
+cp apps/web/.env.example apps/web/.env.local
+
+pnpm infra:up                                   # PostgreSQL and a test mailbox, in Docker
+pnpm --filter @littlesteps/shared build
+pnpm db:migrate:deploy                          # create the tables
+pnpm db:seed                                    # load the lessons and badges
+pnpm dev
+```
+
+(In Windows PowerShell, `cp` works the same way.)
+
+Then open **http://localhost:4900** and choose **Create account**. Use made-up details.
+
+| What                    | Where                          |
+| ----------------------- | ------------------------------ |
+| The app                 | http://localhost:4900          |
+| API documentation       | http://localhost:4800/api/docs |
+| Emails the app has sent | http://localhost:8125          |
+
+Password-reset emails are caught by the test mailbox; nothing is sent to the internet. Use `localhost`, not `127.0.0.1`. Stop the databases with `pnpm infra:down` (data is kept).
+
+## Built with
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Framer Motion on the front; NestJS, Prisma and PostgreSQL behind; Playwright, Vitest and Jest for tests.
+
+```
+apps/web          the website (child, parent and public screens)
+apps/api          the REST API: accounts, content, progress, rewards
+packages/shared   rules and types used by both
+packages/learning-engine   adaptive practice logic (built and tested, not yet used by the app)
+prisma/           database schema, migrations and lesson content
+e2e/              tests in real browsers
+docs/, tickets/   design, decisions, reviews and the work record
+```
+
+## Tests
+
+```bash
+pnpm lint && pnpm typecheck
+pnpm test                                  # unit and integration tests (needs pnpm infra:up)
+pnpm install:browsers                      # once
+pnpm --filter @littlesteps/e2e e2e         # real browsers; about 30 minutes
+```
+
+At the time of writing: about 2,600 unit and integration tests (shared 124, learning engine 110, API 722, web about 1,650). The browser tests cover Chromium and WebKit, desktop and phone sizes; the last full run on GitHub had 218 passed and 9 skipped, with 2 that passed on a second try. GitHub Actions runs all of this, and a secret scan, on every push to `main`.
+
+## Safety and privacy
+
+- No child accounts, no adverts, no analytics, no third-party scripts, no links out of the children's area.
+- Every request for a child's data checks it belongs to the signed-in parent; a test covers every API route.
+- Passwords are stored only as Argon2id hashes; sign-in uses `httpOnly` cookies; a strict content security policy.
+- The log of requests keeps no names, ids, device details or internet addresses (details of server errors are still to be trimmed).
+- Reviews written up, with their open points: [security](docs/SECURITY_REVIEW.md), [privacy](docs/PRIVACY_REVIEW.md), [accessibility](docs/ACCESSIBILITY.md), [performance](docs/PERFORMANCE.md), [data protection assessment](docs/DPIA.md).
+
+## Limitations
+
+Stated plainly, because they matter:
+
+- **Not hosted.** A free setup is proposed in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) and has not been tried.
+- **One serious security point is open:** behind the web server all visitors share one rate limit, so it must be fixed before going live.
+- **No legal review** of the privacy notice or terms, and no independent security review.
+- **No real phones or tablets** were used, and **no screen reader** was tried. Sound, speech and touch drag need checking on real devices.
+- **Speed on slow phones:** child screens show their content in about 1 s in the simulated test and about 3 s when really slowed (target 2.5 s); taps can take longer than the 100 ms target.
+- **Adaptive difficulty is not built.** The logic exists in `packages/learning-engine`, but the app does not use it.
+- Pictures are emoji for now, and there are no animal sound recordings (animal sounds are spoken as words).
 
 ## Documentation
 
-| Doc                                                        | Purpose                                              |
-| ---------------------------------------------------------- | ---------------------------------------------------- |
-| [docs/PRD.md](docs/PRD.md)                                 | Product requirements (FR/NFR, scope, open questions) |
-| [docs/USER_STORIES.md](docs/USER_STORIES.md)               | User stories and acceptance criteria                 |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)               | System architecture                                  |
-| [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md)         | Schema and Prisma proposal                           |
-| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md)     | Planned API contract                                 |
-| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)             | Design standards                                     |
-| [docs/SECURITY.md](docs/SECURITY.md)                       | Security, privacy, child safety                      |
-| [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) | Milestones and order                                 |
-| [docs/DECISIONS.md](docs/DECISIONS.md)                     | Decision log (ADRs)                                  |
-| [tickets/](tickets/README.md)                              | Ticket system and 88-ticket backlog                  |
-| [TASKS.md](TASKS.md) · [CHANGELOG.md](CHANGELOG.md)        | Progress and changes                                 |
-| [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md)            | Instructions for contributors and AI agents          |
+[Product requirements](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_DESIGN.md) · [API](docs/API_DOCUMENTATION.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Security](docs/SECURITY.md) · [Decisions](docs/DECISIONS.md) · [Content guide](docs/CONTENT_GUIDE.md) · [Asset licences](docs/ASSET_LICENSES.md)
 
-## Stack
+Progress: [TASKS.md](TASKS.md), [CHANGELOG.md](CHANGELOG.md) and [tickets/](tickets/README.md). For contributors and AI tools: [AGENTS.md](AGENTS.md).
 
-Next.js (App Router) · React · TypeScript · Tailwind CSS · Framer Motion · NestJS · PostgreSQL · Prisma · pnpm workspaces · Jest · Vitest + React Testing Library · Playwright · Swagger/OpenAPI.
+## Notes for developers
 
-## Target repository layout
+- The API checks its settings at start-up and lists every problem; in production it refuses placeholder secrets, development database passwords, insecure cookies and plain `http`.
+- API tests use their own databases whose names must end in `_test`; browser tests use `littlesteps_e2e` and their own ports (4810, 4910). Neither touches your development data. More in [e2e/README.md](e2e/README.md).
+- Database commands (run from the repository root): `pnpm db:migrate`, `db:status`, `db:generate`, and `db:reset` (**deletes your local data**).
+- `pnpm infra:reset` also deletes the local database.
 
-```
-apps/web  apps/api  packages/shared  prisma/  e2e/  docs/  tickets/
-```
+## Licence
 
-## Prerequisites (target)
-
-Node.js 24 (or the version in `.nvmrc`), pnpm 10, Docker (PostgreSQL + Mailpit), Git.
-
-## Getting started (available after TKT-002/004/007/010/013)
-
-```bash
-pnpm install
-pnpm infra:up                  # Postgres + Mailpit in Docker (works with no .env)
-cp apps/api/.env.example apps/api/.env             # never commit real .env files
-cp apps/web/.env.example apps/web/.env.local
-pnpm db:migrate && pnpm db:seed                    # after TKT-010
-pnpm dev                       # web on :4900, API on :4800 (docs at :4800/api/docs)
-```
-
-Common scripts: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm e2e`.
-
-### API (available now — TKT-007)
-
-```bash
-cp apps/api/.env.example apps/api/.env     # real .env is git-ignored
-pnpm --filter @littlesteps/shared build    # shared package must be built first
-pnpm --filter @littlesteps/api build && pnpm --filter @littlesteps/api start   # or: start:dev
-```
-
-The API validates its environment at boot and refuses to start with a readable error listing every problem (values are never printed). In production it also rejects placeholder secrets, dev DB credentials, insecure cookies and non-https URLs. Everything is served under `/api/v1`. Health probes: `GET /api/v1/health` (liveness) and `/api/v1/health/ready` (readiness). Logs are structured JSON (pretty in development; `LOG_LEVEL` configurable) with credentials, cookies, tokens and emails redacted and query strings dropped. Tests: `pnpm --filter @littlesteps/api test` (Jest; needs Node ≥ 24.9, see ADR-019). Tests ignore `.env` files. Note: Windows reserves port ranges that can change after a reboot (here 4008–4407 and 4506–4605); the default API port 4800 is fine.
-
-### Database (available now — TKT-010)
-
-Schema: `prisma/schema.prisma`; migrations: `prisma/migrations/`; design notes: `docs/DATABASE_DESIGN.md`. Run Prisma commands from the repo root through the scripts (they read `DATABASE_URL` from `apps/api/.env` or the environment):
-
-```bash
-pnpm infra:up                    # database must be running
-pnpm db:migrate                  # create/apply a migration in development (prisma migrate dev)
-pnpm db:migrate:deploy           # apply existing migrations (CI/production)
-pnpm db:status                   # show migration status
-pnpm db:reset                    # DROPS and recreates the dev database (local data only)
-pnpm db:generate                 # regenerate the Prisma client (also runs on install)
-```
-
-The generated client (`apps/api/src/generated/`) is git-ignored. See **Testing the API** below for the test commands.
-
-### Web app (available now — TKT-013)
-
-Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, Framer Motion, tested with Vitest and React Testing Library.
-
-```bash
-pnpm --filter @littlesteps/web dev       # http://localhost:4900  (dev server)
-pnpm --filter @littlesteps/web build     # production build
-pnpm --filter @littlesteps/web start     # serve the production build on :4900
-pnpm --filter @littlesteps/web test      # Vitest (add `:watch` to watch)
-```
-
-- Open **http://localhost:4900** (the server binds to `localhost`, which on Windows is IPv6 `::1`, so `127.0.0.1:4900` will not connect). Port 4900 is used because 3000 is commonly taken by other local projects (ADR-028).
-- **Same-origin API proxy (ADR-002):** the browser only talks to the web origin; Next.js forwards `/api/*` to the API (`API_PROXY_TARGET`, default `http://localhost:4800`; see `apps/web/.env.example`). Next evaluates rewrites when the app is built/started, so set the variable for both `build` and `start` in deployments. With both servers running, `http://localhost:4900/api/v1/health/ready` returns the API's readiness.
-- Layout: route groups `(marketing)`, `(auth)`, `(parent)`, `(child)` (placeholder layouts until TKT-017); `components/`, `features/`, `hooks/`, `services/`, `types/`, `styles/`, `lib/` follow docs/ARCHITECTURE.md. `@/*` maps to `apps/web/*`.
-- **Design tokens:** `apps/web/styles/tokens.css` is the only place raw colours may appear; components use role utilities (`bg-page`, `text-fg`, `bg-brand`, `rounded-control`, ...) so the parent and child treatments switch by `data-theme`. Rules, the contrast table and fonts: `docs/DESIGN_SYSTEM.md`. Font licences: `docs/ASSET_LICENSES.md`.
-- **Component gallery:** run the dev server and open http://localhost:4900/dev/gallery to see and try every child component (it returns 404 in production). Child components: `@/components/ui-child` (`BigButton`, `TileCard`, `StarMeter`, `ProgressDots`, `Mascot`); rules in `docs/DESIGN_SYSTEM.md` section 12.
-- **Motion and accessibility:** reduced motion follows the device setting or an in-app calm mode (`useMotionPreference`); shared animations have calm forms (`useMotionVariants`); the root layout provides a skip link (every page needs `<main id="main-content">`), a screen-reader announcer (`useAnnounce`) and a default keyboard focus ring. Details: `docs/DESIGN_SYSTEM.md` section 11.
-- Next.js 16 note: the old `middleware` file convention is now called **`proxy`** (relevant for route protection, TKT-029).
-- The shared package must be built first; `pnpm dev`, `pnpm test` and `pnpm typecheck` at the repo root do that automatically.
-
-### Testing the API (available now — TKT-012)
-
-```bash
-pnpm test                                            # everything (shared + API unit + integration)
-pnpm --filter @littlesteps/api test:unit             # no database needed
-pnpm --filter @littlesteps/api test:integration      # real PostgreSQL; needs `pnpm infra:up`
-pnpm --filter @littlesteps/api test:coverage         # both projects + coverage summary (coverage/lcov-report)
-```
-
-- **unit** (`src/**/*.spec.ts`, `test/unit`, `test/http`): no database. `test/http` boots the whole app with a fake Prisma to test HTTP behaviour.
-- **integration** (`test/integration/*.int-spec.ts`): real PostgreSQL. `littlesteps_test` is the migrated _template_; every Jest worker lazily clones its **own** database (`littlesteps_test_w<N>`) and every table is emptied before each test, so tests are independent and run in parallel safely. Every helper refuses to touch a database whose name does not end in `_test` (or `_test_w<N>`).
-- **Writing an integration test:**
-  ```ts
-  const db = useTestDatabase(); // creates/resets this worker's database
-  it("...", async () => {
-    const child = await db.make.child(); // factories create unique rows (and their parents)
-    const app = await createTestApp(); // the real app on the same database
-    await app.request().get("/api/v1/..."); // app.agent() keeps cookies and sends X-LS-Client
-    await app.close();
-  });
-  ```
-  Helpers: `test/helpers/` (`useTestDatabase`, `createTestApp`, `InMemoryMailer`), `test/factories/` (parents, children, content tree, attempts, rewards), `test/fixtures/minimal-content.ts` (a small alphabet lesson; a fixture, not product data).
-- **Slow machine?** Tests use generous timeouts (60 s API, 30 s web; `JEST_TIMEOUT_MS` overrides) because antivirus scanning of `node_modules`, Docker/WSL2 and IDEs can slow everything several-fold. Excluding the project folder from Windows Defender real-time scanning is the single biggest speed-up (your decision; I have not changed any system setting).
-- CI runs the same commands against a Postgres service (`TEST_DATABASE_URL`, name must end in `_test`).
-
-### API documentation (available now — TKT-009)
-
-When not in production the API serves Swagger UI at http://localhost:4800/api/docs (raw spec at `/api/docs-json`, `/api/docs-yaml`). In production these routes return 404. Export the spec to a file with `pnpm --filter @littlesteps/api openapi:export [path]` (writes `apps/api/openapi.json` by default; git-ignored). Add `@ApiTags(API_TAGS.X)`, `@ApiOperation` and DTOs with `@ApiProperty` to every new endpoint; a test validates the generated document.
-
-### Local infrastructure (available now — TKT-004)
-
-| Service       | Host address                                    | Notes                                                                                                                                 |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| PostgreSQL 17 | `127.0.0.1:5442`                                | User `littlesteps`, password `littlesteps_dev_only` (fake, dev only). Databases: `littlesteps`, `littlesteps_test`, `littlesteps_e2e` |
-| Mailpit       | SMTP `127.0.0.1:1125`, UI http://localhost:8125 | Catches all outgoing dev email                                                                                                        |
-
-- Ports are deliberately unusual so they don't clash with other local Postgres/Mailpit instances. Override via the root `.env` (see `.env.example`).
-- Services bind to `127.0.0.1` only.
-- `pnpm infra:down` stops the services and keeps data. **`pnpm infra:reset` deletes the dev database volume** (and re-creates the test databases) — local data only.
-- The test databases are created by `docker/postgres/init/` only when the data volume is first created; after changing that script run `pnpm infra:reset`.
-- Connection strings are plain `postgresql://user:password@host:port/database` URLs.
-
-## Principles
-
-Child safety and privacy first: no ads, no tracking, no child accounts, no external links in the child experience. Business logic lives in the API. Ticket-driven development: no feature without a ticket, no ticket marked DONE without verified acceptance criteria.
-
-## Continuous integration
-
-`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests: install (frozen lockfile) → format check → lint → build → typecheck → test (with a Postgres service for future integration tests), plus a non-blocking `pnpm audit --prod` and a gitleaks secret scan over full history. Dependabot (`.github/dependabot.yml`) proposes weekly dependency, Actions and Docker updates. Run the same checks locally with `pnpm format:check && pnpm lint && pnpm build && pnpm typecheck && pnpm test`.
-
-> The workflow has been statically validated (`actionlint`) but has **not yet run on GitHub**: that needs a GitHub remote, which has not been created (see `tickets/BLOCKED.md`).
+All rights reserved to the project owner. Third-party fonts and other assets are listed in [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md).
