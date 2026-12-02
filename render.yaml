@@ -1,0 +1,41 @@
+# Render Blueprint for the API (TKT-082, docs/DEPLOYMENT.md). Free plan: it sleeps when idle.
+# Values marked `sync: false` are asked for in Render's page when the blueprint is created:
+# never put them in this file.
+services:
+  - type: web
+    name: littlesteps-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /api/v1/health
+    buildCommand: >-
+      corepack enable && pnpm install --frozen-lockfile --prod=false &&
+      pnpm --filter @littlesteps/shared build &&
+      pnpm --filter @littlesteps/api build &&
+      pnpm db:migrate:deploy &&
+      pnpm db:seed
+    startCommand: node apps/api/dist/main.js
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "0"
+      - key: LOG_LEVEL
+        value: info
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: WEB_BASE_URL
+        sync: false
+      - key: MAIL_HOST
+        value: localhost
+      - key: MAIL_PORT
+        value: "2525"
+      - key: MAIL_FROM
+        value: "LittleSteps <no-reply@littlesteps.example>"
