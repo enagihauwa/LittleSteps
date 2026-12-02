@@ -5,3 +5,5 @@ c70c1a117871b7299d8dba15e52ef0508c8e8314:apps/api/test/integration/privacy-revie
 f8ec35e2807c4cd6eed0e6112d3771c24ed06a0f:e2e/fixtures/index.ts:generic-api-key:8
 # Not a password: the made-up address http://api.internal:4800 in a test.
 2f6543fab56ad5588358e29b84ae7d8941f00e0b:apps/web/lib/server/prefetch.test.tsx:generic-api-key:44
+# Not a password: a made-up test value in a test (TKT-104).
+cf09980a8950e0d2d320ddf67260d1e72221e74d:apps/api/test/integration/security-review.int-spec.ts:generic-api-key:91
