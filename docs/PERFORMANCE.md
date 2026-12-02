@@ -102,3 +102,51 @@ LCP, five runs each, same laptop. "Simulated" is Lighthouse's usual estimate; "t
 A flicker was found and fixed on the way: with the flashcard code loaded separately, the card appeared, vanished and came back on a slow connection.
 
 If the API is slow (over 2 s), down or refuses the session, the page loads as before and the browser asks for itself.
+
+## Motion, size budgets and flashing (TKT-099, 2 December 2026)
+
+### What is enforced on every browser-test run
+
+| Check                                  | Rule                                                                                                                                                                                        | File                       |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| JavaScript size per first visit (gzip) | Public pages 270 KB, parent pages 300 KB, child pages 330 KB (these count code the page loads ahead, such as the celebration player)                                                        | `e2e/tests/budget.spec.ts` |
+| Heavy code on the wrong pages          | The animation player and Three.js may not load on public or parent pages; Three.js never on a child page                                                                                    | same                       |
+| Flashing                               | Recorded frames of a whole lesson, with the badge, in full motion and in calm mode: no more than 3 flashes in any second (a flash is a pair of opposite brightness changes of at least 10%) | `e2e/tests/flash.spec.ts`  |
+
+Each check has a test that proves it fails when it should (an over-size page, and a screen deliberately strobed at about 12 times a second).
+
+**These budgets are ceilings, not the NFR-4 target.** The target is 200 KB per child route; the pages are at 258 to 270 KB to start, so the target is not met (TKT-103). The ceilings stop it getting worse; lower them when TKT-103 lands. The ticket asked for a post-build script; the check runs against the built app in the browser tests instead, because which scripts a page loads is only known by loading it.
+
+### Smoothness and memory (`node perf/frames.mjs`)
+
+A lesson played to its badge, 390 px wide:
+
+| Setting             | Frames per second | Worst frame | Frames over 100 ms | Memory |
+| ------------------- | ----------------- | ----------- | ------------------ | ------ |
+| Normal              | 60                | 17 ms       | 0                  | 8 MB   |
+| Processor 4× slower | 58                | 83 ms       | 0                  | 8 MB   |
+
+Good on this laptop. It does not stand in for an old phone.
+
+### Reduced motion and calm mode
+
+Already covered by `e2e/tests/motion.spec.ts` (TKT-077): five child screens must be pixel-identical a second apart with the device setting and with calm mode. The celebrations and the badge are the exception by design: they still fade in softly in calm mode, and appear without movement when motion is off. The flashing test above also runs in calm mode. **Not tested:** that every single animation obeys the setting, screen by screen; the check is on the settled screens and on brightness.
+
+The largest single step in brightness seen in a lesson (the full-screen badge appearing) was about 0.3, once, not repeated: not a flash.
+
+### Photosensitivity checklist (every animation and scene in the app)
+
+| Animation                                                                                                                 | Result                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Celebration pieces, star, star-burst, sparkles, mascot reactions, floating mascot, category backgrounds, page transitions | Reviewed in DESIGN_SYSTEM.md section 17; none flashes; the fastest repeat is under 2 a second                                                     |
+| Badge reveal                                                                                                              | One spring pop (scale), then still; a soft fade in calm mode; covered by the recorded-frames test                                                 |
+| Memory card flip, matching and sorting highlights, drag                                                                   | Movement of a card or a static glowing ring: no repeating brightness change (no `infinite` or `repeat` in the code outside the items listed here) |
+| Loading skeletons (parent)                                                                                                | A slow fade between full and half strength, once every 2 seconds; calmed by reduced motion                                                        |
+| Button spinner (parent)                                                                                                   | A rotation, not a brightness change                                                                                                               |
+| 3D scenes                                                                                                                 | Only in the development gallery, which production does not serve; the 3D code never loads on a child screen (tested)                              |
+
+A search of the code for `animate-`, `infinite`, `repeat:` and `@keyframes` found only the items above. Hint glows were read in the code, not recorded.
+
+### What was not measured
+
+Real old phones and tablets, a real slow network beyond Lighthouse's, battery use, and 3D scenes on a child screen (none exist). **Please try the child screens on the oldest device you have**, in both normal and calm mode, and tell me if anything stutters or looks too bright.

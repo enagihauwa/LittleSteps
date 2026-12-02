@@ -148,7 +148,7 @@ Goal: make the child experience colourful, lively and varied: richer colour and 
 
 **TICKET ID:** TKT-099
 **TICKET TITLE:** Motion, 3D and animation QA (performance, low-end devices, photosensitivity)
-**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** BACKLOG · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-092, TKT-097, TKT-079
+**EPIC:** 15 · **PRIORITY:** P1 · **STATUS:** DONE (partly: see COMPLETED.md) · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-092, TKT-097, TKT-079
 
 **DESCRIPTION / OBJECTIVE:** Prove the lively child experience is also fast, smooth on modest devices, calm when asked, and safe for photosensitive children.
 **SCOPE:** Performance budgets for the child routes (initial JavaScript, the lazy animation and 3D chunks, frame times, memory) measured and enforced in a post-build script like `check:build`; a low-end profile run (CPU and network throttling) in a real browser; a calm-mode and reduced-motion sweep over every animated screen; a photosensitivity review of every animation and scene (no flashing more than 3 times a second, no large high-contrast flicker) with a written checklist; a check that heavy chunks never load in the parent area or on screens without them; results and any fixes.

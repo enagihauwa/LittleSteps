@@ -836,3 +836,10 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Accepted with reasons (docs/SECURITY_REVIEW.md):** F-07 and F-08 (package advisories reachable only from developer tools; upgrade with Dependabot's pull request, with the dev servers stopped: I did not change packages while your dev server was running), F-12 (a breached-password service needs your approval).
 - **Results:** API 48 suites, 727 tests passed; lint and typecheck clean; smoke and account browser tests 11 of 11 against the localhost-only API.
 - **Not verified:** the pinned actions run for the first time on the next push; real mail delivery (Mailpit only).
+
+## TKT-099 — Motion, 3D and animation QA (2026-12-02): done, with limits
+
+- **Done:** size ceilings and "no heavy code on the wrong page" checks (`e2e/tests/budget.spec.ts`); a recorded-frames flashing test in full motion and calm mode (`flash.spec.ts`); a smoothness and memory script (`e2e/perf/frames.mjs`); a written photosensitivity checklist for every animation found in the code; results in docs/PERFORMANCE.md. Each check has a test that proves it fails when it should.
+- **Results:** no flashing found (3 repeats per mode); 60 frames a second normally and 58 with the processor 4 times slower, worst frame 83 ms, 8 MB memory; heavy code stays off parent and public pages.
+- **Honest limits:** the size checks are ceilings above today's sizes, not the 200 KB target (TKT-103); the ticket's "post-build script" is a browser test instead; reduced motion was swept on settled screens, not on every animation; no real low-end device. The dependency on TKT-097 (adaptive play UI) does not apply: that feature is not built.
+- **Mistake found and repaired while writing this up:** some of my earlier edits to TASKS.md, BACKLOG.md and two epic files wrote a literal `$1` over lines (a replacement-code slip). They were restored from the last good version; no content was lost.

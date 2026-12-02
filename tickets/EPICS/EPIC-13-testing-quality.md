@@ -162,7 +162,9 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 ---
 
-**TICKET ID:** $1DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-080
+**TICKET ID:** TKT-104
+**TICKET TITLE:** Security review follow-ups
+**EPIC:** 13 · **PRIORITY:** P2 · **STATUS:** DONE · **ESTIMATED EFFORT:** M · **DEPENDENCIES:** TKT-080
 
 **DESCRIPTION / OBJECTIVE:** Close the low findings of docs/SECURITY_REVIEW.md (F-07, F-08, F-11, F-12, F-14, F-15, F-16).
 **SCOPE:** Upgrade or override the flagged packages (with the development servers stopped); email on password change and reset; consider a breached-password check (needs the owner's approval if it calls an outside service); generic message for a bad request body and no values in logged database errors; development API on this computer only; pin CI actions to commits and decide whether the audit should fail the build.
