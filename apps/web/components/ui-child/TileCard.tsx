@@ -60,7 +60,7 @@ export function TileCard(props: TileCardProps) {
 
   const classes = [
     "flex min-h-40 min-w-touch-child touch-manipulation select-none flex-col items-center justify-center gap-3",
-    "cursor-pointer rounded-card p-5 text-center font-heading text-kid-title font-bold shadow-card",
+    "cursor-pointer rounded-xl border-4 border-surface p-5 text-center font-heading text-kid-title font-bold shadow-card",
     "active:shadow-pillow-pressed",
     TILE_TONES[tone],
     className,
@@ -68,13 +68,20 @@ export function TileCard(props: TileCardProps) {
 
   const content = (
     <>
-      <span aria-hidden="true" className="text-kid-display leading-none">
+      <span
+        aria-hidden="true"
+        className="flex size-28 items-center justify-center rounded-full bg-surface/90 text-kid-display leading-none shadow-ui-md"
+      >
         {icon}
       </span>
       <span>{title}</span>
       {/* A real space: without it the accessible name reads "Alphabet2 of 3 stars". Whitespace is
           not rendered in this flex layout, but it IS part of the computed name. */}{" "}
-      {stars === undefined ? null : <StarMeter value={stars} size="sm" />}
+      {stars === undefined ? null : (
+        <span className="rounded-full bg-surface px-3 py-1">
+          <StarMeter value={stars} size="sm" />
+        </span>
+      )}
     </>
   );
 

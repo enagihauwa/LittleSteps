@@ -843,3 +843,9 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Results:** no flashing found (3 repeats per mode); 60 frames a second normally and 58 with the processor 4 times slower, worst frame 83 ms, 8 MB memory; heavy code stays off parent and public pages.
 - **Honest limits:** the size checks are ceilings above today's sizes, not the 200 KB target (TKT-103); the ticket's "post-build script" is a browser test instead; reduced motion was swept on settled screens, not on every animation; no real low-end device. The dependency on TKT-097 (adaptive play UI) does not apply: that feature is not built.
 - **Mistake found and repaired while writing this up:** some of my earlier edits to TASKS.md, BACKLOG.md and two epic files wrote a literal `$1` over lines (a replacement-code slip). They were restored from the last good version; no content was lost.
+
+## TKT-107 — A more playful child-app look (2026-12-02)
+
+- **Done:** `ChildScenery` (static sky, sun, clouds, hills behind every child screen; decoration only, tokens only), chunkier round Home/Back, Grown-ups becomes a lock icon on phones (name kept), tiles with a white picture bubble and star pill, speech-bubble greeting.
+- **Results:** web typecheck clean, 1651 web unit tests passed; browser accessibility, layout-free keyboard, motion and smoke tests on desktop and mobile Chrome: 25 passed, 1 skipped by design.
+- **Not verified:** real devices, WebKit/Safari rendering of the scenery, the landing page (still plain; not changed).

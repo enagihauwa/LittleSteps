@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 
 ### Added
 
+- A more playful child area: a sunny backdrop (sky, sun, clouds, hills), chunkier round Home and Back buttons, category tiles with a picture bubble and a star pill, and a speech-bubble greeting (TKT-107).
 - Planning deliverables: PRD, user stories, architecture, database design, planned API contract, design system, security plan, roadmap, decision log (`docs/`).
 - Ticket system and 88-ticket backlog across 14 epics (`tickets/`).
 - README, AGENTS.md, CLAUDE.md, TASKS.md.

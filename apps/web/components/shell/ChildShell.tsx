@@ -9,7 +9,7 @@ import { childHome, ROUTES } from "@/lib/routes";
 import { BackIcon, HomeIcon, LockIcon } from "./icons";
 
 const BIG =
-  "inline-flex min-h-touch-child min-w-touch-child cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-control px-5 font-heading text-kid-body font-bold shadow-card";
+  "inline-flex min-h-touch-child min-w-touch-child cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-full border-4 border-surface px-4 font-heading text-kid-body font-bold shadow-card sm:px-6";
 
 /**
  * The child-mode frame: always-visible Home and Back, and a quiet "Grown-ups" door to the
@@ -29,8 +29,8 @@ export function ChildShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex flex-wrap items-center gap-3 p-4">
-        <nav aria-label="Move around" className="flex flex-wrap items-center gap-3">
+      <header className="flex items-center gap-2 p-3 sm:gap-3 sm:p-4">
+        <nav aria-label="Move around" className="flex items-center gap-2 sm:gap-3">
           <Link href={home} className={`${BIG} bg-brand text-on-brand`}>
             <HomeIcon />
             Home
@@ -42,10 +42,10 @@ export function ChildShell({ children }: { children: ReactNode }) {
         </nav>
         <Link
           href={ROUTES.grownUps}
-          className="ml-auto inline-flex min-h-touch-child cursor-pointer items-center gap-2 rounded-control border-4 border-border-strong bg-surface px-4 font-heading text-kid-body font-bold text-fg"
+          className="ml-auto inline-flex min-h-touch-child min-w-touch-child cursor-pointer items-center justify-center gap-2 rounded-full border-4 border-border-strong bg-surface px-3 font-heading text-kid-body font-bold text-fg sm:px-4"
         >
           <LockIcon />
-          Grown-ups
+          <span className="max-sm:sr-only">Grown-ups</span>
         </Link>
       </header>
       <div className="flex-1">{children}</div>

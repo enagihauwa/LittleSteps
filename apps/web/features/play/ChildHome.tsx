@@ -34,7 +34,7 @@ export function ChildHome() {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 p-4 md:p-6">
-      <header className="flex flex-wrap items-center justify-center gap-4 text-center">
+      <header className="flex w-full max-w-2xl flex-wrap items-center justify-center gap-4 rounded-xl border-4 border-rainbow-yellow bg-surface p-4 text-center text-fg shadow-card">
         <Avatar avatarKey={child.avatarKey} size={96} />
         <div className="flex min-w-0 max-w-full flex-col items-center gap-2">
           <h1 className="max-w-full font-heading text-kid-heading font-bold wrap-anywhere">

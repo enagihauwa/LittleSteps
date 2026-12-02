@@ -444,3 +444,5 @@ Import from `@/components/delight`. Every piece reads the motion level: `full` m
 | Transitions                        | One 0.25 s fade and slide.                                                                                                                                  |
 
 Measured in a real browser (frames of the three celebration levels playing together, sampled about 4 times a second): the largest change in the page's brightness between two frames was 0.2 per cent and there were no opposing brightness changes, so no flashes. That sampling cannot see changes faster than about 2 per second, so the review above (and `lib/delight.test.ts`, which checks every variant's flash rate and dip) is the main evidence.
+
+**Child scenery (TKT-107).** `components/shell/ChildScenery` draws a static sky, sun, clouds and hills behind all child screens (`app/(child)/layout.tsx`). It is decoration: hidden from assistive technology, ignores the pointer, never moves, tokens only. Text never sits on it directly except large headings on the pale sky; tiles, panels and buttons are solid. Tiles have a white border, a white picture bubble and a white star pill.

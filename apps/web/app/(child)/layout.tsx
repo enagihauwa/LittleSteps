@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { ChildShell } from "@/components/shell";
+import { ChildScenery, ChildShell } from "@/components/shell";
 import { SessionWatcher } from "@/features/auth/SessionWatcher";
 import { BreakReminderProvider } from "@/features/break/BreakReminder";
 
@@ -11,7 +11,8 @@ import { BreakReminderProvider } from "@/features/break/BreakReminder";
  */
 export default function ChildLayout({ children }: { children: ReactNode }) {
   return (
-    <div data-theme="child" className="min-h-dvh bg-page font-body text-fg">
+    <div data-theme="child" className="relative isolate min-h-dvh bg-page font-body text-fg">
+      <ChildScenery />
       <SessionWatcher />
       <BreakReminderProvider>
         <ChildShell>{children}</ChildShell>
