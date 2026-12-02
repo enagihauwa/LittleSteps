@@ -138,7 +138,7 @@ Standard DoD: see [../README.md](../README.md). Unit/integration tests are writt
 
 **TICKET ID:** TKT-102
 **TICKET TITLE:** Child screens show their content and answer taps sooner
-**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** BLOCKED · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-079
+**EPIC:** 13 · **PRIORITY:** P1 · **STATUS:** DONE (accepted by the owner, 2 December 2026, with the targets partly met) · **ESTIMATED EFFORT:** L · **DEPENDENCIES:** TKT-079
 
 **DESCRIPTION / OBJECTIVE:** NFR-4 is missed (found in TKT-079): LCP 4.3 to 6.8 s against 2.5 s, tap response up to 360 ms against 100 ms, on a simulated mid-range phone.
 **SCOPE:** Shorten the chain of requests before the main content (render or prefetch the child and content with the page), make sure entrance effects do not delay it, and find what keeps the main thread busy on a tap.

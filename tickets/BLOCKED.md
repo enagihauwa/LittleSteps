@@ -4,8 +4,6 @@ TKT-080 — the review is written and its other findings fixed, but one **high**
 
 TKT-082 — on hold: the owner is not hosting for now — 2026-11-30 — the proposal is in docs/DEPLOYMENT.md; pick it up when the owner wants to host. Also holds TKT-084 to TKT-088, TKT-100 and TKT-105 — owner
 
-TKT-102 — built and committed, but its targets are only partly met: child screens show in 0.8 s on the simulated test and 2.8 to 3.1 s when really throttled (target 2.5 s); taps still over 100 ms — 2026-12-01 — the owner accepts these figures (and the ticket is closed), or more work after the deadline together with TKT-103 — owner
-
 ## Known upcoming decision dependencies (not yet blockers)
 
 | Needed by         | Decision                                                                 | Raised in |

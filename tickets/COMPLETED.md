@@ -827,3 +827,5 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Fix:** the feedback area grows to fit and never shrinks while the game is open (`FeedbackOverlay.tsx`), with a unit test seen to fail first.
 - **Results:** sorting by tap **50 of 50** on WebKit (it failed 1 in 20 without the TKT-102 change and 2 in 15 with it); the game component tests passed (477).
 - **Not verified:** a real iPhone or iPad; the puzzle-drag and counting tests that needed a retry on CI use the same feedback but were not repeated here.
+
+- **TKT-102 accepted by the owner on 2 December 2026**, knowing the 2.5 s target is slightly missed when really slowed (about 3 s) and taps are over 100 ms. Further speed work: TKT-103.
