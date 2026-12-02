@@ -1,7 +1,9 @@
 import { passwordWeakness } from "@littlesteps/shared";
-import { ForbiddenException, Injectable, UnauthorizedException } from "@nestjs/common";
+import { ForbiddenException, Injectable, Logger, UnauthorizedException } from "@nestjs/common";
 
 import { ValidationFailedException } from "../common/filters/all-exceptions.filter";
+import { MailService } from "../mail/mail.service";
+import { passwordChangedEmail } from "../mail/templates";
 import type { ParentDto } from "../users/parent.dto";
 import { UsersService } from "../users/users.service";
 import { LoginBackoff } from "./login-backoff.service";
@@ -21,7 +23,10 @@ export class AccountService {
     private readonly sessions: SessionsService,
     private readonly backoff: LoginBackoff,
     private readonly passwordReset: PasswordResetService,
+    private readonly mail: MailService,
   ) {}
+
+  private readonly logger = new Logger(AccountService.name);
 
   /** A valid token can outlive its account for up to 15 minutes; treat that as logged out. */
   private notLoggedIn(): UnauthorizedException {
@@ -84,6 +89,9 @@ export class AccountService {
     await this.users.updatePasswordHash(parentId, await this.hasher.hash(input.newPassword));
     await this.passwordReset.cancelLinks(parentId);
     await this.sessions.revokeOthers(parentId, currentSessionId);
+    void this.mail.send(passwordChangedEmail({ to: parent.email })).catch(() => {
+      this.logger.warn("A password changed email could not be sent"); // never the address
+    });
   }
 
   /** Erases the parent and everything that belongs to them (the database cascades). */

@@ -99,8 +99,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 - Performance measured, with scripts to repeat it and a report in docs/PERFORMANCE.md: the API meets its target, child screens miss theirs (TKT-102, TKT-103); each game's code is now loaded only when a lesson needs it (TKT-079).
 - Security review written up in docs/SECURITY_REVIEW.md, with one high finding still open (the shared rate limit, TKT-100) (TKT-080).
 - Fixed: changing the password now cancels earlier reset links; reset emails require an encrypted connection in production; API answers are marked not to be stored; adding a child after the account was deleted asks to log in instead of failing (TKT-080).
-- Fixed: a tap in a game could be ignored when the praise after the previous answer disappeared and the screen slid under the finger (TKT-106).
-- New logo and browser-tab icon: two little baby footprints, in place of the star.
+- A parent is now emailed when their password is changed or reset; badly formed requests and server errors no longer put anything the sender wrote into replies or logs; the development API listens on this computer only; build-pipeline actions are pinned to exact versions (TKT-104).
+  $1- New logo and browser-tab icon: two little baby footprints, in place of the star.
 - Child screens show their content much sooner: the web server sends the first data with the page, and flashcards are drawn at once (TKT-102).
 - Fixed: the badge celebration fits on phones without scrolling (TKT-101).
 - Privacy review in docs/PRIVACY_REVIEW.md, with a test that playing sends nothing to other sites and that only the described cookies and storage exist (TKT-081).

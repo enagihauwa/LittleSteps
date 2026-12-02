@@ -15,7 +15,10 @@ async function bootstrap(): Promise<void> {
 
   const config = app.get<ConfigService<Env, true>>(ConfigService);
   const port = config.get("PORT", { infer: true });
-  await app.listen(port);
+  // Other computers on the same network must not reach a development server. A host needs the
+  // API reachable from outside its own machine, so production listens on every address.
+  const host = config.get("NODE_ENV", { infer: true }) === "production" ? "0.0.0.0" : "127.0.0.1";
+  await app.listen(port, host);
 
   app.get(Logger).log(`API listening on port ${port} (prefix /${API_PREFIX})`);
 }

@@ -4,6 +4,25 @@ import type { MailMessage } from "./mail.service";
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /**
+ * Sent after the password was changed or reset, so a parent who did not do it finds out. Same
+ * rules as the reset email: plain words, no name, nothing about children.
+ */
+export function passwordChangedEmail(input: { to: string }): MailMessage {
+  const text = [
+    "The password for your LittleSteps account was just changed.",
+    "",
+    "If this was you, there is nothing to do.",
+    'If it was not you, use "Forgot your password?" on the log in page to choose a new one now.',
+  ].join("\n");
+  const html = [
+    "<p>The password for your LittleSteps account was just changed.</p>",
+    "<p>If this was you, there is nothing to do.</p>",
+    "<p>If it was not you, use &quot;Forgot your password?&quot; on the log in page to choose a new one now.</p>",
+  ].join("\n");
+  return { to: input.to, subject: "Your LittleSteps password was changed", text, html };
+}
+
+/**
  * The password reset email. Plain words, no personal details (not even the parent's name), one
  * link, and an honest "if this was not you, ignore it". The link carries the token in the part
  * after `#`, which browsers never send to servers, logs or other sites.

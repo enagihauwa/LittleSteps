@@ -829,3 +829,10 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 - **Not verified:** a real iPhone or iPad; the puzzle-drag and counting tests that needed a retry on CI use the same feedback but were not repeated here.
 
 - **TKT-102 accepted by the owner on 2 December 2026**, knowing the 2.5 s target is slightly missed when really slowed (about 3 s) and taps are over 100 ms. Further speed work: TKT-103.
+
+## TKT-104 — Security review follow-ups (2026-12-02)
+
+- **Fixed, with tests:** F-11 (email after a password change or reset, no name or child data, not sent for a refused reset), F-14 (a request body that is not valid JSON gets "The request could not be read"; unexpected errors log kind, code and six stack lines, never the message), F-15 (the API listens on 127.0.0.1 outside production), F-16 in part (all CI actions pinned to commits).
+- **Accepted with reasons (docs/SECURITY_REVIEW.md):** F-07 and F-08 (package advisories reachable only from developer tools; upgrade with Dependabot's pull request, with the dev servers stopped: I did not change packages while your dev server was running), F-12 (a breached-password service needs your approval).
+- **Results:** API 48 suites, 727 tests passed; lint and typecheck clean; smoke and account browser tests 11 of 11 against the localhost-only API.
+- **Not verified:** the pinned actions run for the first time on the next push; real mail delivery (Mailpit only).

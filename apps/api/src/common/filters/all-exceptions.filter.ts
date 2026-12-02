@@ -73,10 +73,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const body = this.toBody(exception, requestId);
 
     if (body.statusCode >= 500) {
-      this.logger.error(
-        { requestId, err: exception instanceof Error ? exception : String(exception) },
-        "Unhandled exception",
-      );
+      // The kind of error and where it happened, not its message: a database error's message can
+      // quote the values being saved (names, emails).
+      this.logger.error({ requestId, ...describeFailure(exception) }, "Unhandled exception");
     }
 
     if (res.headersSent) return;
@@ -103,9 +102,15 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const payload = typeof response === "object" && response !== null ? response : {};
     const record = payload as Record<string, unknown>;
 
+    // A 400 that none of our code raised comes from the body parser, whose message can quote what
+    // the sender wrote ("Unexpected token ..."): answer in our own words.
+    const parserFault =
+      statusCode === 400 && !(exception instanceof ValidationFailedException) && !record["code"];
     const message = ROUTE_NOT_FOUND.test(exception.message)
       ? "Resource not found" // Nest's default echoes the URL (and query string); don't
-      : pickMessage(record, exception.message);
+      : parserFault
+        ? "The request could not be read"
+        : pickMessage(record, exception.message);
     const body: ApiErrorBody = {
       statusCode,
       error: STATUS_PHRASES[statusCode] ?? "Error",
@@ -121,6 +126,22 @@ export class AllExceptionsFilter implements ExceptionFilter {
     if (exception instanceof ValidationFailedException) body.details = exception.details;
     return body;
   }
+}
+
+/** What is safe to log about an unexpected error: its kind, code and the places it came from. */
+export function describeFailure(error: unknown): {
+  type: string;
+  code?: string;
+  where: string[];
+} {
+  if (!(error instanceof Error)) return { type: typeof error, where: [] };
+  const code = (error as { code?: unknown }).code;
+  const where = (error.stack ?? "")
+    .split("\n")
+    .filter((line) => line.trimStart().startsWith("at "))
+    .slice(0, 6)
+    .map((line) => line.trim());
+  return { type: error.name, ...(typeof code === "string" ? { code } : {}), where };
 }
 
 function pickMessage(record: Record<string, unknown>, fallback: string): string {

@@ -5,7 +5,7 @@ import { ConfigService } from "@nestjs/config";
 import { ValidationFailedException } from "../common/filters/all-exceptions.filter";
 import type { Env } from "../config/env.schema";
 import { MailService } from "../mail/mail.service";
-import { passwordResetEmail } from "../mail/templates";
+import { passwordChangedEmail, passwordResetEmail } from "../mail/templates";
 import { PrismaService } from "../prisma/prisma.service";
 import { LoginBackoff } from "./login-backoff.service";
 import { PasswordHasher } from "./password-hasher.service";
@@ -115,6 +115,9 @@ export class PasswordResetService {
     });
     if (!claimed) throw invalid();
     this.backoff.succeeded(row.parent.email);
+    void this.mail.send(passwordChangedEmail({ to: row.parent.email })).catch(() => {
+      this.logger.warn("A password changed email could not be sent");
+    });
   }
 
   /** Throws away the parent's unused links (the password was changed another way). */
