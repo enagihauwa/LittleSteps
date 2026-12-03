@@ -848,4 +848,5 @@ Simulated learners over 40 daily sessions, 20 seeds each, on the 24-item test ca
 
 - **Done:** `ChildScenery` (static sky, sun, clouds, hills behind every child screen; decoration only, tokens only), chunkier round Home/Back, Grown-ups becomes a lock icon on phones (name kept), tiles with a white picture bubble and star pill, speech-bubble greeting.
 - **Results:** web typecheck clean, 1651 web unit tests passed; browser accessibility, layout-free keyboard, motion and smoke tests on desktop and mobile Chrome: 25 passed, 1 skipped by design.
-- **Not verified:** real devices, WebKit/Safari rendering of the scenery, the landing page (still plain; not changed).
+- **Not verified:** real devices, WebKit/Safari rendering of the scenery, WebKit rendering of the scenery.
+- **Extended on 2026-12-03 at the owner's request:** every screen now has the playful look (landing, sign-in, parent area; parent theme now shares the child page colour, rounded fonts and card corners; the theme-difference test now covers only target size, button roundness, shadow and brand shade). Child cards: Start playing, then Download data, Edit and Delete in a tidy group (kept, not removed: export and deletion are the privacy promise). Sun kept fully in view. Browser tests: 23 passed on chromium, mobile Chrome and 360 px.

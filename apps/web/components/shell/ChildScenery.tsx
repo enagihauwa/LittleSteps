@@ -13,7 +13,7 @@ const CLOUD = (
  * no motion to check. Text never sits on it directly: the hills are the palest greens and the tiles,
  * panels and buttons that hold text are solid. Colours come from tokens only.
  */
-export function ChildScenery() {
+export function ChildScenery({ calm = false }: { calm?: boolean }) {
   return (
     <div
       aria-hidden="true"
@@ -23,7 +23,11 @@ export function ChildScenery() {
       <svg
         viewBox="-70 -70 140 140"
         focusable="false"
-        className="absolute top-24 -left-8 hidden size-28 sm:top-24 sm:left-[3%] sm:block sm:size-40"
+        className={
+          calm
+            ? "absolute top-20 right-8 hidden size-32 sm:block"
+            : "absolute top-24 -left-8 hidden size-28 sm:top-24 sm:left-[3%] sm:block sm:size-40"
+        }
       >
         {Array.from({ length: 12 }, (_, i) => (
           <rect
@@ -39,20 +43,24 @@ export function ChildScenery() {
         ))}
         <circle r="36" className="fill-sun-400" />
       </svg>
-      <svg
-        viewBox="0 0 108 62"
-        focusable="false"
-        className="absolute top-[34%] -right-6 w-32 fill-cloud-0 sm:right-[6%] sm:w-48"
-      >
-        {CLOUD}
-      </svg>
-      <svg
-        viewBox="0 0 108 62"
-        focusable="false"
-        className="absolute top-[60%] -left-6 w-28 fill-cloud-0 sm:left-[10%] sm:w-40"
-      >
-        {CLOUD}
-      </svg>
+      {calm ? null : (
+        <>
+          <svg
+            viewBox="0 0 108 62"
+            focusable="false"
+            className="absolute top-[34%] -right-6 w-32 fill-cloud-0 sm:right-[6%] sm:w-48"
+          >
+            {CLOUD}
+          </svg>
+          <svg
+            viewBox="0 0 108 62"
+            focusable="false"
+            className="absolute top-[60%] -left-6 w-28 fill-cloud-0 sm:left-[10%] sm:w-40"
+          >
+            {CLOUD}
+          </svg>
+        </>
+      )}
       <svg
         viewBox="0 0 400 120"
         preserveAspectRatio="none"
@@ -65,7 +73,7 @@ export function ChildScenery() {
         />
         <path
           d="M0 80 C 90 50 190 76 270 92 C 330 104 370 92 400 80 L400 120 L0 120 Z"
-          className="fill-sticker-lime opacity-60"
+          className={calm ? "hidden" : "fill-sticker-lime opacity-60"}
         />
       </svg>
     </div>

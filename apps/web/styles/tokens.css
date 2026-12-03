@@ -253,7 +253,7 @@
 /* Parent theme (default): calm, compact, neutral. Used by marketing, auth and parent routes. */
 :root,
 [data-theme="parent"] {
-  --t-page: var(--color-ink-100);
+  --t-page: var(--color-sky-100);
   --t-surface: var(--color-cloud-0);
   --t-fg: var(--color-ink-900);
   --t-fg-muted: var(--color-ink-600);
@@ -287,10 +287,10 @@
   --t-cat-objects: var(--color-sun-400);
   --t-on-cat-objects: var(--color-ink-900);
 
-  --t-font-body: var(--font-ui);
-  --t-font-heading: var(--font-ui);
-  --t-radius-control: var(--radius-md);
-  --t-radius-card: var(--radius-md);
+  --t-font-body: var(--font-kid);
+  --t-font-heading: var(--font-kid-display);
+  --t-radius-control: var(--radius-lg);
+  --t-radius-card: var(--radius-lg);
   --t-shadow-card: var(--shadow-ui-sm);
   --t-touch-target: var(--spacing-touch-parent);
 }

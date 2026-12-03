@@ -89,18 +89,29 @@ function ChildCard({
           <ButtonLink href={childHome(child.id)} className="w-full">
             Start playing
           </ButtonLink>
-          <div className="flex flex-wrap justify-center gap-2">
-            <Button variant="ghost" onClick={onEdit} aria-label={`Edit ${child.nickname}`}>
-              Edit
-            </Button>
+          <div className="grid w-full grid-cols-2 gap-2 border-t-2 border-border pt-3">
             <Button
-              variant="ghost"
+              variant="secondary"
+              className="col-span-2 w-full"
               onClick={onDownload}
               aria-label={`Download data for ${child.nickname}`}
             >
               Download data
             </Button>
-            <Button variant="ghost" onClick={onDelete} aria-label={`Delete ${child.nickname}`}>
+            <Button
+              variant="secondary"
+              className="w-full"
+              onClick={onEdit}
+              aria-label={`Edit ${child.nickname}`}
+            >
+              Edit
+            </Button>
+            <Button
+              variant="secondary"
+              className="w-full"
+              onClick={onDelete}
+              aria-label={`Delete ${child.nickname}`}
+            >
               Delete
             </Button>
           </div>

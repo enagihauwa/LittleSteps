@@ -10,7 +10,7 @@ import { Logo } from "./Logo";
 export function MarketingShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b-2 border-border bg-surface">
+      <header className="border-b-4 border-rainbow-yellow bg-surface">
         <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2">
           <Logo />
           <nav aria-label="Account" className="ml-auto flex items-center gap-2">

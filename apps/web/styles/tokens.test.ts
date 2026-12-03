@@ -68,17 +68,12 @@ describe("theme completeness", () => {
   });
 });
 
-describe("the child and parent treatments are visibly different", () => {
-  const roles = [
-    "--t-page",
-    "--t-brand",
-    "--t-font-body",
-    "--t-font-heading",
-    "--t-radius-control",
-    "--t-radius-card",
-    "--t-shadow-card",
-    "--t-touch-target",
-  ];
+// 2 December 2026: the owner asked for every screen to feel like a toddler app, so the grown-up
+// theme now shares the child theme's page colour, rounded fonts and card corners. What still
+// differs is what grown-ups and small children need differently: size of targets, roundness of
+// buttons, chunky shadows and the brand shade.
+describe("the child and parent treatments still differ where needs differ", () => {
+  const roles = ["--t-brand", "--t-radius-control", "--t-shadow-card", "--t-touch-target"];
 
   it.each(roles)("%s differs between themes", (role) => {
     const parent = resolveToken(blocks, "parent", role);
