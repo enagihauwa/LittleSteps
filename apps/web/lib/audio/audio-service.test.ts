@@ -182,6 +182,21 @@ describe("AudioService: speech", () => {
     expect(u?.lang).toBe("en");
   });
 
+  it("speaks with the chosen voice and that voice's language", async () => {
+    const voice = { lang: "en-GB" };
+    const { service, speech } = setup({ chooseVoice: () => voice });
+    await service.play({ text: "Apple" });
+    expect((speech.spoken[0] as { voice?: unknown } | undefined)?.voice).toBe(voice);
+    expect(speech.spoken[0]?.lang).toBe("en-GB");
+  });
+
+  it("keeps the browser default voice when none is chosen", async () => {
+    const { service, speech } = setup({ chooseVoice: () => null });
+    await service.play({ text: "Apple" });
+    expect((speech.spoken[0] as { voice?: unknown } | undefined)?.voice).toBeUndefined();
+    expect(speech.spoken[0]?.lang).toBe("en");
+  });
+
   it("does not speak blank text", async () => {
     const { service, speech } = setup();
     const outcome = await service.play({ text: "   " });

@@ -15,6 +15,8 @@
  *    uses the browser's engine.
  */
 
+import { pickFriendlyVoice } from "./voices";
+
 export type AudioOutcomeKind = "clip" | "speech" | "muted" | "unavailable";
 
 export interface AudioRequest {
@@ -47,6 +49,7 @@ export interface ClipPlayer {
 /** The small part of SpeechSynthesisUtterance the service uses. */
 export interface UtteranceLike {
   lang: string;
+  voice?: unknown;
   rate: number;
   pitch: number;
   onend: ((event: never) => void) | null;
@@ -71,6 +74,8 @@ export interface AudioServiceOptions {
   speech?: SpeechLike | null;
   createUtterance?: (text: string) => UtteranceLike | null;
   storage?: StorageLike | null;
+  /** Chooses the voice for speech (on-device, friendly); null keeps the browser's default. */
+  chooseVoice?: () => { lang: string } | null;
   /** Safety net: some browsers never report the end of speech. */
   speechTimeoutMs?: (text: string) => number;
 }
@@ -257,6 +262,11 @@ export class AudioService {
       utterance = createUtterance(text);
       if (!utterance) return null;
       utterance.lang = "en";
+      const voice = this.options.chooseVoice?.() ?? null;
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+      }
       utterance.rate = SPEECH_RATE;
       utterance.pitch = SPEECH_PITCH;
     } catch {
@@ -321,6 +331,15 @@ export function createBrowserAudioService(manifest: AudioServiceOptions["manifes
     storage,
     createClip: (src) => (inBrowser && typeof Audio === "function" ? new Audio(src) : null),
     speech: inBrowser && "speechSynthesis" in window ? window.speechSynthesis : null,
+    chooseVoice: () => {
+      try {
+        return inBrowser && "speechSynthesis" in window
+          ? pickFriendlyVoice(window.speechSynthesis.getVoices())
+          : null;
+      } catch {
+        return null;
+      }
+    },
     createUtterance: (text) =>
       inBrowser && typeof SpeechSynthesisUtterance === "function"
         ? new SpeechSynthesisUtterance(text)
