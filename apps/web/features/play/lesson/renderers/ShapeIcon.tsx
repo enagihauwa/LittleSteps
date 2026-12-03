@@ -15,7 +15,20 @@ export type ShapeName = keyof typeof SHAPE_PATHS;
 export const isShapeName = (name: string): name is ShapeName =>
   Object.prototype.hasOwnProperty.call(SHAPE_PATHS, name);
 
-/** A shape in one dark colour (decoration: the shape's name is always written next to it). */
+/** Each shape has its own bright colour (from the design tokens). */
+export const SHAPE_FILLS: Record<ShapeName, string> = {
+  circle: "var(--color-swatch-red)",
+  square: "var(--color-swatch-blue)",
+  triangle: "var(--color-swatch-yellow)",
+  rectangle: "var(--color-swatch-green)",
+  star: "var(--color-swatch-orange)",
+  heart: "var(--color-sticker-pink)",
+};
+
+/**
+ * A shape in its own colour with a dark outline, so it still reads clearly without colour
+ * (decoration: the shape's name is always written next to it).
+ */
 export function ShapeIcon({
   name,
   size = 128,
@@ -31,7 +44,13 @@ export function ShapeIcon({
       data-shape={name}
       {...rest}
     >
-      <path d={SHAPE_PATHS[name]} fill="currentColor" />
+      <path
+        d={SHAPE_PATHS[name]}
+        style={{ fill: SHAPE_FILLS[name] }}
+        stroke="currentColor"
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
