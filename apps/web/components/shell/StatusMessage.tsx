@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { Mascot } from "@/components/ui-child";
+
 /**
  * A friendly full-page message for "not found" and "something went wrong". It never shows
  * technical details (they can contain personal data and mean nothing to a parent or child).
@@ -20,17 +22,22 @@ export function StatusMessage({
   return (
     <main
       id="main-content"
-      className="mx-auto flex w-full max-w-xl flex-col items-center gap-5 px-4 py-16 text-center"
+      className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 px-4 py-12 text-center"
     >
-      <h1
-        className={
-          child ? "font-heading text-kid-heading font-bold" : "font-heading text-ui-2xl font-bold"
-        }
-      >
-        {title}
-      </h1>
-      <p className={child ? "text-kid-body" : "text-ui-lg text-fg-muted"}>{children}</p>
-      <div className="flex flex-wrap items-center justify-center gap-3">{actions}</div>
+      <div aria-hidden="true">
+        <Mascot expression={child ? "happy" : "thinking"} size="md" />
+      </div>
+      <div className="flex w-full flex-col items-center gap-5 rounded-xl border-4 border-rainbow-yellow bg-surface p-6 text-fg shadow-card">
+        <h1
+          className={
+            child ? "font-heading text-kid-heading font-bold" : "font-heading text-ui-2xl font-bold"
+          }
+        >
+          {title}
+        </h1>
+        <p className={child ? "text-kid-body" : "text-ui-lg text-fg-muted"}>{children}</p>
+        <div className="flex flex-wrap items-center justify-center gap-3">{actions}</div>
+      </div>
     </main>
   );
 }

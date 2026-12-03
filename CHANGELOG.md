@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer once
 
 ### Added
 
+- A redesigned parent dashboard (coloured summary tiles, category icons and bars, child chips), round menu buttons, and the same playful look on the status, legal and pop-up screens (TKT-107).
 - Spoken words now use a warm female voice installed on the device (never an online voice), instead of the browser's default (TKT-107).
 - A more playful child area: a sunny backdrop (sky, sun, clouds, hills), chunkier round Home and Back buttons, category tiles with a picture bubble and a star pill, and a speech-bubble greeting (TKT-107). The landing, sign-in and grown-up screens now share the same playful look, and the children cards have one tidy group of actions.
 - Planning deliverables: PRD, user stories, architecture, database design, planned API contract, design system, security plan, roadmap, decision log (`docs/`).

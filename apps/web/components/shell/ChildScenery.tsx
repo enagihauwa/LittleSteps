@@ -13,7 +13,14 @@ const CLOUD = (
  * no motion to check. Text never sits on it directly: the hills are the palest greens and the tiles,
  * panels and buttons that hold text are solid. Colours come from tokens only.
  */
-export function ChildScenery({ calm = false }: { calm?: boolean }) {
+export function ChildScenery({
+  calm = false,
+  sunOnWideOnly = false,
+}: {
+  calm?: boolean;
+  /** On busy grown-up screens the sun shows only where there is room beside the content. */
+  sunOnWideOnly?: boolean;
+}) {
   return (
     <div
       aria-hidden="true"
@@ -25,7 +32,7 @@ export function ChildScenery({ calm = false }: { calm?: boolean }) {
         focusable="false"
         className={
           calm
-            ? "absolute top-20 right-8 hidden size-32 sm:block"
+            ? `absolute top-20 right-8 hidden size-32 ${sunOnWideOnly ? "2xl:block" : "sm:block"}`
             : "absolute top-24 -left-8 hidden size-28 sm:top-24 sm:left-[3%] sm:block sm:size-40"
         }
       >

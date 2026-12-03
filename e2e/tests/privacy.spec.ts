@@ -116,7 +116,7 @@ test("cookies and browser storage are the ones the privacy notice describes", as
   await page.getByRole("checkbox", { name: /Calm mode/ }).check();
   await createChild(context.request, "Leo");
   await page.goto("/dashboard");
-  await page.getByLabel("Child").selectOption({ label: "Leo" });
+  await page.getByRole("radio", { name: "Leo" }).check({ force: true });
   await page.waitForLoadState("networkidle");
 
   const cookies = await context.cookies();

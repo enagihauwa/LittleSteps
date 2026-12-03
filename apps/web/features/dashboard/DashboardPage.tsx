@@ -3,7 +3,7 @@
 import { AGE_GROUP_LABELS } from "@littlesteps/shared";
 
 import { QueryBoundary } from "@/components/shared/QueryBoundary";
-import { Badge, ButtonLink, Card, EmptyState, Select, Skeleton } from "@/components/ui-parent";
+import { Badge, ButtonLink, Card, EmptyState, Skeleton } from "@/components/ui-parent";
 import { historyHref, reportHref, ROUTES } from "@/lib/routes";
 
 import { Avatar } from "../children/Avatar";
@@ -14,21 +14,58 @@ import { PracticePanel } from "./PracticePanel";
 import { useSelectedChild } from "./useSelectedChild";
 
 /** One number with its label: a plain definition list item, readable by screen readers. */
-function Stat({ label, value, detail }: { label: string; value: string; detail?: string }) {
+function Stat({
+  label,
+  value,
+  detail,
+  icon,
+  tone,
+}: {
+  label: string;
+  value: string;
+  detail?: string;
+  icon: string;
+  tone: string;
+}) {
   return (
-    <div className="flex flex-col gap-1 rounded-card bg-surface p-5 shadow-card">
+    <div
+      className={`flex flex-col gap-1 rounded-xl border-4 border-surface p-4 shadow-card ${tone}`}
+    >
+      <span aria-hidden="true" className="text-kid-heading leading-none">
+        {icon}
+      </span>
       <dt className="text-ui-sm font-semibold text-fg-muted">{label}</dt>
-      <dd className="text-ui-2xl font-bold text-fg">{value}</dd>
+      <dd className="font-heading text-kid-heading font-bold text-fg">{value}</dd>
       {detail ? <dd className="text-ui-sm text-fg-muted">{detail}</dd> : null}
     </div>
   );
 }
 
+/** Each category's own picture and colours (decoration; the words say everything). */
+const CATEGORY_LOOK: Record<string, { icon: string; soft: string; bar: string }> = {
+  alphabet: { icon: "🔤", soft: "bg-berry-100", bar: "bg-cat-alphabet" },
+  numbers: { icon: "🔢", soft: "bg-primary-100", bar: "bg-cat-numbers" },
+  "colours-shapes": { icon: "🎨", soft: "bg-secondary-100", bar: "bg-cat-colours-shapes" },
+  animals: { icon: "🐾", soft: "bg-leaf-100", bar: "bg-cat-animals" },
+  objects: { icon: "🧸", soft: "bg-sun-100", bar: "bg-cat-objects" },
+};
+const DEFAULT_LOOK = { icon: "⭐", soft: "bg-sun-100", bar: "bg-brand" };
+
 /**
  * A bar for "n of m". The words are always there; the bar is a second way to see it
  * (`role="progressbar"` with a name and values), and it never depends on colour alone.
  */
-function ProgressBar({ value, max, label }: { value: number; max: number; label: string }) {
+function ProgressBar({
+  value,
+  max,
+  label,
+  fill = "bg-brand",
+}: {
+  value: number;
+  max: number;
+  label: string;
+  fill?: string;
+}) {
   const percent = max > 0 ? Math.round((value / max) * 100) : 0;
   return (
     <div
@@ -38,9 +75,9 @@ function ProgressBar({ value, max, label }: { value: number; max: number; label:
       aria-valuemax={max}
       aria-valuenow={value}
       aria-valuetext={`${value} of ${max}`}
-      className="h-3 w-full overflow-hidden rounded-full border-2 border-border-strong bg-page"
+      className="h-4 w-full overflow-hidden rounded-full border-2 border-border-strong bg-page"
     >
-      <div className="h-full bg-brand" style={{ width: `${percent}%` }} />
+      <div className={`h-full rounded-full ${fill}`} style={{ width: `${percent}%` }} />
     </div>
   );
 }
@@ -70,44 +107,72 @@ function Summary({ child, summary }: { child: Child; summary: DashboardSummary }
         className="grid grid-cols-2 gap-4 lg:grid-cols-4"
         aria-label={`${child.nickname}'s progress`}
       >
-        <Stat label="Stars" value={String(summary.totalStars)} detail="best stars across lessons" />
+        <Stat
+          label="Stars"
+          value={String(summary.totalStars)}
+          detail="best stars across lessons"
+          icon="⭐"
+          tone="bg-sun-100"
+        />
         <Stat
           label="Lessons"
           value={`${summary.lessons.completed} of ${summary.lessons.total}`}
           detail="completed"
+          icon="📖"
+          tone="bg-primary-100"
         />
         <Stat
           label="Categories"
           value={`${summary.categoriesExplored} of ${summary.categories.length}`}
           detail="explored"
+          icon="🧭"
+          tone="bg-leaf-100"
         />
         <Stat
           label="Badges"
           value={`${summary.rewards.earned} of ${summary.rewards.total}`}
           detail="earned"
+          icon="🏅"
+          tone="bg-berry-100"
         />
       </dl>
 
       <Card title="Progress by category">
         <ul className="flex flex-col gap-5">
-          {summary.categories.map((category) => (
-            <li key={category.slug} className="flex flex-col gap-2" data-category={category.slug}>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold">{category.title}</span>
-                <span className="flex items-center gap-3 text-ui-sm text-fg-muted">
-                  <span>{`${category.completedCount} of ${category.lessonCount} lessons`}</span>
-                  <Badge tone={category.explored ? "success" : "neutral"}>
-                    {category.explored ? "Explored" : "Not tried yet"}
-                  </Badge>
+          {summary.categories.map((category) => {
+            const look = CATEGORY_LOOK[category.slug] ?? DEFAULT_LOOK;
+            return (
+              <li
+                key={category.slug}
+                className="flex items-center gap-4"
+                data-category={category.slug}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`flex size-14 shrink-0 items-center justify-center rounded-lg text-kid-heading ${look.soft}`}
+                >
+                  {look.icon}
                 </span>
-              </div>
-              <ProgressBar
-                value={category.completedCount}
-                max={category.lessonCount}
-                label={`${category.title}: lessons completed`}
-              />
-            </li>
-          ))}
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold">{category.title}</span>
+                    <span className="flex items-center gap-3 text-ui-sm text-fg-muted">
+                      <span>{`${category.completedCount} of ${category.lessonCount} lessons`}</span>
+                      <Badge tone={category.explored ? "success" : "neutral"}>
+                        {category.explored ? "Explored" : "Not tried yet"}
+                      </Badge>
+                    </span>
+                  </div>
+                  <ProgressBar
+                    value={category.completedCount}
+                    max={category.lessonCount}
+                    label={`${category.title}: lessons completed`}
+                    fill={look.bar}
+                  />
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </Card>
 
@@ -146,20 +211,37 @@ function ChildDashboard({ children: list }: { children: Child[] }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center gap-4">
-        <Avatar avatarKey={child.avatarKey} size={56} />
+      <div className="flex flex-wrap items-center gap-4 rounded-xl border-4 border-rainbow-yellow bg-surface p-4 shadow-card">
+        <Avatar avatarKey={child.avatarKey} size={72} />
         <div className="flex flex-col">
-          <span className="text-ui-xl font-semibold">{child.nickname}</span>
+          <span className="font-heading text-kid-title font-bold">{child.nickname}</span>
           <span className="text-ui-sm text-fg-muted">{AGE_GROUP_LABELS[child.ageGroup]}</span>
         </div>
         {list.length > 1 ? (
-          <Select
-            label="Child"
-            className="ml-auto min-w-48"
-            value={child.id}
-            onChange={(event) => select(event.target.value)}
-            options={list.map((c) => ({ value: c.id, label: c.nickname }))}
-          />
+          <fieldset className="ml-auto flex flex-col gap-1">
+            <legend className="text-ui-sm font-semibold text-fg-muted">Child</legend>
+            <div className="flex flex-wrap gap-2">
+              {list.map((c) => (
+                <label
+                  key={c.id}
+                  className={`flex min-h-touch-parent cursor-pointer items-center gap-2 rounded-full border-4 py-1 pr-4 pl-1 font-semibold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-focus ${
+                    c.id === child.id ? "border-brand bg-primary-100" : "border-border bg-surface"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="dashboard-child"
+                    value={c.id}
+                    checked={c.id === child.id}
+                    onChange={() => select(c.id)}
+                    className="sr-only"
+                  />
+                  <Avatar avatarKey={c.avatarKey} size={32} />
+                  {c.nickname}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         ) : null}
       </div>
 
@@ -178,7 +260,7 @@ export function DashboardPage() {
   const children = useChildren();
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 md:p-6">
-      <h1 className="font-heading text-ui-xl font-bold">Dashboard</h1>
+      <h1 className="font-heading text-kid-title font-bold">Dashboard</h1>
       <QueryBoundary
         query={children}
         isEmpty={(list) => list.length === 0}

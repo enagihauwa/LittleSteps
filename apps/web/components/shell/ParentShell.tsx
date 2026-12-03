@@ -7,8 +7,14 @@ import { type ReactNode, useId, useState } from "react";
 import { PARENT_NAV, ROUTES } from "@/lib/routes";
 
 import { AccountMenu } from "./AccountMenu";
-import { CloseIcon, MenuIcon } from "./icons";
+import { ChildrenIcon, CloseIcon, DashboardIcon, MenuIcon, SettingsIcon } from "./icons";
 import { Logo } from "./Logo";
+
+const NAV_ICONS: Record<string, ReactNode> = {
+  [ROUTES.dashboard]: <DashboardIcon />,
+  [ROUTES.children]: <ChildrenIcon />,
+  [ROUTES.settings]: <SettingsIcon />,
+};
 
 /**
  * The parent area frame: a top bar (logo, child-selector slot, account menu) and a main
@@ -34,7 +40,7 @@ export function ParentShell({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b-2 border-border bg-surface print:hidden">
+      <header className="border-b-4 border-rainbow-yellow bg-surface print:hidden">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2">
           <Logo />
           <div className="ml-auto flex items-center gap-2">
@@ -64,7 +70,7 @@ export function ParentShell({
           onClick={(event) => {
             if ((event.target as HTMLElement).closest("a")) setOpenAt(null);
           }}
-          className={`${menuOpen ? "block" : "hidden"} border-b-2 border-border bg-surface md:block md:w-56 md:shrink-0 md:border-r-2 md:border-b-0 print:hidden`}
+          className={`${menuOpen ? "block" : "hidden"} md:block md:w-56 md:shrink-0 print:hidden`}
         >
           <ul className="flex flex-col gap-1 p-2">
             {PARENT_NAV.map((item) => {
@@ -74,10 +80,11 @@ export function ParentShell({
                   <Link
                     href={item.href}
                     aria-current={current ? "page" : undefined}
-                    className={`flex min-h-touch-parent items-center rounded-control border-l-4 px-3 text-ui-base text-fg ${
-                      current ? "border-brand bg-page font-semibold" : "border-transparent"
+                    className={`flex min-h-touch-parent items-center gap-3 rounded-full px-4 text-ui-base font-semibold shadow-card ${
+                      current ? "bg-brand text-on-brand" : "bg-surface text-fg"
                     }`}
                   >
+                    {NAV_ICONS[item.href]}
                     {item.label}
                   </Link>
                 </li>

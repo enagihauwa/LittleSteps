@@ -76,7 +76,7 @@ function HistoryList({ child }: { child: Child }) {
               {data.items.map((i) => (
                 <li
                   key={i.attemptId}
-                  className="flex flex-col gap-1 rounded-card border-2 border-border bg-surface p-4"
+                  className="flex flex-col gap-1 rounded-card bg-surface p-4 shadow-card"
                 >
                   <span className="font-semibold">{i.activity.title}</span>
                   <span className="text-fg-muted">{`${i.lessonTitle} (${i.categoryTitle})`}</span>
@@ -125,7 +125,7 @@ export function HistoryPage({ childId }: { childId: string }) {
           const child = list.find((c) => c.id === childId);
           return child ? (
             <>
-              <h1 className="font-heading text-ui-xl font-bold">{`Activity history for ${child.nickname}`}</h1>
+              <h1 className="font-heading text-kid-title font-bold">{`Activity history for ${child.nickname}`}</h1>
               <HistoryList child={child} />
             </>
           ) : (

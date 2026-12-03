@@ -160,7 +160,7 @@ describe("the parent dashboard", () => {
   it("a single child has no selector", async () => {
     renderPage();
     await screen.findByText("2 of 22");
-    expect(screen.queryByLabelText("Child")).not.toBeInTheDocument();
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
   });
 
   it("switches between children, updating the numbers, and remembers the choice in this browser", async () => {
@@ -168,7 +168,7 @@ describe("the parent dashboard", () => {
     children = [MIA, LEO];
     renderPage();
     await screen.findByText("Mia last played on 21 November 2026.");
-    await user.selectOptions(screen.getByLabelText("Child"), "c2");
+    await user.click(screen.getByRole("radio", { name: "Leo" }));
     expect(
       await screen.findByRole("heading", { name: "Leo has not played yet" }),
     ).toBeInTheDocument();
@@ -204,7 +204,7 @@ describe("the parent dashboard", () => {
     children = [MIA, LEO];
     renderPage();
     await screen.findByText("2 of 22");
-    await user.selectOptions(screen.getByLabelText("Child"), "c2");
+    await user.click(screen.getByRole("radio", { name: "Leo" }));
     expect(
       await screen.findByRole("heading", { name: "Leo has not played yet" }),
     ).toBeInTheDocument();

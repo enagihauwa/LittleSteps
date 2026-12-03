@@ -26,7 +26,7 @@ export function EmptyState({
           {icon}
         </div>
       ) : null}
-      {createElement(`h${headingLevel}`, { className: "text-ui-xl font-semibold" }, title)}
+      {createElement(`h${headingLevel}`, { className: "font-heading text-ui-xl font-bold" }, title)}
       {description ? <p className="max-w-md text-fg-muted">{description}</p> : null}
       {action ? <div className="pt-2">{action}</div> : null}
     </div>

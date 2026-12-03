@@ -65,7 +65,7 @@ interface ReportData {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-1 rounded-card border-2 border-border bg-surface p-4 print:break-inside-avoid">
+    <div className="flex flex-col gap-1 rounded-card bg-surface p-4 shadow-card print:break-inside-avoid">
       <dt className="text-ui-sm font-semibold text-fg-muted">{label}</dt>
       <dd className="text-ui-xl font-bold text-fg">{value}</dd>
     </div>
@@ -80,7 +80,7 @@ function Report({ child, data }: { child: Child; data: ReportData }) {
   return (
     <article className="flex flex-col gap-8 print:gap-5">
       <header className="flex flex-col gap-1">
-        <h1 className="font-heading text-ui-xl font-bold">{`Progress report for ${child.nickname}`}</h1>
+        <h1 className="font-heading text-kid-title font-bold">{`Progress report for ${child.nickname}`}</h1>
         <p className="text-fg-muted">
           {AGE_GROUP_LABELS[child.ageGroup]}. Report made on {dateOf(new Date().toISOString())}.
           {summary.lastPlayedAt
@@ -90,7 +90,7 @@ function Report({ child, data }: { child: Child; data: ReportData }) {
       </header>
 
       <section aria-labelledby="glance" className="flex flex-col gap-3">
-        <h2 id="glance" className="text-ui-xl font-semibold">
+        <h2 id="glance" className="font-heading text-ui-xl font-bold">
           At a glance
         </h2>
         <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -111,7 +111,7 @@ function Report({ child, data }: { child: Child; data: ReportData }) {
       </section>
 
       <section aria-labelledby="explored" className="flex flex-col gap-3 print:break-inside-avoid">
-        <h2 id="explored" className="text-ui-xl font-semibold">
+        <h2 id="explored" className="font-heading text-ui-xl font-bold">
           Categories explored
         </h2>
         <ul className="flex flex-col gap-2">
@@ -128,7 +128,7 @@ function Report({ child, data }: { child: Child; data: ReportData }) {
       </section>
 
       <section aria-labelledby="lessons" className="flex flex-col gap-4">
-        <h2 id="lessons" className="text-ui-xl font-semibold">
+        <h2 id="lessons" className="font-heading text-ui-xl font-bold">
           Lessons
         </h2>
         {progress.map((category) => (
@@ -151,7 +151,7 @@ function Report({ child, data }: { child: Child; data: ReportData }) {
       </section>
 
       <section aria-labelledby="badges" className="flex flex-col gap-3 print:break-inside-avoid">
-        <h2 id="badges" className="text-ui-xl font-semibold">
+        <h2 id="badges" className="font-heading text-ui-xl font-bold">
           Badges
         </h2>
         <DataTable

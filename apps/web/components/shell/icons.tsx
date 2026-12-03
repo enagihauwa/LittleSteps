@@ -86,3 +86,26 @@ export function FeetMark() {
     </svg>
   );
 }
+
+export const DashboardIcon = () => (
+  <Icon>
+    <rect x="3" y="3" width="7" height="9" rx="2" />
+    <rect x="14" y="3" width="7" height="5" rx="2" />
+    <rect x="14" y="12" width="7" height="9" rx="2" />
+    <rect x="3" y="16" width="7" height="5" rx="2" />
+  </Icon>
+);
+
+export const ChildrenIcon = () => (
+  <Icon>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </Icon>
+);
+
+export const SettingsIcon = () => (
+  <Icon>
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" />
+  </Icon>
+);

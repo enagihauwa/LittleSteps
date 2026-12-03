@@ -75,11 +75,11 @@ export function Dialog({
       aria-describedby={description ? descriptionId : undefined}
       onClose={handleNativeClose}
       onClick={handleBackdropClick}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-card bg-surface p-0 text-fg shadow-ui-md backdrop:bg-ink-900/60"
+      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-xl border-4 border-rainbow-yellow bg-surface p-0 text-fg shadow-ui-md backdrop:bg-ink-900/60"
     >
       {open ? (
         <div className="relative flex flex-col gap-4 p-6">
-          <h2 id={titleId} className="pr-10 text-ui-xl font-semibold">
+          <h2 id={titleId} className="pr-10 font-heading text-ui-xl font-bold">
             {title}
           </h2>
           {description ? (

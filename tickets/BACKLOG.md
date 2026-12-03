@@ -112,5 +112,6 @@ Effort: S/M/L · Priority: P0–P3.
 | 105   | TKT-105 | Privacy gaps found in review                                                 | 13   | P1  | L      | 081, 082                | BACKLOG |
 | 106   | TKT-106 | A tap is sometimes lost in the sorting game on Safari's engine               | 13   | P2  | S      | 056                     | DONE    |
 | 107   | TKT-107 | A more playful, child-app look for the child screens                         | 13   | P2  | S      | 089                     | DONE    |
+| 108   | TKT-108 | The grown-ups gate question differs between server and browser (hydration)   | 13   | P3  | S      | 034                     | BACKLOG |
 
 Notes: **EPIC 15 (TKT-089 to TKT-099, added 2026-11-16)** adds motion, Lottie, Three.js and the adaptive learning engine; its tickets are placed where they are needed (after TKT-034, TKT-041, TKT-043, TKT-059, TKT-068 and TKT-079) and are PROPOSED until the owner confirms; TKT-094 has an approval gate (new child learning data). Parallelisable work (e.g. 037–041 with renderers, 069–072 with feature work, 082 decision gathering) is described in DEVELOPMENT_ROADMAP.md.

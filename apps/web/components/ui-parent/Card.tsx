@@ -27,7 +27,7 @@ export function Card({
       {title
         ? createElement(
             `h${headingLevel}`,
-            { id: headingId, className: "text-ui-xl font-semibold" },
+            { id: headingId, className: "font-heading text-ui-xl font-bold" },
             title,
           )
         : null}
