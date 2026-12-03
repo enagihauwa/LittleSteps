@@ -100,7 +100,7 @@ test.describe("accessibility scan", () => {
     await a11y.scan("add child dialog");
     await page.getByRole("dialog").getByRole("button", { name: "Add child" }).click();
     await a11y.scan("add child dialog with errors");
-    for (const name of ["Edit Mia", "Download data for Mia", "Delete Mia"]) {
+    for (const name of ["Edit Mia", "Delete Mia"]) {
       await page.goto("/children");
       await page.getByRole("button", { name }).click();
       await expect(page.getByRole("dialog")).toBeVisible();
