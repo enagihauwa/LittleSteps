@@ -71,6 +71,17 @@ export function categoryIcon(iconKey: string): string {
   return CATEGORY_ICONS[iconKey] ?? "⭐";
 }
 
+/** Lessons whose subject is not what the category picture shows get a picture of their own. */
+const LESSON_ICONS: Record<string, string> = {
+  "basic-shapes": "🔷",
+  sorting: "🧩",
+};
+
+/** The picture for one lesson: its own if it has one, otherwise its category's. */
+export function lessonIcon(lessonSlug: string, fallbackCategoryIcon: string): string {
+  return LESSON_ICONS[lessonSlug] ?? fallbackCategoryIcon;
+}
+
 /** The tile colour for a category (its own colour token, or the plain tile for an unknown one). */
 export function categoryTone(colorToken: string): TileTone {
   return colorToken in TILE_TONES ? (colorToken as TileTone) : "neutral";

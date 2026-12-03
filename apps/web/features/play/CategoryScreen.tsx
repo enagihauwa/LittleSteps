@@ -12,7 +12,7 @@ import { lessonHref } from "@/lib/routes";
 import { isApiError } from "@/services/api-error";
 
 import { useActiveChild } from "../children/ActiveChildProvider";
-import { categoryIcon, categoryTone, useCategories, useLessons } from "./playData";
+import { categoryIcon, categoryTone, lessonIcon, useCategories, useLessons } from "./playData";
 
 const KNOWN: CategoryKey[] = ["alphabet", "numbers", "colours-shapes", "animals", "objects"];
 
@@ -73,7 +73,7 @@ export function CategoryScreen({ slug }: { slug: string }) {
                       <span className="text-6xl">
                         {lesson.status === "COMPLETED"
                           ? "✅"
-                          : categoryIcon(category?.iconKey ?? key)}
+                          : lessonIcon(lesson.slug, categoryIcon(category?.iconKey ?? key))}
                       </span>
                     }
                   />

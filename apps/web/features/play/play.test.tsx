@@ -10,7 +10,7 @@ import { expectNoA11yViolations } from "@/test-utils/axe";
 import { ActiveChildProvider } from "../children/ActiveChildProvider";
 import { CategoryScreen } from "./CategoryScreen";
 import { ChildHome } from "./ChildHome";
-import { categoryIcon, categoryTone, progressStars } from "./playData";
+import { categoryIcon, categoryTone, lessonIcon, progressStars } from "./playData";
 
 vi.mock("@/services/apiClient", () => ({ apiClient: { get: vi.fn() } }));
 const notFound = vi.fn();
@@ -124,6 +124,9 @@ describe("playData helpers", () => {
     expect(categoryTone("mystery")).toBe("neutral");
     expect(categoryIcon("animals")).toBe("🐾");
     expect(categoryIcon("mystery")).toBe("⭐");
+    expect(lessonIcon("basic-shapes", "🎨")).toBe("🔷");
+    expect(lessonIcon("sorting", "🎨")).toBe("🧩");
+    expect(lessonIcon("primary-colours", "🎨")).toBe("🎨");
   });
 });
 
