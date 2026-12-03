@@ -75,6 +75,10 @@ export function categoryIcon(iconKey: string): string {
 const LESSON_ICONS: Record<string, string> = {
   "basic-shapes": "🔷",
   sorting: "🧩",
+  "fruits-vegetables": "🍎",
+  "around-the-house": "🏠",
+  "my-body": "🖐️",
+  "getting-around": "🚗",
 };
 
 /** The picture for one lesson: its own if it has one, otherwise its category's. */

@@ -126,6 +126,10 @@ describe("playData helpers", () => {
     expect(categoryIcon("mystery")).toBe("⭐");
     expect(lessonIcon("basic-shapes", "🎨")).toBe("🔷");
     expect(lessonIcon("sorting", "🎨")).toBe("🧩");
+    expect(lessonIcon("fruits-vegetables", "🧸")).toBe("🍎");
+    expect(lessonIcon("around-the-house", "🧸")).toBe("🏠");
+    expect(lessonIcon("my-body", "🧸")).toBe("🖐️");
+    expect(lessonIcon("getting-around", "🧸")).toBe("🚗");
     expect(lessonIcon("primary-colours", "🎨")).toBe("🎨");
   });
 });
