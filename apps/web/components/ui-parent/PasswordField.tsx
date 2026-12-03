@@ -15,10 +15,10 @@ import type { TextFieldProps } from "./TextField";
 export type PasswordFieldProps = Omit<TextFieldProps, "type">;
 
 /**
- * A password input with a show/hide toggle. The toggle is a real button with a STABLE name
- * ("Show password") and aria-pressed for its state (changing the name as well would announce the
- * state twice); it looks pressed when the password is visible, never submits the form, and keeps
- * keyboard focus when used.
+ * A password input with a show/hide switch under it. The switch is a real button with role "switch"
+ * and a STABLE name ("Show password") and aria-checked for its state (changing the name as well
+ * would announce the state twice); the knob slides to the right when the password is visible. It
+ * never submits the form and keeps keyboard focus when used.
  * Set `autoComplete` to "new-password" (register, change) or "current-password" (sign in) so
  * password managers behave.
  */
@@ -36,31 +36,36 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
           {label}
         </FieldLabel>
         {hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
-        <div className="flex items-stretch gap-2">
-          <input
-            ref={ref}
-            id={id}
-            type={visible ? "text" : "password"}
-            required={required}
-            aria-required={required || undefined}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={describedBy}
-            autoComplete={autoComplete}
-            autoCapitalize="none"
-            spellCheck={false}
-            className={`${CONTROL_CLASSES} ${controlBorder(Boolean(error))}`}
-            {...rest}
-          />
-          <button
-            type="button"
-            aria-pressed={visible}
-            onClick={() => setVisible((value) => !value)}
-            className="min-h-touch-parent shrink-0 cursor-pointer rounded-control border-2 border-border-strong bg-surface px-3 text-ui-sm font-semibold text-fg aria-pressed:border-transparent aria-pressed:bg-brand aria-pressed:text-on-brand"
-          >
-            Show password
-          </button>
-        </div>
+        <input
+          ref={ref}
+          id={id}
+          type={visible ? "text" : "password"}
+          required={required}
+          aria-required={required || undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          autoComplete={autoComplete}
+          autoCapitalize="none"
+          spellCheck={false}
+          className={`${CONTROL_CLASSES} ${controlBorder(Boolean(error))}`}
+          {...rest}
+        />
         {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+        <button
+          type="button"
+          role="switch"
+          aria-checked={visible}
+          onClick={() => setVisible((value) => !value)}
+          className="group inline-flex min-h-touch-parent cursor-pointer items-center gap-3 self-start text-ui-base font-semibold text-fg"
+        >
+          <span
+            aria-hidden="true"
+            className="relative h-7 w-12 shrink-0 rounded-full border-2 border-border-strong bg-surface transition-colors group-aria-checked:border-transparent group-aria-checked:bg-brand"
+          >
+            <span className="absolute top-0.5 left-0.5 size-5 rounded-full bg-border-strong transition-transform group-aria-checked:translate-x-5 group-aria-checked:bg-on-brand" />
+          </span>
+          Show password
+        </button>
       </div>
     );
   },

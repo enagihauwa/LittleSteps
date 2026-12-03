@@ -89,16 +89,16 @@ describe("PasswordField", () => {
     expect(screen.getByLabelText("Password")).toHaveAttribute("type", "password");
   });
 
-  it("has a show/hide toggle with a stable name and aria-pressed state", async () => {
+  it("has a show/hide switch with a stable name and aria-checked state", async () => {
     const user = userEvent.setup();
     render(<PasswordField label="Password" />);
-    const toggle = screen.getByRole("button", { name: "Show password" });
-    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    const toggle = screen.getByRole("switch", { name: "Show password" });
+    expect(toggle).toHaveAttribute("aria-checked", "false");
 
     await user.click(toggle);
     expect(screen.getByLabelText("Password")).toHaveAttribute("type", "text");
-    expect(screen.getByRole("button", { name: "Show password" })).toHaveAttribute(
-      "aria-pressed",
+    expect(screen.getByRole("switch", { name: "Show password" })).toHaveAttribute(
+      "aria-checked",
       "true",
     );
 
@@ -109,7 +109,7 @@ describe("PasswordField", () => {
   it("keeps keyboard focus on the toggle after using it", async () => {
     const user = userEvent.setup();
     render(<PasswordField label="Password" />);
-    const toggle = screen.getByRole("button", { name: "Show password" });
+    const toggle = screen.getByRole("switch", { name: "Show password" });
     await user.click(toggle);
     expect(toggle).toHaveFocus();
   });
@@ -121,8 +121,8 @@ describe("PasswordField", () => {
         <PasswordField label="Password" />
       </form>,
     );
-    expect(screen.getByRole("button", { name: "Show password" })).toHaveAttribute("type", "button");
-    await userEvent.setup().click(screen.getByRole("button", { name: "Show password" }));
+    expect(screen.getByRole("switch", { name: "Show password" })).toHaveAttribute("type", "button");
+    await userEvent.setup().click(screen.getByRole("switch", { name: "Show password" }));
     expect(onSubmit).not.toHaveBeenCalled();
   });
 

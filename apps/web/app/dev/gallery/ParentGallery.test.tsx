@@ -69,7 +69,7 @@ describe("parent component gallery", () => {
       const card = screen.getByRole("region", { name: "Password field" });
       const field = within(card).getByLabelText(/Password/);
       expect(field).toHaveAttribute("type", "password");
-      await user.click(screen.getByRole("button", { name: "Show password" }));
+      await user.click(screen.getByRole("switch", { name: "Show password" }));
       expect(field).toHaveAttribute("type", "text");
     });
   });
