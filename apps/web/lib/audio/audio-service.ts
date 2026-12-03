@@ -82,9 +82,9 @@ export interface AudioServiceOptions {
 
 export const MUTED_KEY = "ls.soundMuted";
 
-/** Slow and a little bright: easier for small children to follow. */
-export const SPEECH_RATE = 0.85;
-export const SPEECH_PITCH = 1.1;
+/** Unhurried but lively, and bright and bouncy rather than flat: warm and easy for small children to follow. */
+export const SPEECH_RATE = 0.9;
+export const SPEECH_PITCH = 1.3;
 
 const defaultSpeechTimeout = (text: string) => Math.max(2000, text.length * 120 + 1500);
 
