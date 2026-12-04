@@ -33,9 +33,9 @@ describe("home page", () => {
     expect(screen.getByText(/No timers, streaks or scores to lose/)).toBeInTheDocument();
   });
 
-  it("is honest that the product is still being built", () => {
+  it("is honest that this is a demonstration and asks for made-up details", () => {
     render(<HomePage />);
-    expect(screen.getByText(/still being built/)).toBeInTheDocument();
+    expect(screen.getByText(/This is a demonstration/)).toBeInTheDocument();
   });
 
   it("has its own title that does not repeat the product name twice", () => {

@@ -53,8 +53,8 @@ export default function HomePage() {
             </h1>
             <p className="max-w-2xl text-ui-lg text-fg-muted">
               LittleSteps turns letters, numbers, colours and animals into short, calm games. You
-              set it up and stay in charge. Your child just plays. LittleSteps is still being built,
-              so some pages are not ready yet.
+              set it up and stay in charge. Your child just plays. This is a demonstration, so
+              please use made-up details only.
             </p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={ROUTES.register}>Create a parent account</ButtonLink>
