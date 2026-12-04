@@ -72,7 +72,7 @@ export function ParentShell({
           }}
           className={`${menuOpen ? "block" : "hidden"} md:block md:w-56 md:shrink-0 print:hidden`}
         >
-          <ul className="flex flex-col gap-1 p-2">
+          <ul className="flex flex-col gap-3 p-3 md:pt-4">
             {PARENT_NAV.map((item) => {
               const current = pathname === item.href || pathname?.startsWith(`${item.href}/`);
               return (
