@@ -57,7 +57,7 @@ export function AccountMenu({
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-touch-parent cursor-pointer items-center gap-1 rounded-control border-2 border-border-strong bg-surface px-3 text-ui-base font-semibold text-fg"
+        className="inline-flex min-h-touch-parent cursor-pointer items-center gap-2 rounded-control border-2 border-border-strong bg-surface px-4 text-ui-base font-semibold text-fg"
       >
         Account
         <ChevronDownIcon />

@@ -39,23 +39,39 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         {label}
       </FieldLabel>
       {hint ? <FieldHint id={hintId}>{hint}</FieldHint> : null}
-      <select
-        ref={ref}
-        id={id}
-        required={required}
-        aria-required={required || undefined}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-        className={`${CONTROL_CLASSES} ${controlBorder(Boolean(error))}`}
-        {...rest}
-      >
-        {placeholder !== undefined ? <option value="">{placeholder}</option> : null}
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <div className="relative">
+        <select
+          ref={ref}
+          id={id}
+          required={required}
+          aria-required={required || undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          className={`${CONTROL_CLASSES} ${controlBorder(Boolean(error))} cursor-pointer appearance-none pr-12`}
+          {...rest}
+        >
+          {placeholder !== undefined ? <option value="">{placeholder}</option> : null}
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        {/* The browser's own arrow sits hard against the edge, so the arrow is drawn here with room around it. */}
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 24 24"
+          className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-fg"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
       {error ? <FieldError id={errorId}>{error}</FieldError> : null}
     </div>
   );
