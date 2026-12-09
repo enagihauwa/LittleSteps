@@ -4,9 +4,9 @@
   "private": true,
   "description": "End-to-end tests (Playwright) against a real API, web app and database",
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
-    "@playwright/test": "1.65.1",
-    "@types/node": "^26.6.6",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "pg": "^8.23.1"
   },
